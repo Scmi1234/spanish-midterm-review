@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spanish 3 midterm review</title>
+<meta name="claude:search" content="A Spanish 3 midterm study app for Vistas Lessons 9 to 12 with many ways to study: reading grammar notes, a vocab list you can cover up, flashcards with audio, typing practice, a matching game, verb conjugation drills, a multiple-choice quiz and a mistakes review. It has a clean side menu and color-coded lessons, like a study app such as Quizlet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clean study app; nothing shouts except the lesson colours
+   IDEA: a study app with a side menu, one colour tab per lesson like a binder
+   PICTURE: the active study tool (card, game, drill) sits large at the top of each view
+   COLOUR+TYPE: cool grey ground, white panels, navy ink; lessons slate/rose/teal/blue/amber; Figtree
+   LAYOUT: 236px side menu, content max 980px; phone: menu becomes a scrolling bar on top */
+:root{color-scheme:light dark;--bg:light-dark(#f3f4f7,#0f1117);--panel:light-dark(#fff,#181b24);--ink:light-dark(#141a2e,#e8eaf1);--mute:light-dark(#5d6478,#9aa1b5);--line:light-dark(#e2e5ec,#2a2f3d);--soft:light-dark(#eef0f5,#21252f);--pri:light-dark(#1f2a44,#e8eaf1);--pri-ink:light-dark(#fff,#0f1117);--ok:light-dark(#15803d,#4ade80);--okbg:light-dark(#dcfce7,#12321f);--bad:light-dark(#c2410c,#fb923c);--badbg:light-dark(#ffedd5,#3a2412);--c6:light-dark(#64748b,#a5b0c2);--c9:light-dark(#d6336c,#ff7aa3);--c10:light-dark(#0d8a7f,#3fd3c4);--c11:light-dark(#2f5fd8,#7ea6ff);--c12:light-dark(#b45f06,#f5b04d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;text-wrap:balance;margin:0 0 .45em}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:0 16px;font-weight:600;cursor:pointer}
+button:hover{border-color:var(--mute)}button.pri{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--c11);outline-offset:2px}
+.view[hidden],[hidden]{display:none!important}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.mute{color:var(--mute)}.small{font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+.side{position:sticky;top:0;height:100vh;overflow:auto;background:var(--panel);border-right:1px solid var(--line);padding:22px 14px}
+.brand{display:flex;gap:10px;align-items:center;padding:0 8px 18px}.brand b{display:block;font-size:17px;line-height:1.2}.brand span{font-size:13px;color:var(--mute)}
+.mark{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:34px;flex:none}.mark i{height:15px;border-radius:4px}
+.nav h4{font-size:12px;font-weight:700;color:var(--mute);margin:16px 10px 6px;text-transform:none}
+.nav button{display:flex;width:100%;align-items:center;gap:10px;border:0;background:transparent;font-weight:500;text-align:left;padding:0 10px;min-height:40px;color:var(--ink)}
+.nav button:hover{background:var(--soft)}.nav button.on{background:var(--soft);font-weight:700}
+.nav button svg{width:18px;height:18px;flex:none;color:var(--mute)}.nav button.on svg{color:var(--ink)}
+.nav .n{margin-left:auto;font-size:12px;background:var(--badbg);color:var(--bad);border-radius:99px;padding:1px 8px;font-weight:700}
+main{padding:26px clamp(16px,4vw,44px) 70px}
+.inner{max-width:980px;margin:auto}
+.phead{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:24px}
+.strip{height:6px;background:linear-gradient(90deg,var(--c9) 0 25%,var(--c10) 25% 50%,var(--c11) 50% 75%,var(--c12) 75%)}
+.ph-in{padding:18px 22px 20px}.phead h1{font-size:clamp(26px,3.4vw,34px);margin:0}
+.phead p{margin:6px 0 0;color:var(--mute);max-width:68ch}
+.lrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.lrow>span{font-size:13px;font-weight:700;color:var(--mute)}
+.lf{display:flex;gap:6px;flex-wrap:wrap}.lf button{min-height:36px;padding:0 12px;font-size:14px;border-radius:99px}
+.lf button.on{background:var(--cc,var(--pri));border-color:var(--cc,var(--pri));color:#fff}
+:root[data-theme=dark] .lf button.on,.lf button.on.dk{color:#0f1117}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lf button.on{color:#0f1117}}
+@media(max-width:899px){.app{grid-template-columns:minmax(0,1fr)}
+ .side{position:sticky;top:0;height:auto;z-index:9;padding:12px 0 0;border-right:0;border-bottom:1px solid var(--line);box-shadow:0 4px 14px -10px #0004}
+ .brand{padding:0 16px 10px}.brand b{font-size:16px}
+ .nav{display:flex;gap:6px;overflow-x:auto;padding:0 16px 12px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+ .nav::-webkit-scrollbar{display:none}.nav h4{display:none}
+ .nav button{width:auto;flex:none;white-space:nowrap;min-height:38px;border:1px solid var(--line);border-radius:99px;padding:0 14px;font-size:15px}
+ .nav button.on{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}.nav button.on svg{color:var(--pri-ink)}
+ main{padding-top:18px}.ph-in{padding:16px 18px 18px}}
+</style>
+<div class="app">
+<aside class="side">
+<div class="brand"><div class="mark"><i style="background:var(--c9)"></i><i style="background:var(--c10)"></i><i style="background:var(--c11)"></i><i style="background:var(--c12)"></i></div><div><b>Español 3</b><span>Midterm review</span></div></div>
+<nav class="nav" id="nav"></nav>
+</aside>
+<main><div class="inner">
+<header class="phead"><div class="strip"></div><div class="ph-in"><h1 id="vt">Overview</h1><p id="vd"></p><div class="lrow" id="lrow"><span>Lesson</span><div class="lf" id="lf"></div></div></div></header>
+
+<style>
+.modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:12px;margin-bottom:26px}
+.mh{display:flex;align-items:baseline;gap:10px;margin:0 0 10px}.mh h2{font-size:18px;margin:0}.mh span{font-size:14px;color:var(--mute)}
+.mode{all:unset;box-sizing:border-box;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:4px;transition:border-color .15s,transform .15s}
+.mode:hover{border-color:var(--mute);transform:translateY(-2px)}.mode:focus-visible{outline:3px solid var(--c11)}
+.mode b{font-size:16px}.mode span{font-size:14px;color:var(--mute)}.mode em{font-style:normal;font-size:12px;font-weight:700;color:var(--c11)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-bottom:30px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.stat b{display:block;font-size:28px;line-height:1.1}.stat span{font-size:14px;color:var(--mute)}
+.meter{height:6px;background:var(--soft);border-radius:99px;margin-top:8px;overflow:hidden}.meter i{display:block;height:100%;background:var(--ok);border-radius:99px}
+.lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.lc{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--cc);border-radius:14px;padding:14px 16px}
+.lc h3{font-size:17px;margin:0}.lc .mute{font-size:13px;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips a{font-size:14px;padding:4px 10px;border-radius:8px;background:var(--soft);color:var(--ink);text-decoration:none}.chips a:hover{outline:1px solid var(--cc)}
+h2.sec{font-size:19px;margin:0 0 12px}
+</style>
+<section class="view" id="v-home">
+<div class="stats" id="stats"></div>
+<div class="mh"><h2>1 · Learn it</h2><span>Read and get familiar</span></div>
+<div class="modes">
+<button class="mode" data-go="gram"><em>Reading</em><b>Grammar notes</b><span>Rules, charts and examples for every topic.</span></button>
+<button class="mode" data-go="list"><em>Reading + covering</em><b>Vocab list</b><span>Cover one side, test yourself, tap to reveal.</span></button>
+<button class="mode" data-go="cards"><em>Repetition + listening</em><b>Flashcards</b><span>Flip, hear the word, mark what you know.</span></button>
+</div>
+<div class="mh"><h2>2 · Practice it</h2><span>Use what you learned</span></div>
+<div class="modes">
+<button class="mode" data-go="write"><em>Writing</em><b>Write it</b><span>See the English, type the Spanish.</span></button>
+<button class="mode" data-go="match"><em>Games</em><b>Match game</b><span>Pair words with meanings against the clock.</span></button>
+<button class="mode" data-go="drill"><em>Practice by doing</em><b>Verb drills</b><span>Preterite, imperfect and commands.</span></button>
+</div>
+<div class="mh"><h2>3 · Test yourself</h2><span>Find out what's still shaky</span></div>
+<div class="modes">
+<button class="mode" data-go="quiz"><em>Testing</em><b>Practice quiz</b><span>Multiple choice with explanations.</span></button>
+<button class="mode" data-go="review"><em>Fix weak spots</em><b>My mistakes</b><span>Everything you missed, in one place.</span></button>
+<button class="mode" data-go="links"><em>Extra practice</em><b>Study links</b><span>Your teacher's Colby practice pages.</span></button>
+</div>
+<div class="mh"><h2>What's on the midterm</h2><span>Tap a topic to read it</span></div>
+<div class="lessons" id="lessons"></div>
+</section>
+
+<style>
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+input[type=search],input.txt{min-height:46px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);flex:1 1 220px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}.seg button{border:0;border-radius:0;min-height:42px;font-size:14px;font-weight:500}.seg button.on{background:var(--pri);color:var(--pri-ink)}
+.grp{margin-bottom:22px}.grp>h2{font-size:20px;color:var(--cc);display:flex;align-items:center;gap:8px}.grp>h2::before{content:'';width:10px;height:10px;border-radius:3px;background:var(--cc)}
+.cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px}
+.cat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.cat h3{font-size:15px;color:var(--mute);margin:0 0 6px}
+.w{display:grid;grid-template-columns:36px minmax(0,1fr) minmax(0,1fr);align-items:center;gap:8px;padding:4px 0;border-top:1px solid var(--line);font-size:15px}
+.w:first-of-type{border-top:0}.w .es{font-weight:600}.w .en{color:var(--mute)}
+.w .hid{cursor:pointer;color:transparent!important;background:var(--soft);border-radius:6px;user-select:none}.w .hid.rev{color:inherit!important;background:transparent}
+.say{min-height:34px;width:34px;padding:0;display:grid;place-items:center;border:0;background:transparent;color:var(--mute);border-radius:8px}.say:hover{background:var(--soft);color:var(--ink)}
+</style>
+<section class="view" id="v-list" hidden>
+<div class="tools"><input type="search" id="ls" placeholder="Search Spanish or English…" aria-label="Search vocab">
+<div class="seg" id="cover"><button data-c="none" class="on">Show both</button><button data-c="en">Cover English</button><button data-c="es">Cover Spanish</button></div></div>
+<p class="mute small" id="coverHint" hidden>Say the hidden word in your head, then tap the gray box to check.</p>
+<div id="lbody"></div>
+</section>
+
+<style>
+.gl{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+.toc{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.toc h4{display:none}
+.toc a{flex:none;font-size:14px;padding:7px 12px;border-radius:8px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--cc);color:var(--ink);text-decoration:none}
+.toc a:hover{background:var(--soft)}
+@media(min-width:1150px){.gl{grid-template-columns:220px minmax(0,1fr)}.toc{flex-direction:column;position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto}.toc h4{display:block;font-size:12px;color:var(--cc);margin:12px 0 0}}
+.lh{font-size:21px;color:var(--cc);margin:26px 0 12px}.lh:first-child{margin-top:0}
+.g{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:14px;scroll-margin-top:80px}
+.g h3{font-size:20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.g h3 span{background:var(--cc);color:#fff;border-radius:7px;padding:1px 8px;font-size:15px}
+.g ul{padding-left:20px;margin:.5em 0}.g li{margin:4px 0}
+.ex{color:var(--cc);font-weight:600}
+.tip{background:var(--soft);border-left:3px solid var(--cc);padding:9px 13px;border-radius:8px;margin:12px 0;font-size:15px}
+.tbl{overflow-x:auto;margin:12px 0}table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{font-weight:700;background:var(--soft)}
+</style>
+<section class="view" id="v-gram" hidden><div class="gl"><nav class="toc" id="toc" aria-label="Grammar topics"></nav><div id="gcon">
+<div class="g" id="g63"><h3><span>6.3</span>Regular preterite</h3>
+<p>Use it for completed actions in the past (ayer, anoche, el año pasado, una vez).</p>
+<div class="tbl"><table><tr><th></th><th>-ar (hablar)</th><th>-er (comer)</th><th>-ir (escribir)</th></tr>
+<tr><td>yo</td><td>hablé</td><td>comí</td><td>escribí</td></tr>
+<tr><td>tú</td><td>hablaste</td><td>comiste</td><td>escribiste</td></tr>
+<tr><td>él/ella/Ud.</td><td>habló</td><td>comió</td><td>escribió</td></tr>
+<tr><td>nosotros</td><td>hablamos</td><td>comimos</td><td>escribimos</td></tr>
+<tr><td>vosotros</td><td>hablasteis</td><td>comisteis</td><td>escribisteis</td></tr>
+<tr><td>ellos/Uds.</td><td>hablaron</td><td>comieron</td><td>escribieron</td></tr></table></div>
+<ul>
+<li>-er and -ir verbs share the same endings.</li>
+<li>Nosotros forms of -ar and -ir look the same in the present and preterite (hablamos, escribimos). Context tells you which.</li>
+<li>Spelling changes in the <b>yo</b> form only: -car → qué (busqué), -gar → gué (llegué), -zar → cé (empecé).</li>
+<li>Creer, leer, oír: the i becomes y in the 3rd person (leyó, leyeron; creyó; oyó).</li>
+<li>-ar and -er stem-changers do NOT change in the preterite (pensé, volví).</li>
+</ul>
+<div class="tip">Ser and ir share the same preterite forms: fui, fuiste, fue, fuimos, fuisteis, fueron.</div></div>
+
+<div class="g" id="g91"><h3><span>9.1</span>Irregular preterites</h3>
+<p>These verbs use special stems with one set of endings: <b>-e, -iste, -o, -imos, -isteis, -ieron</b>. There are <b>no accent marks</b>.</p>
+<div class="tbl"><table><tr><th>Stem</th><th>Verbs</th><th>Example (yo / él)</th></tr>
+<tr><td><b>u-stem</b></td><td>tener → tuv-, estar → estuv-, poder → pud-, poner → pus-, saber → sup-</td><td>tuve / tuvo, pude / pudo</td></tr>
+<tr><td><b>i-stem</b></td><td>venir → vin-, querer → quis-, hacer → hic-</td><td>vine / vino, hice / <b>hizo</b> (c→z)</td></tr>
+<tr><td><b>j-stem</b></td><td>decir → dij-, traer → traj-, conducir → conduj-, traducir → traduj-, producir → produj-</td><td>dije / dijo, traje / trajo</td></tr></table></div>
+<div class="tbl"><table><tr><th></th><th>tener</th><th>venir</th><th>decir</th><th>dar</th></tr>
+<tr><td>yo</td><td>tuve</td><td>vine</td><td>dije</td><td>di</td></tr>
+<tr><td>tú</td><td>tuviste</td><td>viniste</td><td>dijiste</td><td>diste</td></tr>
+<tr><td>él/ella/Ud.</td><td>tuvo</td><td>vino</td><td>dijo</td><td>dio</td></tr>
+<tr><td>nosotros</td><td>tuvimos</td><td>vinimos</td><td>dijimos</td><td>dimos</td></tr>
+<tr><td>vosotros</td><td>tuvisteis</td><td>vinisteis</td><td>dijisteis</td><td>disteis</td></tr>
+<tr><td>ellos/Uds.</td><td>tuvieron</td><td>vinieron</td><td>dij<b>eron</b></td><td>dieron</td></tr></table></div>
+<ul>
+<li>j-stem verbs drop the i in the ellos form: dij<b>eron</b>, traj<b>eron</b>, conduj<b>eron</b> (not "dijieron").</li>
+<li>Most verbs ending in -cir are j-stem: producir → produje.</li>
+<li>Dar takes the -er/-ir endings with no accents: di, diste, dio…</li>
+<li>Hay (haber) → <b>hubo</b> = there was / there were.</li>
+</ul></div>
+
+<div class="g" id="g92"><h3><span>9.2</span>Verbs that change meaning in the preterite</h3>
+<div class="tbl"><table><tr><th>Verb</th><th>Present</th><th>Preterite</th></tr>
+<tr><td>conocer</td><td>to know (a person or place)</td><td><b>to meet</b>: Conocí a Ana ayer.</td></tr>
+<tr><td>saber</td><td>to know (facts or how to do something)</td><td><b>to find out / learn</b>: Supimos la verdad.</td></tr>
+<tr><td>poder</td><td>can, to be able</td><td><b>to manage / succeed</b>: Pudimos hacerlo. <br><b>no pude</b> = I failed (to)</td></tr>
+<tr><td>querer</td><td>to want, to love</td><td><b>to try</b>: Quise evitarlo. <br><b>no quise</b> = I refused (to)</td></tr></table></div></div>
+
+<div class="g" id="g93"><h3><span>9.3</span>¿Qué? and ¿cuál?</h3>
+<ul>
+<li><b>¿Qué?</b> asks for a definition or explanation: <span class="ex">¿Qué es el flan?</span></li>
+<li><b>¿Cuál(es)?</b> asks you to choose from options: <span class="ex">¿Cuál prefieres, el vino o el champán?</span></li>
+<li>Right before a noun, always use <b>qué</b>, never cuál: <span class="ex">¿Qué colores te gustan?</span></li>
+<li>¿Cuál es…? asks for specific information: <span class="ex">¿Cuál es tu número de teléfono?</span></li>
+</ul>
+<div class="tip">Review question words: ¿a qué hora? ¿adónde? ¿cómo? ¿cuándo? ¿cuánto/a? ¿cuántos/as? ¿de dónde? ¿dónde? ¿por qué? ¿quién(es)?</div></div>
+
+<div class="g" id="g94"><h3><span>9.4</span>Pronouns after prepositions</h3>
+<p>After para, de, sin, a, por and other prepositions, use: <b>mí, ti, usted, él, ella, nosotros/as, vosotros/as, ustedes, ellos, ellas</b>.</p>
+<ul>
+<li>Only mí and ti differ from subject pronouns. <b>Mí</b> has an accent (mi = my).</li>
+<li>con + mí = <b>conmigo</b>, con + ti = <b>contigo</b>.</li>
+<li><b>entre</b> uses tú and yo: <span class="ex">entre tú y yo</span>.</li>
+</ul>
+<p class="ex">La sopa es para él. ¿Quieres venir conmigo?</p></div>
+
+<div class="g" id="g101"><h3><span>10.1</span>The imperfect tense</h3>
+<div class="tbl"><table><tr><th></th><th>cantar</th><th>beber / escribir</th><th>ir</th><th>ser</th><th>ver</th></tr>
+<tr><td>yo</td><td>cantaba</td><td>bebía / escribía</td><td>iba</td><td>era</td><td>veía</td></tr>
+<tr><td>tú</td><td>cantabas</td><td>bebías</td><td>ibas</td><td>eras</td><td>veías</td></tr>
+<tr><td>él/ella/Ud.</td><td>cantaba</td><td>bebía</td><td>iba</td><td>era</td><td>veía</td></tr>
+<tr><td>nosotros</td><td>cantábamos</td><td>bebíamos</td><td>íbamos</td><td>éramos</td><td>veíamos</td></tr>
+<tr><td>vosotros</td><td>cantabais</td><td>bebíais</td><td>ibais</td><td>erais</td><td>veíais</td></tr>
+<tr><td>ellos/Uds.</td><td>cantaban</td><td>bebían</td><td>iban</td><td>eran</td><td>veían</td></tr></table></div>
+<ul>
+<li>Only <b>ir, ser and ver</b> are irregular. The imperfect has no stem changes (entendía, servía, dolía).</li>
+<li>Accents: nosotros -ar → cant<b>á</b>bamos. All -er/-ir forms → -<b>í</b>a.</li>
+<li>Hay → <b>había</b> (there was, there were, there used to be).</li>
+</ul>
+<p><b>Use the imperfect for:</b> (1) habitual actions, (2) actions in progress, (3) physical traits, (4) mental and emotional states, (5) telling time, (6) age.</p>
+<div class="tip">Signal words: de niño/a, todos los días, mientras, siempre, a menudo, con frecuencia.</div></div>
+
+<div class="g" id="g102"><h3><span>10.2</span>Preterite vs. imperfect</h3>
+<div class="tbl"><table><tr><th>Preterite: completed</th><th>Imperfect: background or ongoing</th></tr>
+<tr><td>Completed actions: <span class="ex">Sandra se rompió la pierna.</span></td><td>Ongoing actions with no clear start or end: <span class="ex">Sandra esperaba al doctor.</span></td></tr>
+<tr><td>The start or end of an action: <span class="ex">La película empezó a las nueve.</span></td><td>Habitual actions: <span class="ex">De niño, jugaba al tenis.</span></td></tr>
+<tr><td>A series of events: <span class="ex">Me di con la mesa, me caí y me lastimé el pie.</span></td><td>Physical or emotional states: <span class="ex">Se sentía mal y tenía dolor de cabeza.</span></td></tr>
+<tr><td>The action that <b>interrupts</b>: <span class="ex">…cuando <b>sonó</b> el teléfono.</span></td><td>The action that was going on: <span class="ex"><b>Miraba</b> la tele cuando…</span></td></tr></table></div>
+<div class="tip">In stories, the imperfect sets the scene (time, weather, place, description) and the preterite tells what happened. Example: Eran las dos y llovía cuando el detective escuchó un grito.</div></div>
+
+<div class="g" id="g103"><h3><span>10.3</span>Constructions with se</h3>
+<p><b>Impersonal se</b> is used when no specific person does the action. The verb is singular for a singular noun and plural for a plural noun:</p>
+<p class="ex">Se habla español. Se vende ropa. Se venden camisas. Se necesitan medicinas.</p>
+<p><b>Se for unplanned events:</b> <b>se + indirect object pronoun + verb + subject</b></p>
+<div class="tbl"><table><tr><th>se</th><th>I.O. pronoun</th><th>verb (agrees with the thing)</th><th>thing</th></tr>
+<tr><td>Se</td><td>me / te / le / nos / os / les</td><td>cayó / rompieron</td><td>la pluma / las botellas</td></tr></table></div>
+<ul>
+<li>Common verbs: caer, dañar, olvidar, perder, quedar, romper.</li>
+<li>The verb agrees with the thing, not the person: <span class="ex">Se nos olvidaron los pasajes.</span></li>
+<li>For clarity, add a + person: <span class="ex">Al paciente se le perdió la receta.</span></li>
+<li>"To drop" = se + caer, or dejar caer: <span class="ex">Se me cayeron los cuadernos.</span></li>
+</ul></div>
+
+<div class="g" id="g104"><h3><span>10.4</span>Adverbs</h3>
+<ul>
+<li>To make an -ly adverb, add <b>-mente</b> to the feminine form: segura → seguramente.</li>
+<li>Adjectives without a feminine form just add -mente: enorme → enormemente, fácil → fácilmente (the accent stays).</li>
+<li>With two or more adverbs in a row, only the last gets -mente: <span class="ex">simple y abiertamente</span>.</li>
+<li>-mente adverbs usually follow the verb.</li>
+<li><b>Rápido</b> works as an adjective or adverb: <span class="ex">Ellas corren rápido.</span></li>
+</ul>
+<div class="tip">Vocab adverbs: a menudo, a tiempo, a veces, además (de), apenas, así, bastante, casi, con frecuencia, de niño/a, de vez en cuando, despacio, menos, muchas veces, poco, por lo menos, pronto, rápido, todos los días.</div></div>
+
+<div class="g" id="g111"><h3><span>11.1</span>Familiar (tú) commands</h3>
+<div class="tbl"><table><tr><th>Type</th><th>How to form it</th><th>Example</th></tr>
+<tr><td>Affirmative</td><td>Same as the él/ella present form</td><td>habla, come, vuelve, pide, imprime</td></tr>
+<tr><td>Negative</td><td>yo form, drop the -o, then add -es (-ar) or -as (-er/-ir)</td><td>no hables, no comas, no vuelvas, no pongas</td></tr></table></div>
+<p><b>Irregular affirmative:</b> di (decir), haz (hacer), ve (ir/ver), pon (poner), sal (salir), sé (ser), ten (tener), ven (venir)</p>
+<p><b>Irregular negative:</b> no des, no estés, no vayas, no sepas, no seas</p>
+<ul>
+<li>Spelling changes in the negative: sacar → no sa<b>qu</b>es, apagar → no apa<b>gu</b>es, almorzar → no almuer<b>c</b>es.</li>
+<li>Irregular yo forms carry over: pongo → no pongas, conduzco → no conduzcas.</li>
+<li>Stem changes stay: no pierdas, no vuelvas, no repitas.</li>
+<li>Pronouns are <b>attached</b> to affirmative commands (with an accent if needed: bórralos) and go <b>before</b> negative ones (no los borres).</li>
+</ul></div>
+
+<div class="g" id="g112"><h3><span>11.2</span>Por and para</h3>
+<div class="tbl"><table><tr><th>POR</th><th>PARA</th></tr>
+<tr><td>Movement through, by, along or around: <span class="ex">por el parque</span></td><td>Destination: <span class="ex">Salimos para Córdoba.</span></td></tr>
+<tr><td>Duration: <span class="ex">por dos horas</span></td><td>Deadline: <span class="ex">para mañana, para el viernes</span></td></tr>
+<tr><td>Reason or motive (because of, on behalf of): <span class="ex">por el tráfico, por su familia</span></td><td>Purpose + infinitive (in order to): <span class="ex">estudia para ser mecánico</span></td></tr>
+<tr><td>Object of a search: <span class="ex">Vengo por ti. Fue por su cámara.</span></td><td>Purpose + noun (used for): <span class="ex">una llanta para el carro</span></td></tr>
+<tr><td>Means: <span class="ex">por la autopista, por teléfono</span></td><td>Recipient: <span class="ex">una impresora para mi hijo</span></td></tr>
+<tr><td>Exchange: <span class="ex">dinero por el cargador</span></td><td>Comparison or opinion: <span class="ex">Para mí, es fácil.</span></td></tr>
+<tr><td>Unit of measure: <span class="ex">55 km por hora</span></td><td>Employment: <span class="ex">trabaja para Telecom</span></td></tr></table></div>
+<div class="tip">Expressions with por: por aquí, por ejemplo, por eso, por fin. Meaning can change: Trabajó <b>por</b> su padre (in his place) vs. Trabajó <b>para</b> su padre (he was his employer).</div></div>
+
+<div class="g" id="g113"><h3><span>11.3</span>Reciprocal reflexives</h3>
+<p>These mean "each other." Only the plural pronouns <b>nos, os, se</b> are used.</p>
+<p class="ex">Luis y Marta se miran. (They look at each other.) Cuando nos vimos, nos abrazamos.</p>
+<p>Common verbs: abrazar(se), ayudar(se), besar(se), encontrar(se), saludar(se).</p></div>
+
+<div class="g" id="g114"><h3><span>11.4</span>Stressed possessive adjectives and pronouns</h3>
+<div class="tbl"><table><tr><th>Owner</th><th>Forms</th><th>Meaning</th></tr>
+<tr><td>yo</td><td>mío, mía, míos, mías</td><td>my, (of) mine</td></tr>
+<tr><td>tú</td><td>tuyo, tuya, tuyos, tuyas</td><td>your, (of) yours</td></tr>
+<tr><td>él/ella/Ud.</td><td>suyo, suya, suyos, suyas</td><td>his, her, your (formal)</td></tr>
+<tr><td>nosotros</td><td>nuestro, -a, -os, -as</td><td>our, (of) ours</td></tr>
+<tr><td>vosotros</td><td>vuestro, -a, -os, -as</td><td>your, (of) yours</td></tr>
+<tr><td>ellos/Uds.</td><td>suyo, suya, suyos, suyas</td><td>their, your</td></tr></table></div>
+<ul>
+<li>They go <b>after</b> the noun and agree with the <b>thing owned</b>: <span class="ex">la impresora suya, un amigo mío</span>.</li>
+<li>Possessive <b>pronoun</b> = article + stressed form, which replaces the noun: <span class="ex">¿Dónde está el tuyo? El mío está en el taller.</span></li>
+<li>To make suyo clear, use article + noun + de + pronoun: <span class="ex">el teclado de ella</span>.</li>
+</ul></div>
+
+<div class="g" id="g121"><h3><span>12.1</span>Relative pronouns</h3>
+<div class="tbl"><table><tr><th>Pronoun</th><th>Use</th><th>Example</th></tr>
+<tr><td><b>que</b></td><td>That, which or who. The most common. Works for things or people, and is never left out.</td><td>La cafetera que compré… El hombre que limpia es Pedro.</td></tr>
+<tr><td><b>quien / quienes</b></td><td>People only. Used after a preposition or the personal a, or between commas.</td><td>Eva, a quien conocí anoche… las chicas de quienes me hablaste</td></tr>
+<tr><td><b>lo que</b></td><td>What or that which. Refers to an idea, not a specific noun.</td><td>Lo que me molesta es el calor. Tiene todo lo que necesito.</td></tr></table></div>
+<div class="tip">Relative pronouns have NO accent. Question words do (qué, quién).</div></div>
+
+<div class="g" id="g122"><h3><span>12.2</span>Formal (Ud. / Uds.) commands</h3>
+<p>Take the yo form, drop the -o, then add <b>-e / -en</b> for -ar verbs and <b>-a / -an</b> for -er/-ir verbs.</p>
+<div class="tbl"><table><tr><th>Infinitive</th><th>yo</th><th>Ud.</th><th>Uds.</th></tr>
+<tr><td>limpiar</td><td>limpio</td><td>limpie</td><td>limpien</td></tr>
+<tr><td>barrer</td><td>barro</td><td>barra</td><td>barran</td></tr>
+<tr><td>decir</td><td>digo</td><td>diga</td><td>digan</td></tr>
+<tr><td>pensar</td><td>pienso</td><td>piense</td><td>piensen</td></tr>
+<tr><td>volver</td><td>vuelvo</td><td>vuelva</td><td>vuelvan</td></tr>
+<tr><td>servir</td><td>sirvo</td><td>sirva</td><td>sirvan</td></tr></table></div>
+<p><b>Irregular:</b> dé/den, esté/estén, vaya/vayan, sepa/sepan, sea/sean</p>
+<ul>
+<li>Spelling changes: saque, juegue, almuerce.</li>
+<li>Negative = add no: <span class="ex">No ponga las maletas en la cama.</span></li>
+<li>Pronouns are attached to affirmative commands (siéntense, dígamelo) and go before negative ones (no se preocupe, no me lo dé).</li>
+</ul></div>
+</div></div></section>
+
+<style>
+.fc{perspective:1200px;height:clamp(220px,34vw,280px);cursor:pointer;margin-bottom:14px}
+.fc .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}.fc.flip .in{transform:rotateY(180deg)}
+.fc .f,.fc .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;display:grid;place-items:center;text-align:center;padding:24px;font-size:clamp(26px,4.4vw,40px);font-weight:700}
+.fc .f{background:var(--panel);border:1px solid var(--line);border-top:6px solid var(--cc)}.fc .b{background:var(--cc);color:#fff;transform:rotateY(180deg)}
+.fc small{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-top:10px}.fc .b small{color:#ffffffcc}
+.prog{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 16px}.prog i{display:block;height:100%;background:var(--cc,var(--pri));transition:width .25s}
+.knowb.on{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mute);min-height:44px}
+.chk input{width:18px;height:18px}
+</style>
+<section class="view" id="v-cards" hidden>
+<div class="row mute small" style="justify-content:space-between"><span id="cN"></span><span>Space = flip · ← → = move</span></div>
+<div class="prog"><i id="cP"></i></div>
+<div class="fc" id="fc" tabindex="0" role="button" aria-label="Flashcard. Press to flip."><div class="in"><div class="f" id="cF"></div><div class="b" id="cB"></div></div></div>
+<div class="row" style="justify-content:center">
+<button id="cPrev" aria-label="Previous card">←</button><button class="pri" id="cFlip">Flip</button><button id="cNext" aria-label="Next card">→</button>
+<button id="cSay" class="sayb">Hear it</button><button id="cKnow" class="knowb">I know this</button>
+</div>
+<div class="row" style="justify-content:center;margin-top:8px">
+<button id="cShuf">Shuffle</button><button id="cDir">English first</button>
+<label class="chk"><input type="checkbox" id="cOnly"> Only cards I'm still learning</label>
+</div>
+</section>
+
+<style>
+.big{text-align:center;padding:30px 22px}.big .q{font-size:clamp(24px,4vw,34px);font-weight:700;margin:6px 0 4px}
+.acc{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0}.acc button{min-height:38px;min-width:42px;padding:0 8px}
+.fb{min-height:52px;border-radius:10px;padding:10px 14px;margin-top:12px;font-weight:600}.fb.ok{background:var(--okbg);color:var(--ok)}.fb.bad{background:var(--badbg);color:var(--bad)}
+.ansrow{display:flex;gap:8px;flex-wrap:wrap;max-width:560px;margin:14px auto 0}.ansrow input{flex:1 1 240px;font-size:18px;text-align:center}
+.score{font-weight:700}
+</style>
+<section class="view" id="v-write" hidden>
+<div class="row mute small" style="justify-content:space-between"><span id="wN"></span><span class="score" id="wS"></span></div>
+<div class="prog"><i id="wP"></i></div>
+<div class="panel big">
+<div class="mute small" id="wCat"></div>
+<div class="q" id="wQ"></div>
+<div class="mute small">Type it in Spanish. Include el/la if it's a noun.</div>
+<div class="ansrow"><input class="txt" id="wIn" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer"><button class="pri" id="wGo">Check</button></div>
+<div class="acc" data-for="wIn"></div>
+<div class="row" style="justify-content:center"><button id="wSkip">Show answer</button><button id="wNext">Next →</button></div>
+<div class="fb" id="wFb" hidden></div>
+</div>
+</section>
+
+<style>
+.mg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mg>div{display:grid;gap:10px;align-content:start}
+.mg button{min-height:58px;font-weight:600;line-height:1.25;padding:8px 12px}
+.mg button.sel{border-color:var(--cc,var(--c11));box-shadow:0 0 0 2px var(--cc,var(--c11))}
+.mg button.done{background:var(--okbg);border-color:var(--ok);color:var(--ok);opacity:.55;cursor:default}
+.mg button.no{animation:shake .3s}@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+</style>
+<section class="view" id="v-match" hidden>
+<div class="row mute small" style="justify-content:space-between;margin-bottom:12px"><span>Tap a Spanish word, then its meaning.</span><span class="score" id="mS"></span></div>
+<div class="mg"><div id="mL"></div><div id="mR"></div></div>
+<div class="fb ok" id="mDone" hidden></div>
+<div class="row" style="margin-top:14px"><button class="pri" id="mNew">New round</button></div>
+</section>
+
+<style>
+.dcat{margin-bottom:14px}
+.persona{display:inline-block;background:var(--soft);border-radius:8px;padding:2px 10px;font-weight:700;margin:2px}
+.ref{margin-top:14px}.ref summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+</style>
+<section class="view" id="v-drill" hidden>
+<div class="lf dcat" id="dCat"></div>
+<div class="row mute small" style="justify-content:space-between"><span id="dN"></span><span class="score" id="dS"></span></div>
+<div class="prog"><i id="dP"></i></div>
+<div class="panel big">
+<div class="mute small" id="dT"></div>
+<div class="q" id="dQ"></div>
+<div id="dPer"></div>
+<div class="ansrow"><input class="txt" id="dIn" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer"><button class="pri" id="dGo">Check</button></div>
+<div class="acc" data-for="dIn"></div>
+<div class="row" style="justify-content:center"><button id="dSkip">Show answer</button><button id="dNext">Next →</button></div>
+<div class="fb" id="dFb" hidden></div>
+</div>
+</section>
+
+<style>
+.qc{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--cc);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+.qc .tag{font-size:12px;font-weight:700;color:var(--cc)}.qc p{margin:2px 0 10px;font-size:17px;font-weight:500}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
+.opts button{font-weight:500;justify-content:flex-start;text-align:left;line-height:1.3;padding:8px 12px}
+.opts button.right{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}.opts button.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.qc .why{display:none;margin-top:8px;font-size:14px;color:var(--mute)}.qc.done .why{display:block}
+select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:0 10px}
+</style>
+<section class="view" id="v-quiz" hidden>
+<div class="tools"><label for="qT" class="small mute">Topic</label><select id="qT"></select><button id="qNew">Reshuffle</button><span class="score" id="qS"></span></div>
+<div class="prog"><i id="qP"></i></div>
+<div id="qL"></div>
+</section>
+
+<section class="view" id="v-review" hidden>
+<div id="rBody"></div>
+</section>
+
+<style>.lk{display:grid;gap:10px}.lk a{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--cc);border-radius:12px;padding:14px 18px;color:var(--ink);text-decoration:none;font-weight:600}.lk a:hover{background:var(--soft)}.lk span{font-weight:500;font-size:14px;color:var(--mute)}</style>
+<section class="view" id="v-links" hidden>
+<div class="lk">
+<a style="--cc:var(--c9)" href="https://personal.colby.edu/~bknelson/SLC/pret_irregtrans.html">Irregular preterites<span>9.1</span></a>
+<a style="--cc:var(--c11)" href="https://personal.colby.edu/~bknelson/SLC/por_para1.html">Por vs. para, part 1<span>11.2</span></a>
+<a style="--cc:var(--c11)" href="https://personal.colby.edu/~bknelson/SLC/por_para2.html">Por vs. para, part 2<span>11.2</span></a>
+<a style="--cc:var(--c10)" href="https://personal.colby.edu/~bknelson/SLC/pret_imp.html">Preterite vs. imperfect<span>10.2</span></a>
+<a style="--cc:var(--c10)" href="https://personal.colby.edu/~bknelson/SLC/unplanned_se.html">Se for unplanned events<span>10.3</span></a>
+</div>
+</section>
+
+</div></main>
+</div>
+
+<script>
+{
+const V={
+"Cap 9: Las fiestas":{
+"Las celebraciones":"el aniversario (de bodas)|(wedding) anniversary;la boda|wedding;el cumpleaños|birthday;el día de fiesta|holiday;la fiesta|party;el/la invitado/a|guest;la Navidad|Christmas;la quinceañera|young woman's 15th birthday;la sorpresa|surprise;brindar|to toast (drink);celebrar|to celebrate;divertirse (e:ie)|to have fun;invitar|to invite;pasarlo bien/mal|to have a good/bad time;regalar|to give (a gift);reírse (e:i)|to laugh;relajarse|to relax;sonreír (e:i)|to smile;sorprender|to surprise",
+"Los postres y otras comidas":"la botella (de vino)|bottle (of wine);el champán|champagne;los dulces|sweets; candy;el flan (de caramelo)|baked (caramel) custard;la galleta|cookie;el helado|ice cream;el pastel (de chocolate)|(chocolate) cake; pie;el postre|dessert",
+"Las relaciones personales":"la amistad|friendship;el amor|love;el divorcio|divorce;el estado civil|marital status;el matrimonio|marriage;la pareja|(married) couple; partner;el/la recién casado/a|newlywed;casarse (con)|to get married (to);comprometerse (con)|to get engaged (to);divorciarse (de)|to get divorced (from);enamorarse (de)|to fall in love (with);llevarse bien/mal (con)|to get along well/badly (with);odiar|to hate;romper (con)|to break up (with);salir (con)|to go out (with); to date;separarse (de)|to separate (from);tener una cita|to have a date/appointment;casado/a|married;divorciado/a|divorced;juntos/as|together;separado/a|separated;soltero/a|single;viudo/a|widower/widow",
+"Las etapas de la vida":"la adolescencia|adolescence;la edad|age;las etapas de la vida|the stages of life;la juventud|youth;la madurez|maturity; middle age;la muerte|death;el nacimiento|birth;la niñez|childhood;la vejez|old age;cambiar (de)|to change;graduarse (de/en)|to graduate (from/in);jubilarse|to retire (from work);nacer|to be born",
+"Palabras adicionales":"la alegría|happiness;el beso|kiss;conmigo|with me;contigo|with you;¡Felicidades! / ¡Felicitaciones!|Congratulations!;¡Feliz cumpleaños!|Happy birthday!"},
+"Cap 10: En el consultorio":{
+"El cuerpo":"la boca|mouth;el brazo|arm;la cabeza|head;el corazón|heart;el cuello|neck;el cuerpo|body;el dedo|finger;el dedo del pie|toe;el estómago|stomach;la garganta|throat;el hueso|bone;la nariz|nose;el oído|(sense of) hearing; inner ear;el ojo|eye;la oreja|(outer) ear;el pie|foot;la pierna|leg;la rodilla|knee;el tobillo|ankle",
+"La salud":"el accidente|accident;el antibiótico|antibiotic;la aspirina|aspirin;la clínica|clinic;el consultorio|doctor's office;el/la dentista|dentist;el/la doctor(a)|doctor;el dolor (de cabeza)|(head)ache; pain;el/la enfermero/a|nurse;el examen médico|physical exam;la farmacia|pharmacy;la gripe|flu;el hospital|hospital;la infección|infection;la máscara|mask;el medicamento|medication;la medicina|medicine;la operación|operation;el/la paciente|patient;la pastilla|pill;la radiografía|X-ray;la receta|prescription;el resfriado|cold (illness);la sala de emergencia(s)|emergency room;la salud|health;el síntoma|symptom;la tos|cough",
+"Verbos":"caerse|to fall (down);dañar|to damage; to break down;darse con|to bump into; to run into;doler (o:ue)|to hurt;enfermarse|to get sick;estar enfermo/a|to be sick;estornudar|to sneeze;lastimarse (el pie)|to injure (one's foot);olvidar|to forget;poner una inyección|to give an injection;prohibir|to prohibit;recetar|to prescribe;romper|to break;romperse (la pierna)|to break (one's leg);sacar(se) un diente|to have a tooth removed;ser alérgico/a (a)|to be allergic (to);sufrir una enfermedad|to suffer an illness;tener dolor (m.)|to have pain;tener fiebre (f.)|to have a fever;tomar la temperatura|to take someone's temperature;torcerse (o:ue) (el tobillo)|to sprain (one's ankle);toser|to cough",
+"Adjetivos":"congestionado/a|congested;embarazada|pregnant;grave|grave; serious;mareado/a|dizzy; nauseated;médico/a|medical;saludable|healthy;sano/a|healthy",
+"Adverbios y conjunción":"a menudo|often;a tiempo|on time;a veces|sometimes;además (de)|furthermore; besides;apenas|hardly; scarcely;así|like this; so;bastante|enough; rather;casi|almost;con frecuencia|frequently;de niño/a|as a child;de vez en cuando|from time to time;despacio|slowly;menos|less;muchas veces|a lot; many times;poco|little;por lo menos|at least;pronto|soon;rápido|quickly;todos los días|every day;mientras|while"},
+"Cap 11: La tecnología":{
+"El carro":"la autopista|highway;el baúl|trunk;la calle|street;la carretera|highway; (main) road;el capó / el cofre|hood;el carro / el coche|car;la circulación / el tráfico|traffic;el garaje / el taller (mecánico)|garage; repair shop;la gasolina|gasoline;la gasolinera|gas station;la licencia de conducir|driver's license;la llanta|tire;el/la mecánico/a|mechanic;el navegador GPS|GPS;el parabrisas|windshield;la policía|police (force);la velocidad máxima|speed limit;el volante|steering wheel;arrancar|to start;arreglar|to fix; to arrange;bajar(se) de|to get off of/out of (a vehicle);conducir / manejar|to drive;estacionar|to park;llenar (el tanque)|to fill (the tank);parar|to stop;revisar (el aceite)|to check (the oil);subir(se) a|to get on/into (a vehicle)",
+"Verbos recíprocos":"abrazar(se)|to hug; to embrace (each other);ayudar(se)|to help (each other);besar(se)|to kiss (each other);encontrar(se) (o:ue)|to meet; to run into (each other);saludar(se)|to greet (each other)",
+"La computadora":"el archivo|file;la arroba|@ symbol;el blog|blog;el buscador|browser;la computadora (portátil)|(portable) computer; laptop;la conexión inalámbrica|wireless connection;la contraseña|password;la dirección electrónica|e-mail address;la impresora|printer;Internet|Internet;el mensaje de texto|text message;la página principal|home page;la pantalla|screen;el perfil|profile;el programa de computación|software;el ratón|mouse;la red|network; Web;el sitio web|website;la tableta|tablet;el teclado|keyboard;borrar|to erase;cargar|to charge; to upload;chatear|to chat;conectarse a Internet|to get connected to the Internet;descargar|to download;escanear|to scan;grabar|to record;guardar|to save;imprimir|to print",
+"La tecnología":"la aplicación|app;la batería|battery;la cámara digital|digital camera;el canal|(TV) channel;el cargador|charger;el control remoto|remote control;el correo de voz|voice mail;el puerto USB|USB port;el radio|radio (set);el (teléfono) celular|(cell) phone;el televisor|television set;apagar|to turn off;funcionar|to work;llamar|to call;poner / prender|to turn on;sonar (o:ue)|to ring;textear|to text;descompuesto/a|not working; out of order;lento/a|slow;lleno/a|full",
+"Otras palabras y expresiones":"por aquí|around here;por ejemplo|for example;por eso|that's why; therefore;por fin|finally"},
+"Cap 12: La vivienda":{
+"Las viviendas":"las afueras|suburbs; outskirts;el alquiler|rent (payment);el ama (m., f.) de casa|homemaker;el barrio|neighborhood;el edificio de apartamentos|apartment building;el/la vecino/a|neighbor;la vivienda|housing;alquilar|to rent;mudarse|to move (from one house to another)",
+"Los cuartos y otros lugares":"el altillo|attic;el balcón|balcony;la cocina|kitchen;el comedor|dining room;el dormitorio|bedroom;la entrada|entrance;la escalera|stairs;el garaje|garage;el jardín|garden; yard;la oficina|office;el pasillo|hallway;el patio|patio; yard;la sala|living room;el sótano|basement",
+"La mesa":"la copa|wineglass;la cuchara|(table or large) spoon;el cuchillo|knife;el plato|plate;la servilleta|napkin;la taza|cup;el tenedor|fork;el vaso|glass",
+"Los muebles y otras cosas":"la alfombra|carpet; rug;la almohada|pillow;el armario|closet;el cartel|poster;la cómoda|chest of drawers;las cortinas|curtains;el cuadro|picture;el estante|bookcase; bookshelves;la lámpara|lamp;la luz|light; electricity;la manta|blanket;la mesita|end table;la mesita de noche|night stand;los muebles|furniture;la pared|wall;la pintura|painting; picture;el sillón|armchair;el sofá|sofa",
+"Los electrodomésticos":"la cafetera|coffee maker;la cocina / la estufa|stove;el congelador|freezer;el electrodoméstico|electric appliance;el horno|oven;la lavadora|washing machine;el lavaplatos|dishwasher;el microondas|microwave;el refrigerador|refrigerator;la secadora|clothes dryer;la tostadora|toaster",
+"Los quehaceres domésticos":"arreglar|to straighten up;barrer el suelo|to sweep the floor;cocinar|to cook;ensuciar|to get (something) dirty;hacer la cama|to make the bed;hacer quehaceres domésticos|to do household chores;lavar (el suelo, los platos)|to wash (the floor, the dishes);limpiar la casa|to clean the house;pasar la aspiradora|to vacuum;planchar la ropa|to iron the clothes;poner la mesa|to set the table;quitar la mesa|to clear the table;quitar el polvo|to dust;sacar la basura|to take out the trash;sacudir los muebles|to dust the furniture",
+"Verbos y expresiones verbales":"aconsejar|to advise;insistir (en)|to insist (on);mandar|to order;recomendar (e:ie)|to recommend;rogar (o:ue)|to beg;sugerir (e:ie)|to suggest;Es bueno que…|It's good that…;Es importante que…|It's important that…;Es malo que…|It's bad that…;Es mejor que…|It's better that…;Es necesario que…|It's necessary that…;Es urgente que…|It's urgent that…"}
+};
+const Q=[
+["6.3","Ayer yo ___ (llegar) tarde a clase.","llegué",["llegé","llegó","llegaba"],"-gar verbs change to -gué in the yo form."],
+["6.3","Ellos ___ (comer) en un restaurante anoche.","comieron",["comaron","comían","comimos"],"The -er preterite ellos ending is -ieron."],
+["6.3","Tú ___ (escribir) el ensayo el lunes.","escribiste",["escribistes","escribisté","escribías"],"The tú preterite ending is -iste, with no final s."],
+["6.3","Yo ___ (empezar) la tarea a las ocho.","empecé",["empezé","empezó","empiezo"],"-zar verbs change to -cé in the yo form."],
+["6.3","Mi abuela ___ (leer) el periódico.","leyó",["leió","leía","lió"],"In leer, the i becomes y in the 3rd person: leyó."],
+["9.1","Ayer nosotros ___ (tener) un examen.","tuvimos",["tenimos","tuvemos","tuviemos"],"Tener has a u-stem: tuv-."],
+["9.1","Ellos ___ (decir) la verdad.","dijeron",["dijieron","decieron","dicieron"],"j-stem verbs drop the i: dijeron."],
+["9.1","¿Qué ___ (hacer) Marta el sábado?","hizo",["hico","hació","hice"],"Hacer → hizo. The c changes to z."],
+["9.1","Yo ___ (poner) los regalos en la mesa.","puse",["poní","pusé","pusí"],"Poner has a u-stem: pus-. Irregular preterites take no accent."],
+["9.1","Mis amigos ___ (traer) comida a la fiesta.","trajeron",["trajieron","traeron","traieron"],"Traer has a j-stem, so no i: trajeron."],
+["9.1","La camarera me ___ (dar) el menú.","dio",["dió","dío","daba"],"Dar → di, diste, dio, with no accents."],
+["9.1","Anoche ___ (haber) una fiesta en mi casa.","hubo",["hay","habió","había"],"Hay in the preterite is hubo."],
+["9.1","Yo ___ (venir) a la escuela en autobús.","vine",["viní","vení","vino"],"Venir has an i-stem: vin-. Yo → vine."],
+["9.2","Conocí a mi novia en 2023 means…","I met my girlfriend in 2023.",["I knew my girlfriend in 2023.","I know my girlfriend.","I wanted to meet my girlfriend."],"Conocer in the preterite = to meet."],
+["9.2","Supimos la verdad anoche means…","We found out the truth last night.",["We knew the truth last night.","We know the truth.","We tried to know the truth."],"Saber in the preterite = to find out."],
+["9.2","No quise ir a la fiesta means…","I refused to go to the party.",["I went to the party.","I tried to go to the party.","I couldn't go to the party."],"No + querer in the preterite = refused."],
+["9.2","Pudimos terminar el proyecto means…","We managed to finish the project.",["We could maybe finish it.","We failed to finish it.","We wanted to finish it."],"Poder in the preterite = managed / succeeded."],
+["9.3","¿___ es tu número de teléfono?","Cuál",["Qué","Cuáles","Quién"],"¿Cuál es…? asks for a specific piece of information."],
+["9.3","¿___ es el flan?","Qué",["Cuál","Cuáles","Cómo"],"Use qué to ask for a definition."],
+["9.3","¿___ colores te gustan?","Qué",["Cuáles","Cuál","Cuántos de"],"Right before a noun, use qué, never cuál."],
+["9.3","¿___ son tus medias, las negras o las blancas?","Cuáles",["Qué","Cuál","Quiénes"],"It's a choice between plural options, so cuáles."],
+["9.4","¿Quieres ir al cine ___? (with me)","conmigo",["con mí","con me","con yo"],"con + mí = conmigo."],
+["9.4","Este regalo es para ___. (you, tú)","ti",["tú","te","tí"],"After a preposition, use ti (no accent)."],
+["9.4","El secreto es entre ___ y ___.","tú / yo",["ti / mí","te / me","ti / yo"],"Entre takes the subject pronouns tú and yo."],
+["10.1","De niño, yo ___ (ir) al parque todos los días.","iba",["fui","iría","vaya"],"Habitual past action, and ir → iba is irregular."],
+["10.1","Nosotros ___ (ser) muy buenos amigos.","éramos",["eramos","fuimos","serábamos"],"Ser → éramos in the imperfect, with an accent."],
+["10.1","Cuando eran pequeños, ellos ___ (ver) dibujos animados.","veían",["vían","vieron","veyeron"],"Ver → veía (irregular, keeps the e)."],
+["10.1","Nosotros ___ (cantar) en el coro.","cantábamos",["cantabamos","cantamos","cantíamos"],"The nosotros -ar imperfect has an accent: -ábamos."],
+["10.1","En la fiesta ___ (haber) mucha gente.","había",["hubo","habió","hay"],"For description in the past, había."],
+["10.2","Yo ___ la tele cuando sonó el teléfono.","miraba",["miré","miro","mirara"],"The ongoing action that gets interrupted takes the imperfect."],
+["10.2","Mientras ella leía, su hermano ___ (llegar).","llegó",["llegaba","llega","llegué"],"The interrupting event takes the preterite."],
+["10.2","___ las tres de la tarde cuando empezó la tormenta.","Eran",["Fueron","Fue","Era"],"Time in the past takes the imperfect, plural with tres: Eran."],
+["10.2","La película ___ (empezar) a las nueve.","empezó",["empezaba","empieza","empezé"],"The start of an action takes the preterite."],
+["10.2","Cuando tenía cinco años, ___ (vivir) en Ohio.","vivía",["viví","vivió","vivo"],"Age and background description take the imperfect."],
+["10.2","Me caí, me lastimé el pie y ___ al médico.","fui",["iba","voy","fue"],"A series of completed actions takes the preterite."],
+["10.3","Se ___ (vender) casas aquí.","venden",["vende","vendo","vendemos"],"Impersonal se: casas is plural, so venden."],
+["10.3","A mí ___ las llaves. (I lost the keys)","se me perdieron",["me se perdieron","se me perdió","se perdí"],"se + me + verb agreeing with las llaves (plural)."],
+["10.3","A Juan ___ el vaso. (he dropped)","se le cayó",["se lo cayó","le se cayó","se le cayeron"],"se + le + verb agreeing with el vaso (singular)."],
+["10.3","Se ___ español en Costa Rica.","habla",["hablan","hablamos","hablo"],"Impersonal se with a singular noun: habla."],
+["10.4","fácil → adverb","fácilmente",["facilmente","fácilamente","fácilmento"],"Add -mente, and the accent stays."],
+["10.4","rápido → -mente adverb","rápidamente",["rápidomente","rapidomente","rápidemente"],"Use the feminine form (rápida) + -mente."],
+["10.4","Habló ___ y ___ (clear and slow).","clara / lentamente",["claramente / lentamente","claro / lento","clara / lenta"],"With two adverbs, only the last one gets -mente."],
+["10.4","'De vez en cuando' means…","from time to time",["often","on time","every day"],"De vez en cuando = from time to time."],
+["11.1","Affirmative tú command of hacer","haz",["hace","haga","hazte"],"An irregular tú command: haz."],
+["11.1","Negative tú command of poner","no pongas",["no pones","no pon","no ponga"],"yo pongo → no pongas."],
+["11.1","Negative tú command of sacar","no saques",["no sacas","no saces","no saque"],"-car → qu: no saques."],
+["11.1","Affirmative tú command of salir","sal",["sale","sala","salga"],"An irregular tú command: sal."],
+["11.1","Tell a friend 'erase them' (los archivos)","Bórralos.",["Borra los.","Los borra.","No los borres."],"Attach the pronoun and add an accent: bórralos."],
+["11.1","Negative tú command of ir","no vayas",["no vas","no ves","no ve"],"An irregular negative: no vayas."],
+["11.2","Estudio ___ ser médico.","para",["por"],"Purpose + infinitive = para."],
+["11.2","Caminamos ___ el parque.","por",["para"],"Movement through a place = por."],
+["11.2","Tengo que terminar la tarea ___ mañana.","para",["por"],"A deadline = para."],
+["11.2","Chateé ___ dos horas.","por",["para"],"Duration = por."],
+["11.2","Le di veinte dólares ___ el cargador.","por",["para"],"Exchange = por."],
+["11.2","Este regalo es ___ mi mamá.","para",["por"],"The recipient = para."],
+["11.2","Manejaba a 60 millas ___ hora.","por",["para"],"Unit of measure = por."],
+["11.2","Llegué tarde ___ el tráfico.","por",["para"],"Reason or cause = por."],
+["11.2","Ana trabaja ___ Telecom.","para",["por"],"Employment = para."],
+["11.3","Ellos ___ en el café. (met each other)","se encontraron",["los encontraron","encontraron","nos encontramos"],"Reciprocal action uses se."],
+["11.3","Mi amiga y yo ___ todos los días. (help each other)","nos ayudamos",["se ayudan","nos ayudan","me ayudo"],"Nosotros reciprocal = nos."],
+["11.4","Ella es una amiga ___. (of mine)","mía",["mi","mío","mía de mí"],"A stressed possessive goes after the noun and agrees with amiga."],
+["11.4","—Aquí está mi coche. ¿Dónde está ___? (yours, tú)","el tuyo",["el tu","tuyo","la tuya"],"Possessive pronoun = article + stressed form that agrees with coche."],
+["11.4","Los libros ___ están aquí. (ours)","nuestros",["nuestras","nuestro","los nuestros"],"It goes after the noun and agrees with libros (masc. pl.)."],
+["12.1","El libro ___ compré es interesante.","que",["quien","lo que","qué"],"Que is used for things and is never left out."],
+["12.1","Eva, a ___ conocí anoche, es mi vecina.","quien",["que","lo que","quién"],"After the personal a with a person: quien."],
+["12.1","___ me molesta es el calor.","Lo que",["Que","Quien","Qué"],"It refers to an idea, so lo que."],
+["12.1","Las chicas de ___ te hablé son mis primas.","quienes",["quien","que","lo que"],"People, plural, after a preposition: quienes."],
+["12.2","Ud. command of barrer","barra",["barre","barres","barran"],"barro → barra (-er verb takes -a)."],
+["12.2","Uds. command of limpiar","limpien",["limpian","limpie","limpiad"],"limpio → limpien (-ar verb takes -en)."],
+["12.2","Ud. command of ir","vaya",["va","ve","vaye"],"An irregular formal command: vaya."],
+["12.2","Ud. command of sacar","saque",["saca","sace","saqua"],"c → qu: saque."],
+["12.2","'Sit down' to ustedes","Siéntense.",["Se sienten.","Siéntanse.","Sientense."],"Attach se and add an accent: siéntense."],
+["12.2","'Don't worry' to usted","No se preocupe.",["No preocúpese.","No se preocupa.","No te preocupes."],"Negative: the pronoun goes before the verb."],
+["Vocab","la boda","wedding",["divorce","birthday","friendship"],"Cap 9"],
+["Vocab","jubilarse","to retire",["to be born","to graduate","to celebrate"],"Cap 9"],
+["Vocab","la vejez","old age",["youth","childhood","death"],"Cap 9"],
+["Vocab","comprometerse","to get engaged",["to get married","to break up","to fall in love"],"Cap 9"],
+["Vocab","toser","to cough",["to sneeze","to hurt","to prescribe"],"Cap 10"],
+["Vocab","la receta","prescription",["recipe card","X-ray","pill"],"Cap 10"],
+["Vocab","torcerse el tobillo","to sprain one's ankle",["to break one's leg","to hurt one's foot","to bump into"],"Cap 10"],
+["Vocab","mareado/a","dizzy; nauseated",["congested","pregnant","healthy"],"Cap 10"],
+["Vocab","la llanta","tire",["trunk","hood","windshield"],"Cap 11"],
+["Vocab","estacionar","to park",["to start","to stop","to drive"],"Cap 11"],
+["Vocab","la contraseña","password",["screen","profile","keyboard"],"Cap 11"],
+["Vocab","descargar","to download",["to upload","to save","to erase"],"Cap 11"],
+["Vocab","descompuesto/a","not working; out of order",["slow","full","disconnected"],"Cap 11"],
+["Vocab","el sótano","basement",["attic","hallway","balcony"],"Cap 12"],
+["Vocab","quitar la mesa","to clear the table",["to set the table","to dust","to sweep"],"Cap 12"],
+["Vocab","la almohada","pillow",["blanket","rug","curtains"],"Cap 12"],
+["Vocab","sacar la basura","to take out the trash",["to iron the clothes","to vacuum","to make the bed"],"Cap 12"],
+["Vocab","mudarse","to move (houses)",["to rent","to clean","to change"],"Cap 12"]
+];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const C=L=>`var(--c${L})`;
+const LN={'6':'Lección 6 · Repaso','9':'Lección 9 · Las fiestas','10':'Lección 10 · En el consultorio','11':'Lección 11 · La tecnología','12':'Lección 12 · La vivienda'};
+const all=[];for(const ch in V)for(const c in V[ch])for(const p of V[ch][c].split(/;(?! )/)){const[es,en]=p.split('|');all.push({L:ch.match(/\d+/)[0],ch,c,es,en})}
+let known=new Set(store.get('sp3known',[])),missW=new Set(store.get('sp3missW',[])),missQ=new Set(store.get('sp3missQ',[]));
+const save=()=>{store.set('sp3known',[...known]);store.set('sp3missW',[...missW]);store.set('sp3missQ',[...missQ]);badge()};
+const canSay='speechSynthesis' in window;
+const say=t=>{if(!canSay)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\(.*?\)/g,'').replace(/\//g,' o '));u.lang='es-ES';u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+const SPK='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+if(!canSay)$('#cSay').hidden=true;
+
+// answer checking
+const norm=s=>s.toLowerCase().replace(/[¡!¿?.…,]/g,'').replace(/\s+/g,' ').trim();
+const strip=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'');
+function answers(es){const out=new Set();
+ for(let v of es.split(' / ')){const forms=[v.replace(/\s*\(.*?\)\s*/g,' '),v.replace(/[()]/g,'')];
+  for(let f of forms){f=norm(f);let fs=[f];
+   if(/^el\/la /.test(f))fs=[f.replace(/^el\/la /,'el '),f.replace(/^el\/la /,'la ')];
+   fs=fs.flatMap(x=>/o\/a\b/.test(x)?[x.replace(/o\/a\b/g,'o'),x.replace(/o\/a\b/g,'a')]:[x]);
+   fs=fs.flatMap(x=>/\(?es\)?$/.test(x)?[x]:[x]);
+   for(const x of fs){out.add(x);out.add(x.replace(/^(el|la|los|las) /,''))}}}
+ return out}
+function grade(inp,ans){const n=norm(inp);if(!n)return'empty';if(ans.has(n))return'ok';if([...ans].some(a=>strip(a)===strip(n)))return'accent';return'bad'}
+
+// navigation
+const NAV=[['Learn'],['home','Overview','M3 11l9-7 9 7v9h-6v-6H9v6H3z'],['gram','Grammar notes','M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3zM18 20V7'],['list','Vocab list','M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01'],
+['Practice'],['cards','Flashcards','M4 7h13v12H4zM7 4h13v12'],['write','Write it','M4 20h4L19 9l-4-4L4 16zM14 6l4 4'],['match','Match game','M7 7h4v4H7zM13 13h4v4h-4zM11 9h4M9 11v4'],['drill','Verb drills','M5 12h14M12 5l7 7-7 7'],['quiz','Practice quiz','M9 9a3 3 0 1 1 4 2.8c-.8.3-1 .9-1 1.7M12 17h.01M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z'],
+['Review'],['review','My mistakes','M12 8v5M12 16h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z'],['links','Study links','M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1']];
+$('#nav').innerHTML=NAV.map(n=>n.length===1?`<h4>${n[0]}</h4>`:`<button data-v="${n[0]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${n[2]}"/></svg>${n[1]}${n[0]==='review'?'<span class="n" id="rb" hidden></span>':''}</button>`).join('');
+const VT={home:'Overview',gram:'Grammar notes',list:'Vocab list',cards:'Flashcards',write:'Write it',match:'Match game',drill:'Verb drills',quiz:'Practice quiz',review:'My mistakes',links:'Study links'};
+const VD={home:'Vistas Lecciones 9–12 plus grammar 6.3. Everyone studies differently, so pick the way that works for you.',gram:'Rules, charts and examples for all 15 grammar topics, grouped by lesson.',list:'All the vocab by lesson. Cover one side to quiz yourself, or tap the speaker to hear a word.',cards:'Flip each card, say the answer first, then check. Mark the ones you know.',write:'Read the English, type the Spanish, then press Enter to check.',match:'Tap a Spanish word, then its meaning. Try to get all six with no mistakes.',drill:'Pick a verb group, then type the right form for the person shown.',quiz:'Tap an answer to see if it\'s right and why. Filter by lesson or topic.',review:'Words you missed in Write it and questions you missed in the quiz. Go over these before the test.',links:'Extra practice pages from your teacher. They open in a new tab.'};
+const FILT={list:'v',cards:'v',write:'v',match:'v',quiz:'q'};
+let cur='home',L=store.get('sp3L','all');
+function badge(){const n=missW.size+missQ.size;const b=$('#rb');if(b){b.hidden=!n;b.textContent=n}}
+function go(v,keepScroll){if(!VT[v])v='home';cur=v;$$('.view').forEach(s=>s.hidden=s.id!=='v-'+v);$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+ $('#vt').textContent=VT[v];$('#vd').textContent=VD[v];filterBar();R[v]&&R[v]();if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);if(!keepScroll)scrollTo(0,0)}
+function filterBar(){const t=FILT[cur],lf=$('#lf');$('#lrow').hidden=!t;if(!t){lf.innerHTML='';return}
+ const opts=t==='v'?['all','9','10','11','12']:['all','6','9','10','11','12'];if(!opts.includes(L))L='all';
+ lf.innerHTML=opts.map(o=>`<button data-l="${o}" class="${o===L?'on':''}" style="--cc:${o==='all'?'var(--pri)':C(o)}">${o==='all'?'All lessons':'L'+o}</button>`).join('')}
+$('#lf').onclick=e=>{const b=e.target.closest('button');if(!b)return;L=b.dataset.l;store.set('sp3L',L);filterBar();R[cur]&&R[cur]()};
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)};
+$$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(VT[h]&&h!==cur)go(h)});
+const words=()=>all.filter(w=>L==='all'||w.L===L);
+const R={};
+
+// accent buttons
+$$('.acc').forEach(a=>{a.innerHTML=['á','é','í','ó','ú','ñ','ü','¿','¡'].map(c=>`<button type="button" data-c="${c}">${c}</button>`).join('');
+ a.onclick=e=>{const b=e.target.closest('button');if(!b)return;const inp=$('#'+a.dataset.for),s=inp.selectionStart??inp.value.length,en=inp.selectionEnd??s;
+  inp.value=inp.value.slice(0,s)+b.dataset.c+inp.value.slice(en);inp.focus();inp.setSelectionRange(s+1,s+1)}});
+
+// HOME
+R.home=()=>{const kn=all.filter(w=>known.has(w.es)).length,best=store.get('sp3best',null);
+ $('#stats').innerHTML=`<div class="stat"><b>${kn}<span class="small"> / ${all.length}</span></b><span>flashcards known</span><div class="meter"><i style="width:${kn/all.length*100}%"></i></div></div>
+ <div class="stat"><b>${store.get('sp3wOk',0)}</b><span>words written correctly</span></div>
+ <div class="stat"><b>${best==null?'–':best+'%'}</b><span>best full-quiz score</span></div>
+ <div class="stat"><b>${missW.size+missQ.size}</b><span>mistakes to review</span></div>`};
+// lessons overview (built once from grammar cards)
+{const G=$$('.g'),lOf=g=>{const n=g.id.slice(1);return n.length===3?n.slice(0,2):n[0]};
+ let lastL='',toc='';G.forEach(g=>{const l=lOf(g);g.style.setProperty('--cc',C(l));
+  if(l!==lastL){const h=document.createElement('h2');h.className='lh';h.style.setProperty('--cc',C(l));h.textContent=LN[l];g.before(h);toc+=`<h4 style="--cc:${C(l)}">${esc(LN[l])}</h4>`;lastL=l}
+  const t=g.querySelector('h3 span').textContent,name=g.querySelector('h3').textContent.replace(t,'').trim();
+  toc+=`<a href="#${g.id}" data-g="${g.id}" style="--cc:${C(l)}">${esc(t)} ${esc(name)}</a>`});
+ $('#toc').innerHTML=toc;
+ $('#lessons').innerHTML=['6','9','10','11','12'].map(l=>{const gs=G.filter(g=>lOf(g)===l),nw=all.filter(w=>w.L===l).length;
+  return `<div class="lc" style="--cc:${C(l)}"><h3>${esc(LN[l])}</h3><div class="mute">${nw?nw+' vocab words · ':''}${gs.length} grammar topic${gs.length>1?'s':''}</div>
+  <div class="chips">${gs.map(g=>{const t=g.querySelector('h3 span').textContent;return `<a href="#${g.id}" data-g="${g.id}">${esc(t)} ${esc(g.querySelector('h3').textContent.replace(t,'').trim())}</a>`}).join('')}${nw?`<a href="#list" data-lv="${l}">Vocab →</a>`:''}</div></div>`}).join('');
+ document.addEventListener('click',e=>{const a=e.target.closest('a[data-g],a[data-lv]');if(!a)return;e.preventDefault();
+  if(a.dataset.lv){L=a.dataset.lv;store.set('sp3L',L);go('list');return}
+  if(cur!=='gram')go('gram',true);requestAnimationFrame(()=>document.getElementById(a.dataset.g).scrollIntoView({behavior:'smooth'}))})}
+
+// VOCAB LIST
+let cover='none';
+R.list=()=>{const q=norm($('#ls').value);let h='';
+ for(const ch in V){const l=ch.match(/\d+/)[0];if(L!=='all'&&l!==L)continue;let s='';
+  for(const c in V[ch]){const ws=all.filter(w=>w.ch===ch&&w.c===c&&(!q||strip(norm(w.es)).includes(strip(q))||w.en.toLowerCase().includes(q)));
+   if(ws.length)s+=`<div class="cat"><h3>${esc(c)}</h3>${ws.map(w=>`<div class="w">${canSay?`<button class="say" data-say="${esc(w.es)}" aria-label="Hear ${esc(w.es)}">${SPK}</button>`:'<span></span>'}<span class="es${cover==='es'?' hid':''}">${esc(w.es)}</span><span class="en${cover==='en'?' hid':''}">${esc(w.en)}</span></div>`).join('')}</div>`}
+  if(s)h+=`<div class="grp" style="--cc:${C(l)}"><h2>${esc(ch)}</h2><div class="cats">${s}</div></div>`}
+ $('#lbody').innerHTML=h||'<p class="mute">No words match that search.</p>';$('#coverHint').hidden=cover==='none'};
+$('#ls').oninput=()=>R.list();
+$('#cover').onclick=e=>{const b=e.target.closest('button');if(!b)return;cover=b.dataset.c;$$('#cover button').forEach(x=>x.classList.toggle('on',x===b));R.list()};
+$('#lbody').onclick=e=>{const s=e.target.closest('[data-say]');if(s){say(s.dataset.say);return}const h=e.target.closest('.hid');if(h)h.classList.toggle('rev')};
+
+// FLASHCARDS
+let deck=[],ci=0,enFirst=false;
+R.cards=()=>{let d=words();if($('#cOnly').checked){const r=d.filter(w=>!known.has(w.es));if(r.length)d=r}deck=d;ci=0;card()};
+function card(){const w=deck[ci];if(!w)return;$('#fc').classList.remove('flip');$('#fc').style.setProperty('--cc',C(w.L));$('.prog i#cP').style.setProperty('--cc',C(w.L));
+ const a=enFirst?w.en:w.es,b=enFirst?w.es:w.en,tag=`L${w.L} · ${esc(w.c)}`;
+ $('#cF').innerHTML=`<div>${esc(a)}<small>${tag}</small></div>`;$('#cB').innerHTML=`<div>${esc(b)}<small>${tag}</small></div>`;
+ $('#cN').textContent=`Card ${ci+1} of ${deck.length}`;$('#cP').style.width=((ci+1)/deck.length*100)+'%';
+ const k=known.has(w.es);$('#cKnow').classList.toggle('on',k);$('#cKnow').textContent=k?'✓ Known':'I know this'}
+const flip=()=>$('#fc').classList.toggle('flip');
+$('#fc').onclick=flip;$('#cFlip').onclick=flip;
+$('#cNext').onclick=()=>{ci=(ci+1)%deck.length;card()};$('#cPrev').onclick=()=>{ci=(ci-1+deck.length)%deck.length;card()};
+$('#cShuf').onclick=()=>{deck=shuffle(deck);ci=0;card()};
+$('#cDir').onclick=()=>{enFirst=!enFirst;$('#cDir').textContent=enFirst?'Spanish first':'English first';card()};
+$('#cSay').onclick=()=>say(deck[ci].es);
+$('#cKnow').onclick=()=>{const w=deck[ci];known.has(w.es)?known.delete(w.es):known.add(w.es);save();card()};
+$('#cOnly').onchange=()=>R.cards();
+document.addEventListener('keydown',e=>{if(cur!=='cards'||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+ if(e.key==='ArrowRight')$('#cNext').click();else if(e.key==='ArrowLeft')$('#cPrev').click();else if(e.key===' '){e.preventDefault();flip()}});
+
+// WRITE IT
+let wq=[],wi=0,wDone=false,wRight=0,wTried=0;
+R.write=()=>{wq=shuffle(words());wi=0;wRight=wTried=0;wShow()};
+function wShow(){const w=wq[wi];wDone=false;$('#wQ').textContent=w.en;$('#wCat').textContent=`L${w.L} · ${w.c}`;$('#wIn').value='';$('#wFb').hidden=true;
+ $('#wN').textContent=`Word ${wi+1} of ${wq.length}`;$('#wP').style.setProperty('--cc',C(w.L));$('#wP').style.width=((wi+1)/wq.length*100)+'%';
+ $('#wS').textContent=wTried?`${wRight} / ${wTried} right`:'';if(cur==='write')$('#wIn').focus({preventScroll:true})}
+function wCheck(skip){if(wDone){wNext();return}const w=wq[wi],fb=$('#wFb');let g=skip?'skip':grade($('#wIn').value,answers(w.es));
+ if(g==='empty'){$('#wIn').focus();return}wDone=true;wTried++;fb.hidden=false;
+ if(g==='ok'||g==='accent'){wRight++;store.set('sp3wOk',store.get('sp3wOk',0)+1);missW.delete(w.es);fb.className='fb ok';fb.textContent=g==='ok'?`¡Correcto! ${w.es}`:`Correct, but check the accents: ${w.es}`}
+ else{missW.add(w.es);fb.className='fb bad';fb.textContent=(skip?'Answer: ':'Not quite. Answer: ')+w.es}
+ save();$('#wS').textContent=`${wRight} / ${wTried} right`;if(canSay)say(w.es)}
+function wNext(){wi=(wi+1)%wq.length;wShow()}
+$('#wGo').onclick=()=>wCheck();$('#wSkip').onclick=()=>wCheck(true);$('#wNext').onclick=wNext;
+$('#wIn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();wCheck()}};
+
+// MATCH
+let mSel=null,mMoves=0,mLeft=0,mT0=0;
+R.match=()=>{const pool=shuffle(words().filter(w=>w.en.length<34&&w.es.length<30));const seen=new Set(),pick=[];
+ for(const w of pool){if(seen.has(w.en))continue;seen.add(w.en);pick.push(w);if(pick.length===6)break}
+ mSel=null;mMoves=0;mLeft=pick.length;mT0=Date.now();$('#mDone').hidden=true;$('#mS').textContent='0 moves';
+ const btn=(w,i,side)=>`<button data-i="${i}" data-s="${side}" style="--cc:${C(w.L)}">${esc(side==='l'?w.es:w.en)}</button>`;
+ $('#mL').innerHTML=shuffle(pick.map((w,i)=>btn(w,i,'l'))).join('');$('#mR').innerHTML=shuffle(pick.map((w,i)=>btn(w,i,'r'))).join('')};
+$('.mg').onclick=e=>{const b=e.target.closest('button');if(!b||b.classList.contains('done'))return;
+ if(!mSel||mSel.dataset.s===b.dataset.s){if(mSel)mSel.classList.remove('sel');mSel=b;b.classList.add('sel');return}
+ mMoves++;$('#mS').textContent=mMoves+' moves';
+ if(mSel.dataset.i===b.dataset.i){mSel.classList.remove('sel');[mSel,b].forEach(x=>{x.classList.add('done');x.disabled=true});mLeft--;
+  if(mLeft===0){$('#mDone').hidden=false;$('#mDone').textContent=`¡Excelente! All matched in ${mMoves} moves and ${Math.round((Date.now()-mT0)/1000)} seconds.`}}
+ else{const a=mSel;[a,b].forEach(x=>{x.classList.remove('no');void x.offsetWidth;x.classList.add('no')});a.classList.remove('sel')}
+ mSel=null};
+$('#mNew').onclick=()=>R.match();
+
+// VERB DRILLS
+const P=['yo','tú','él / ella / Ud.','nosotros','ellos / Uds.'];
+const D=[];
+const add=(cat,L,verb,tense,forms)=>forms.forEach((f,i)=>f&&D.push({cat,L,verb,tense,per:P[i],a:f}));
+add('pret','6','hablar','Preterite',['hablé','hablaste','habló','hablamos','hablaron']);
+add('pret','6','comer','Preterite',['comí','comiste','comió','comimos','comieron']);
+add('pret','6','escribir','Preterite',['escribí','escribiste','escribió','escribimos','escribieron']);
+add('pret','6','llegar','Preterite',['llegué','llegaste','llegó','llegamos','llegaron']);
+add('pret','6','leer','Preterite',['leí','leíste','leyó','leímos','leyeron']);
+for(const[v,st,j]of[['tener','tuv'],['estar','estuv'],['poder','pud'],['poner','pus'],['saber','sup'],['venir','vin'],['querer','quis'],['hacer','hic'],['decir','dij',1],['traer','traj',1],['conducir','conduj',1]])
+ add('irr','9',v,'Preterite',[st+'e',st+'iste',v==='hacer'?'hizo':st+'o',st+'imos',st+(j?'eron':'ieron')]);
+add('irr','9','dar','Preterite',['di','diste','dio','dimos','dieron']);
+add('irr','9','ser / ir','Preterite',['fui','fuiste','fue','fuimos','fueron']);
+add('imp','10','hablar','Imperfect',['hablaba','hablabas','hablaba','hablábamos','hablaban']);
+add('imp','10','comer','Imperfect',['comía','comías','comía','comíamos','comían']);
+add('imp','10','vivir','Imperfect',['vivía','vivías','vivía','vivíamos','vivían']);
+add('imp','10','ir','Imperfect',['iba','ibas','iba','íbamos','iban']);
+add('imp','10','ser','Imperfect',['era','eras','era','éramos','eran']);
+add('imp','10','ver','Imperfect',['veía','veías','veía','veíamos','veían']);
+for(const[v,a,n]of[['hablar','habla','no hables'],['comer','come','no comas'],['decir','di','no digas'],['hacer','haz','no hagas'],['ir','ve','no vayas'],['poner','pon','no pongas'],['salir','sal','no salgas'],['ser','sé','no seas'],['tener','ten','no tengas'],['venir','ven','no vengas'],['sacar','saca','no saques'],['volver','vuelve','no vuelvas'],['dar','da','no des'],['estar','está','no estés']]){
+ D.push({cat:'tu',L:'11',verb:v,tense:'Tú command',per:'affirmative',a});D.push({cat:'tu',L:'11',verb:v,tense:'Tú command',per:'negative',a:n})}
+for(const[v,a,b]of[['limpiar','limpie','limpien'],['barrer','barra','barran'],['decir','diga','digan'],['pensar','piense','piensen'],['volver','vuelva','vuelvan'],['servir','sirva','sirvan'],['dar','dé','den'],['estar','esté','estén'],['ir','vaya','vayan'],['saber','sepa','sepan'],['ser','sea','sean'],['sacar','saque','saquen'],['jugar','juegue','jueguen'],['almorzar','almuerce','almuercen'],['hacer','haga','hagan'],['poner','ponga','pongan']]){
+ D.push({cat:'ud',L:'12',verb:v,tense:'Formal command',per:'usted',a});D.push({cat:'ud',L:'12',verb:v,tense:'Formal command',per:'ustedes',a:b})}
+const DC=[['all','All verbs','pri'],['pret','Regular preterite (6.3)','6'],['irr','Irregular preterite (9.1)','9'],['imp','Imperfect (10.1)','10'],['tu','Tú commands (11.1)','11'],['ud','Ud./Uds. commands (12.2)','12']];
+let dCat='all',dq=[],di=0,dDone=false,dR=0,dT=0;
+$('#dCat').innerHTML=DC.map(([k,t,c])=>`<button data-k="${k}" class="${k==='all'?'on':''}" style="--cc:${c==='pri'?'var(--pri)':C(c)}">${t}</button>`).join('');
+$('#dCat').onclick=e=>{const b=e.target.closest('button');if(!b)return;dCat=b.dataset.k;$$('#dCat button').forEach(x=>x.classList.toggle('on',x===b));R.drill()};
+R.drill=()=>{dq=shuffle(D.filter(d=>dCat==='all'||d.cat===dCat));di=0;dR=dT=0;dShow()};
+function dShow(){const d=dq[di];dDone=false;$('#dT').textContent=d.tense;$('#dQ').textContent=d.verb;$('#dPer').innerHTML=`<span class="persona" style="color:${C(d.L)}">${esc(d.per)}</span>`;
+ $('#dIn').value='';$('#dFb').hidden=true;$('#dN').textContent=`${di+1} of ${dq.length}`;$('#dP').style.setProperty('--cc',C(d.L));$('#dP').style.width=((di+1)/dq.length*100)+'%';
+ $('#dS').textContent=dT?`${dR} / ${dT} right`:'';if(cur==='drill')$('#dIn').focus({preventScroll:true})}
+function dCheck(skip){if(dDone){dNext();return}const d=dq[di],fb=$('#dFb'),g=skip?'skip':grade($('#dIn').value,new Set([norm(d.a),norm(d.a).replace(/^no /,'no ')]));
+ if(g==='empty'){$('#dIn').focus();return}dDone=true;dT++;fb.hidden=false;
+ if(g==='ok'||g==='accent'){dR++;fb.className='fb ok';fb.textContent=g==='ok'?`¡Correcto! ${d.a}`:`Right verb, but check the accent: ${d.a}`}
+ else{fb.className='fb bad';fb.textContent=(skip?'Answer: ':'Not quite. Answer: ')+d.a}
+ $('#dS').textContent=`${dR} / ${dT} right`}
+function dNext(){di=(di+1)%dq.length;dShow()}
+$('#dGo').onclick=()=>dCheck();$('#dSkip').onclick=()=>dCheck(true);$('#dNext').onclick=dNext;
+$('#dIn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();dCheck()}};
+
+// QUIZ
+const qL=q=>q[0]==='Vocab'?q[4].match(/\d+/)[0]:q[0].split('.')[0];
+let cq=[],qr=0,qd=0;
+R.quiz=()=>{const pool=Q.map((q,i)=>({q,i})).filter(x=>L==='all'||qL(x.q)===L);
+ const tops=['All topics',...new Set(pool.map(x=>x.q[0]))],prev=$('#qT').value;
+ $('#qT').innerHTML=tops.map(t=>`<option>${esc(t)}</option>`).join('');if(tops.includes(prev))$('#qT').value=prev;qBuild()};
+function qBuild(){const t=$('#qT').value;cq=shuffle(Q.map((q,i)=>({q,i})).filter(x=>(L==='all'||qL(x.q)===L)&&(t==='All topics'||x.q[0]===t)));qr=qd=0;
+ $('#qL').innerHTML=cq.map(({q},n)=>{const o=shuffle([q[2],...q[3]]);return `<div class="qc" style="--cc:${C(qL(q))}" data-n="${n}"><span class="tag">${q[0]==='Vocab'?'Vocab · '+esc(q[4]):esc(q[0])}</span><p>${esc(q[1])}</p><div class="opts">${o.map(x=>`<button>${esc(x)}</button>`).join('')}</div><div class="why">${esc(q[0]==='Vocab'?'':q[4])}</div></div>`}).join('');qScore()}
+function qScore(){$('#qS').textContent=qd?`${qr} / ${qd} correct · ${Math.round(qr/qd*100)}%`:`${cq.length} questions`;$('#qP').style.width=(cq.length?qd/cq.length*100:0)+'%';
+ if(qd&&qd===cq.length&&L==='all'&&$('#qT').value==='All topics'){const p=Math.round(qr/qd*100);if(p>store.get('sp3best',-1))store.set('sp3best',p)}}
+$('#qL').onclick=e=>{const b=e.target.closest('.opts button');if(!b)return;const d=b.closest('.qc');if(d.classList.contains('done'))return;
+ const{q,i}=cq[+d.dataset.n];d.classList.add('done');qd++;$$(`.qc[data-n="${d.dataset.n}"] .opts button`).forEach(x=>{if(x.textContent===q[2])x.classList.add('right')});
+ if(b.textContent===q[2]){qr++;missQ.delete(i)}else{b.classList.add('wrong');missQ.add(i)}save();qScore()};
+$('#qT').onchange=qBuild;$('#qNew').onclick=qBuild;
+
+// REVIEW
+R.review=()=>{const ws=all.filter(w=>missW.has(w.es)),qs=[...missQ].map(i=>Q[i]).filter(Boolean);
+ if(!ws.length&&!qs.length){$('#rBody').innerHTML='<div class="panel"><b>Nothing to review yet.</b><p class="mute" style="margin:6px 0 0">Try Write it or the Practice quiz. Anything you miss will show up here.</p></div>';return}
+ $('#rBody').innerHTML=(ws.length?`<div class="cat" style="margin-bottom:14px"><h3>Words to practice (${ws.length})</h3>${ws.map(w=>`<div class="w">${canSay?`<button class="say" data-say="${esc(w.es)}" aria-label="Hear ${esc(w.es)}">${SPK}</button>`:'<span></span>'}<span class="es" style="color:${C(w.L)}">${esc(w.es)}</span><span class="en">${esc(w.en)}</span></div>`).join('')}</div>`:'')+
+ (qs.length?`<div class="cat" style="margin-bottom:14px"><h3>Quiz questions you missed (${qs.length})</h3>${qs.map(q=>`<div class="w" style="grid-template-columns:auto minmax(0,1fr)"><span class="small" style="color:${C(qL(q))};font-weight:700">${esc(q[0])}</span><span>${esc(q[1])} → <b>${esc(q[2])}</b>${q[0]==='Vocab'?'':`<br><span class="mute small">${esc(q[4])}</span>`}</span></div>`).join('')}</div>`:'')+
+ `<button id="rClear">Clear my mistakes</button>`;
+ $('#rClear').onclick=()=>{missW.clear();missQ.clear();save();R.review()}};
+$('#rBody').onclick=e=>{const s=e.target.closest('[data-say]');if(s)say(s.dataset.say)};
+
+badge();go(location.hash.slice(1)||'home');
+}
+</script>
+</body>
+</html>
