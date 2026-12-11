@@ -87,6 +87,7 @@ h2.sec{font-size:19px;margin:0 0 12px}
 </style>
 <section class="view" id="v-home">
 <div class="stats" id="stats"></div>
+<div id="focusHome" hidden style="margin-bottom:26px"></div>
 <div class="mh"><h2>1 · Learn it</h2><span>Read and get familiar</span></div>
 <div class="modes">
 <button class="mode" data-go="gram"><em>Reading</em><b>Grammar notes</b><span>Rules, charts and examples for every topic.</span></button>
@@ -101,7 +102,7 @@ h2.sec{font-size:19px;margin:0 0 12px}
 </div>
 <div class="mh"><h2>3 · Test yourself</h2><span>Find out what's still shaky</span></div>
 <div class="modes">
-<button class="mode" data-go="quiz"><em>Testing</em><b>Practice quiz</b><span>Multiple choice with explanations.</span></button>
+<button class="mode" data-go="quiz"><em>Testing</em><b>Practice tests</b><span>All units or one lesson. Adaptive, and tells you what to work on.</span></button>
 <button class="mode" data-go="review"><em>Fix weak spots</em><b>My mistakes</b><span>Everything you missed, in one place.</span></button>
 <button class="mode" data-go="links"><em>Extra practice</em><b>Study links</b><span>Your teacher's Colby practice pages.</span></button>
 </div>
@@ -403,18 +404,63 @@ th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;verti
 </section>
 
 <style>
-.qc{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--cc);border-radius:14px;padding:14px 18px;margin-bottom:10px}
-.qc .tag{font-size:12px;font-weight:700;color:var(--cc)}.qc p{margin:2px 0 10px;font-size:17px;font-weight:500}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px}
-.opts button{font-weight:500;justify-content:flex-start;text-align:left;line-height:1.3;padding:8px 12px}
+.setup{display:grid;gap:18px}
+.setup h2{font-size:17px;margin:0 0 10px}
+.scopes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:10px}
+.scope{all:unset;box-sizing:border-box;cursor:pointer;background:var(--panel);border:2px solid var(--line);border-left:6px solid var(--cc);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.scope b{font-size:16px}.scope span{font-size:13px;color:var(--mute)}
+.scope.on{border-color:var(--cc);background:color-mix(in srgb,var(--cc) 9%,var(--panel))}.scope:focus-visible{outline:3px solid var(--c11)}
+.sizes{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sizes button{min-width:56px}.sizes button.on{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.range{display:flex;gap:12px;align-items:center;margin-top:12px}.range input{flex:1;accent-color:var(--c11);height:30px}.range b{min-width:80px;text-align:right}
+.acc-note{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:10px;padding:10px 14px;font-size:14px;margin-top:12px}
+.lvl{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;white-space:nowrap}
+.lvl.l0{background:var(--badbg);color:var(--bad)}.lvl.l1{background:light-dark(#fef3c7,#3a3010);color:light-dark(#92400e,#fcd34d)}.lvl.l2{background:light-dark(#dbeafe,#172a4d);color:light-dark(#1e40af,#93c5fd)}.lvl.l3{background:var(--okbg);color:var(--ok)}
+.switch{display:flex;gap:12px;align-items:flex-start;cursor:pointer}.switch input{width:22px;height:22px;margin-top:2px;accent-color:var(--c11)}
+.tq{padding:26px 26px 22px}.tq .tag{font-size:13px;font-weight:700;color:var(--cc)}
+.tq .p{font-size:clamp(20px,3vw,26px);font-weight:700;margin:6px 0 18px;line-height:1.3}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.opts button{font-weight:500;text-align:left;line-height:1.3;padding:10px 14px;min-height:54px;display:flex;gap:10px;align-items:center;font-size:17px}
+.opts button kbd{font:600 12px Figtree,sans-serif;border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:var(--mute);flex:none}
 .opts button.right{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}.opts button.wrong{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
-.qc .why{display:none;margin-top:8px;font-size:14px;color:var(--mute)}.qc.done .why{display:block}
-select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:0 10px}
+.why{margin-top:14px;font-size:15px}
+.thead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--mute)}
+.res-top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.ring{width:130px;height:130px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--cc) calc(var(--p)*1%),var(--soft) 0)}
+.ring div{width:100px;height:100px;border-radius:50%;background:var(--panel);display:grid;place-items:center;text-align:center;line-height:1.1}.ring b{font-size:30px}.ring span{font-size:12px;color:var(--mute)}
+@media(max-width:520px){.res-top{grid-template-columns:minmax(0,1fr);justify-items:start}}
+.focus{display:grid;gap:10px}
+.fitem{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--cc);border-radius:12px;padding:12px 14px}
+.fitem .n{width:30px;height:30px;border-radius:50%;background:var(--cc);color:#fff;display:grid;place-items:center;font-weight:800}
+.fitem b{display:block}.fitem small{color:var(--mute);font-size:13px}
+@media(max-width:600px){.fitem{grid-template-columns:30px minmax(0,1fr)}.fitem>button{grid-column:2;justify-self:start;min-height:38px}}
+.bd{display:grid;gap:6px}
+.brow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 52px auto;gap:10px;align-items:center;font-size:14px;padding:6px 0;border-top:1px solid var(--line)}
+.brow:first-child{border-top:0}.bar2{height:9px;background:var(--soft);border-radius:99px;overflow:hidden}.bar2 i{display:block;height:100%;border-radius:99px}
+.brow .pct{text-align:right;font-weight:700}
+@media(max-width:600px){.brow{grid-template-columns:minmax(0,1fr) 52px;}.brow .bar2{grid-column:1/-1;grid-row:2}.brow .lvl{display:none}}
+.hist{display:grid;gap:6px}.hist div{display:flex;justify-content:space-between;gap:10px;font-size:14px;border-top:1px solid var(--line);padding-top:6px}
+.misslist .w{grid-template-columns:minmax(0,1fr)}
 </style>
 <section class="view" id="v-quiz" hidden>
-<div class="tools"><label for="qT" class="small mute">Topic</label><select id="qT"></select><button id="qNew">Reshuffle</button><span class="score" id="qS"></span></div>
-<div class="prog"><i id="qP"></i></div>
-<div id="qL"></div>
+<div id="tSetup" class="setup">
+ <div class="panel"><h2>1 · What do you want to test?</h2><div class="scopes" id="tScopes"></div></div>
+ <div class="panel"><h2>2 · How many questions?</h2>
+  <div class="sizes" id="tSizes"></div>
+  <div class="range"><input type="range" id="tRange" min="5" max="100" value="25" aria-label="Number of questions"><b id="tRangeV">25 questions</b></div>
+  <div class="acc-note" id="tAcc"></div>
+ </div>
+ <div class="panel"><label class="switch"><input type="checkbox" id="tAdapt" checked><span><b>Adaptive</b><br><span class="mute small">The test sends you more questions on what you're getting wrong, and uses your past tests to pick where to start. Turn it off for an even mix of every topic.</span></span></label></div>
+ <div class="row"><button class="pri" id="tStart" style="min-height:52px;padding:0 28px;font-size:17px">Start test</button><span class="mute small" id="tPool"></span></div>
+ <div class="panel" id="tHist" hidden></div>
+</div>
+<div id="tRun" hidden>
+ <div class="thead"><span id="tCount"></span><span id="tScore"></span></div>
+ <div class="prog"><i id="tProg"></i></div>
+ <div class="panel tq" id="tCard"></div>
+ <div class="row" style="margin-top:12px;justify-content:space-between"><button id="tQuit">End test and see results</button><button class="pri" id="tNext" hidden>Next →</button></div>
+</div>
+<div id="tRes" hidden></div>
 </section>
 
 <section class="view" id="v-review" hidden>
@@ -587,14 +633,14 @@ function grade(inp,ans){const n=norm(inp);if(!n)return'empty';if(ans.has(n))retu
 
 // navigation
 const NAV=[['Learn'],['home','Overview','M3 11l9-7 9 7v9h-6v-6H9v6H3z'],['gram','Grammar notes','M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3zM18 20V7'],['list','Vocab list','M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01'],
-['Practice'],['cards','Flashcards','M4 7h13v12H4zM7 4h13v12'],['write','Write it','M4 20h4L19 9l-4-4L4 16zM14 6l4 4'],['match','Match game','M7 7h4v4H7zM13 13h4v4h-4zM11 9h4M9 11v4'],['drill','Verb drills','M5 12h14M12 5l7 7-7 7'],['quiz','Practice quiz','M9 9a3 3 0 1 1 4 2.8c-.8.3-1 .9-1 1.7M12 17h.01M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z'],
+['Practice'],['cards','Flashcards','M4 7h13v12H4zM7 4h13v12'],['write','Write it','M4 20h4L19 9l-4-4L4 16zM14 6l4 4'],['match','Match game','M7 7h4v4H7zM13 13h4v4h-4zM11 9h4M9 11v4'],['drill','Verb drills','M5 12h14M12 5l7 7-7 7'],['quiz','Practice tests','M9 9a3 3 0 1 1 4 2.8c-.8.3-1 .9-1 1.7M12 17h.01M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z'],
 ['Review'],['review','My mistakes','M12 8v5M12 16h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z'],['links','Study links','M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1']];
 $('#nav').innerHTML=NAV.map(n=>n.length===1?`<h4>${n[0]}</h4>`:`<button data-v="${n[0]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${n[2]}"/></svg>${n[1]}${n[0]==='review'?'<span class="n" id="rb" hidden></span>':''}</button>`).join('');
-const VT={home:'Overview',gram:'Grammar notes',list:'Vocab list',cards:'Flashcards',write:'Write it',match:'Match game',drill:'Verb drills',quiz:'Practice quiz',review:'My mistakes',links:'Study links'};
-const VD={home:'Vistas Lecciones 9–12 plus grammar 6.3. Everyone studies differently, so pick the way that works for you.',gram:'Rules, charts and examples for all 15 grammar topics, grouped by lesson.',list:'All the vocab by lesson. Cover one side to quiz yourself, or tap the speaker to hear a word.',cards:'Flip each card, say the answer first, then check. Mark the ones you know.',write:'Read the English, type the Spanish, then press Enter to check.',match:'Tap a Spanish word, then its meaning. Try to get all six with no mistakes.',drill:'Pick a verb group, then type the right form for the person shown.',quiz:'Tap an answer to see if it\'s right and why. Filter by lesson or topic.',review:'Words you missed in Write it and questions you missed in the quiz. Go over these before the test.',links:'Extra practice pages from your teacher. They open in a new tab.'};
-const FILT={list:'v',cards:'v',write:'v',match:'v',quiz:'q'};
+const VT={home:'Overview',gram:'Grammar notes',list:'Vocab list',cards:'Flashcards',write:'Write it',match:'Match game',drill:'Verb drills',quiz:'Practice tests',review:'My mistakes',links:'Study links'};
+const VD={home:'Vistas Lecciones 9–12 plus grammar 6.3. Everyone studies differently, so pick the way that works for you.',gram:'Rules, charts and examples for all 15 grammar topics, grouped by lesson.',list:'All the vocab by lesson. Cover one side to quiz yourself, or tap the speaker to hear a word.',cards:'Flip each card, say the answer first, then check. Mark the ones you know.',write:'Read the English, type the Spanish, then press Enter to check.',match:'Tap a Spanish word, then its meaning. Try to get all six with no mistakes.',drill:'Pick a verb group, then type the right form for the person shown.',quiz:'Test all units or one lesson. Choose the length; 25+ questions tells you what to work on most. Adaptive tests focus on your weak spots.',review:'Words you missed in Write it and questions you missed in the quiz. Go over these before the test.',links:'Extra practice pages from your teacher. They open in a new tab.'};
+const FILT={list:'v',cards:'v',write:'v',match:'v'};
 let cur='home',L=store.get('sp3L','all');
-function badge(){const n=missW.size+missQ.size;const b=$('#rb');if(b){b.hidden=!n;b.textContent=n}}
+function badge(){const n=missW.size+missQ.size+store.get('sp3missT',[]).length;const b=$('#rb');if(b){b.hidden=!n;b.textContent=n}}
 function go(v,keepScroll){if(!VT[v])v='home';cur=v;$$('.view').forEach(s=>s.hidden=s.id!=='v-'+v);$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
  $('#vt').textContent=VT[v];$('#vd').textContent=VD[v];filterBar();R[v]&&R[v]();if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);if(!keepScroll)scrollTo(0,0)}
 function filterBar(){const t=FILT[cur],lf=$('#lf');$('#lrow').hidden=!t;if(!t){lf.innerHTML='';return}
@@ -616,8 +662,12 @@ $$('.acc').forEach(a=>{a.innerHTML=['á','é','í','ó','ú','ñ','ü','¿','¡'
 R.home=()=>{const kn=all.filter(w=>known.has(w.es)).length,best=store.get('sp3best',null);
  $('#stats').innerHTML=`<div class="stat"><b>${kn}<span class="small"> / ${all.length}</span></b><span>flashcards known</span><div class="meter"><i style="width:${kn/all.length*100}%"></i></div></div>
  <div class="stat"><b>${store.get('sp3wOk',0)}</b><span>words written correctly</span></div>
- <div class="stat"><b>${best==null?'–':best+'%'}</b><span>best full-quiz score</span></div>
- <div class="stat"><b>${missW.size+missQ.size}</b><span>mistakes to review</span></div>`};
+ <div class="stat"><b>${best==null?'–':best+'%'}</b><span>best all-units test (25+)</span></div>
+ <div class="stat"><b>${missW.size+missQ.size+store.get('sp3missT',[]).length}</b><span>mistakes to review</span></div>`;
+ const Hs=store.get('sp3skill',{}),tot=Object.values(Hs).reduce((a,b)=>a+b.n,0),fw=$('#focusHome');
+ const wk=Object.entries(Hs).filter(([k,v])=>TOP[k]&&v.n>=3&&v.a/v.n<.85).map(([k,v])=>({k,v,m:(v.a+1)/(v.n+2)})).sort((a,b)=>a.m-b.m).slice(0,3);
+ fw.hidden=tot<25;if(tot>=25)fw.innerHTML=`<div class="mh"><h2>Your weakest topics so far</h2><span>From ${tot} test answers</span></div>`+(wk.length?`<div class="focus">${wk.map((x,i)=>`<div class="fitem" style="--cc:${C(TOP[x.k].L)}"><span class="n">${i+1}</span><div><b>${esc(TOP[x.k].name)}</b><small>${x.v.a} of ${x.v.n} right (${Math.round(x.v.a/x.v.n*100)}%)</small></div>${studyBtn(x.k)}</div>`).join('')}</div>`:`<div class="panel">No weak topics yet. Nice work!</div>`)};
+$('#focusHome').onclick=e=>{const g=e.target.closest('[data-sg]'),v=e.target.closest('[data-sv]');if(g){go('gram',true);requestAnimationFrame(()=>document.getElementById(g.dataset.sg).scrollIntoView())}if(v){L=v.dataset.sv;store.set('sp3L',L);go('list')}};
 // lessons overview (built once from grammar cards)
 {const G=$$('.g'),lOf=g=>{const n=g.id.slice(1);return n.length===3?n.slice(0,2):n[0]};
  let lastL='',toc='';G.forEach(g=>{const l=lOf(g);g.style.setProperty('--cc',C(l));
@@ -734,28 +784,155 @@ function dNext(){di=(di+1)%dq.length;dShow()}
 $('#dGo').onclick=()=>dCheck();$('#dSkip').onclick=()=>dCheck(true);$('#dNext').onclick=dNext;
 $('#dIn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();dCheck()}};
 
-// QUIZ
-const qL=q=>q[0]==='Vocab'?q[4].match(/\d+/)[0]:q[0].split('.')[0];
-let cq=[],qr=0,qd=0;
-R.quiz=()=>{const pool=Q.map((q,i)=>({q,i})).filter(x=>L==='all'||qL(x.q)===L);
- const tops=['All topics',...new Set(pool.map(x=>x.q[0]))],prev=$('#qT').value;
- $('#qT').innerHTML=tops.map(t=>`<option>${esc(t)}</option>`).join('');if(tops.includes(prev))$('#qT').value=prev;qBuild()};
-function qBuild(){const t=$('#qT').value;cq=shuffle(Q.map((q,i)=>({q,i})).filter(x=>(L==='all'||qL(x.q)===L)&&(t==='All topics'||x.q[0]===t)));qr=qd=0;
- $('#qL').innerHTML=cq.map(({q},n)=>{const o=shuffle([q[2],...q[3]]);return `<div class="qc" style="--cc:${C(qL(q))}" data-n="${n}"><span class="tag">${q[0]==='Vocab'?'Vocab · '+esc(q[4]):esc(q[0])}</span><p>${esc(q[1])}</p><div class="opts">${o.map(x=>`<button>${esc(x)}</button>`).join('')}</div><div class="why">${esc(q[0]==='Vocab'?'':q[4])}</div></div>`}).join('');qScore()}
-function qScore(){$('#qS').textContent=qd?`${qr} / ${qd} correct · ${Math.round(qr/qd*100)}%`:`${cq.length} questions`;$('#qP').style.width=(cq.length?qd/cq.length*100:0)+'%';
- if(qd&&qd===cq.length&&L==='all'&&$('#qT').value==='All topics'){const p=Math.round(qr/qd*100);if(p>store.get('sp3best',-1))store.set('sp3best',p)}}
-$('#qL').onclick=e=>{const b=e.target.closest('.opts button');if(!b)return;const d=b.closest('.qc');if(d.classList.contains('done'))return;
- const{q,i}=cq[+d.dataset.n];d.classList.add('done');qd++;$$(`.qc[data-n="${d.dataset.n}"] .opts button`).forEach(x=>{if(x.textContent===q[2])x.classList.add('right')});
- if(b.textContent===q[2]){qr++;missQ.delete(i)}else{b.classList.add('wrong');missQ.add(i)}save();qScore()};
-$('#qT').onchange=qBuild;$('#qNew').onclick=qBuild;
+// PRACTICE TESTS (adaptive)
+const XQ=[
+["9.2","Ayer ___ (yo, conocer) a la novia de mi hermano. (I met)","conocí",["conocía","conozco","supe"],"Conocer in the preterite means to meet."],
+["9.2","¿Cuándo ___ (tú, saber) la noticia? (did you find out)","supiste",["sabías","conociste","sabiste"],"Saber in the preterite means to find out. Its stem is sup-."],
+["9.2","No ___ (nosotros, poder) terminar a tiempo. (we failed to)","pudimos",["podíamos","quisimos","podemos"],"No + poder in the preterite means failed to."],
+["9.2","Ella ___ abrir la puerta, pero estaba cerrada. (tried)","quiso",["quería","pudo","supo"],"Querer in the preterite means tried to."],
+["9.3","¿___ es la capital de Chile?","Cuál",["Qué","Cuáles","Dónde"],"For specific information, use ¿Cuál es…?"],
+["9.3","¿___ es una quinceañera?","Qué",["Cuál","Quién","Cuáles"],"For a definition, use ¿Qué es…?"],
+["9.3","¿___ postre quieres, el flan o el helado?","Qué",["Cuál","Cuáles","Cuánto"],"Right before a noun, always use qué."],
+["9.3","¿___ son tus clases favoritas?","Cuáles",["Qué","Cuál","Quiénes"],"A plural choice uses cuáles."],
+["9.4","El pastel es para ___. (me)","mí",["mi","me","yo"],"After a preposition, use mí with an accent."],
+["9.4","Ana va a la fiesta ___. (with you, tú)","contigo",["con ti","con tú","conmigo"],"con + ti = contigo."],
+["9.4","Los dulces son para ___. (them, ellos)","ellos",["les","los","ellas"],"After a preposition, use the subject form ellos."],
+["9.4","Siempre piensas en ___. (us)","nosotros",["nos","nuestros","nosotros mismos"],"After a preposition, use nosotros."],
+["10.2","Cuando ___ (yo, ser) niño, nadaba todos los días.","era",["fui","soy","sería"],"Childhood background uses the imperfect."],
+["10.2","Ayer ___ (nosotros, ir) al médico a las tres.","fuimos",["íbamos","vamos","fueron"],"A single completed action at a specific time uses the preterite."],
+["10.2","Mi abuela siempre ___ (preparar) flan los domingos.","preparaba",["preparó","prepara","preparé"],"A habitual past action (siempre, los domingos) uses the imperfect."],
+["10.2","Hacía sol y ___ (hacer) calor cuando salimos.","hacía",["hizo","hace","hice"],"Weather as background uses the imperfect."],
+["10.2","De repente, el niño ___ (caerse).","se cayó",["se caía","se cae","cayó se"],"De repente signals a sudden completed event, so preterite."],
+["10.3","Se ___ (necesitar) enfermeros en el hospital.","necesitan",["necesita","necesito","necesitamos"],"Impersonal se agrees with enfermeros (plural)."],
+["10.3","A nosotros ___ los pasajes. (we forgot)","se nos olvidaron",["nos se olvidaron","se nos olvidó","se olvidamos"],"se + nos + a verb that agrees with los pasajes."],
+["10.3","A ti ___ la computadora. (it broke down on you)","se te dañó",["te se dañó","se te dañaron","se ti dañó"],"se + te + a singular verb for la computadora."],
+["10.3","En esa tienda se ___ (vender) medicinas.","venden",["vende","vendo","venderse"],"Medicinas is plural, so venden."],
+["10.4","general → adverb","generalmente",["generalamente","generalmento","generalmenta"],"No separate feminine form, so just add -mente."],
+["10.4","lento → adverb","lentamente",["lentomente","lentemente","lentmente"],"Feminine lenta + -mente."],
+["10.4","'A tiempo' means…","on time",["sometimes","at least","almost"],"A tiempo = on time."],
+["10.4","'Por lo menos' means…","at least",["at most","less","hardly"],"Por lo menos = at least."],
+["11.2","Gracias ___ el regalo.","por",["para"],"Gracias por = thanks for."],
+["11.2","Salimos ___ Madrid mañana.","para",["por"],"A destination uses para."],
+["11.2","Hablamos ___ teléfono anoche.","por",["para"],"A means of communication uses por."],
+["11.3","Nosotros ___ cuando nos vemos. (greet each other)","nos saludamos",["se saludan","nos saludan","saludamos"],"A nosotros reciprocal action uses nos."],
+["11.3","Los novios ___. (kissed each other)","se besaron",["los besaron","nos besamos","se besó"],"An ellos reciprocal action uses se + the ellos form."],
+["11.3","Which pronouns can mean 'each other'?","nos, os, se",["me, te, se","me, te, le","lo, la, los"],"Only plural pronouns can be reciprocal."],
+["11.3","Ana y Luis se ayudan means…","Ana and Luis help each other.",["Ana and Luis help us.","Ana helps Luis.","They helped themselves yesterday."],"Reciprocal se = each other."],
+["11.4","Esa computadora es ___. (mine)","mía",["mío","mi","la mi"],"Agrees with computadora (feminine singular)."],
+["11.4","¿Son ___ estos archivos? (yours, tú)","tuyos",["tuyas","tu","tus"],"Agrees with archivos (masculine plural)."],
+["11.4","Mi carro es rojo. ¿De qué color es ___? (yours, Ud.)","el suyo",["el tuyo","su","la suya"],"A possessive pronoun replacing el carro: el suyo."],
+["11.4","unos amigos ___ (of ours)","nuestros",["nuestro","nos","nuestras"],"A stressed form after the noun agrees with amigos."],
+["12.1","La casa ___ alquilamos tiene un jardín.","que",["quien","lo que","quienes"],"Use que for things."],
+["12.1","Mi vecina, ___ es dentista, vive al lado.","quien",["lo que","quienes","cual"],"A person between commas can take quien."],
+["12.1","No entiendo ___ dices.","lo que",["que","quien","qué"],"Lo que = what (an idea)."],
+["12.1","Los chicos con ___ hablé son mis primos.","quienes",["que","quien","lo que"],"After a preposition, plural people take quienes."]
+];
+const GN={};$$('.g').forEach(g=>{const t=g.querySelector('h3 span').textContent;GN[t]={name:g.querySelector('h3').textContent.replace(t,'').trim(),id:g.id}});
+const TOP={};const topic=(k,L,name,link)=>TOP[k]||(TOP[k]={k,L,name,link,cats:{}});
+Object.keys(GN).forEach(t=>topic(t,t.split('.')[0],t+' '+GN[t].name,{g:GN[t].id}));
+['9','10','11','12'].forEach(l=>topic('v'+l,l,'L'+l+' vocabulary',{v:l}));
+const BANK=[];const addQ=(k,cat,p,a,o,why,src)=>{o=[...new Set(o.filter(x=>x&&x!==a))].slice(0,3);if(o.length<1)return;BANK.push({id:BANK.length,k,L:TOP[k].L,cat,p,a,o,why,src})};
+const byEs={};all.forEach(w=>byEs[w.es]=w);
+[...Q,...XQ].forEach(q=>{if(q[0]==='Vocab'){const w=byEs[q[1]];if(w)addQ('v'+w.L,w.c,`What does “${q[1]}” mean?`,q[2],q[3],'','q')}else addQ(q[0],null,q[1],q[2],q[3],q[4],'q')});
+const pickO=(pool,a,n)=>shuffle(pool.filter(x=>x!==a)).slice(0,n);
+all.forEach(w=>{const same=all.filter(x=>x.L===w.L),sc=same.filter(x=>x.c===w.c);
+ addQ('v'+w.L,w.c,`What does “${w.es}” mean?`,w.en,[...pickO(sc.map(x=>x.en),w.en,2),...pickO(same.map(x=>x.en),w.en,3)],'','v');
+ addQ('v'+w.L,w.c,`How do you say “${w.en}” in Spanish?`,w.es,[...pickO(sc.map(x=>x.es),w.es,2),...pickO(same.map(x=>x.es),w.es,3)],'','v')});
+const DK={pret:'6.3',irr:'9.1',imp:'10.1',tu:'11.1',ud:'12.2'};
+const DWHY={pret:'Regular preterite: -é, -aste, -ó, -amos, -aron (-ar) and -í, -iste, -ió, -imos, -ieron (-er/-ir).',irr:'Irregular stem + -e, -iste, -o, -imos, -ieron (j-stems: -eron). No accents.',imp:'Imperfect: -aba / -ía endings. Only ir, ser and ver are irregular.',tu:'Affirmative tú = él form. Negative = yo form minus -o, plus -es/-as.',ud:'Formal command = yo form minus -o, plus -e/-en (-ar) or -a/-an (-er/-ir).'};
+D.forEach(d=>{const same=D.filter(x=>x.verb===d.verb&&(x.cat===d.cat||(d.cat==='tu'||d.cat==='ud')&&(x.cat==='tu'||x.cat==='ud'))).map(x=>x.a),oth=D.filter(x=>x.cat===d.cat&&x.per===d.per).map(x=>x.a);
+ addQ(DK[d.cat],null,`${d.verb} → ${d.tense.toLowerCase()}, ${d.per}`,d.a,[...pickO(same,d.a,3),...pickO(oth,d.a,3)],DWHY[d.cat],'d')});
+const SCOPES=[['all','All units','var(--pri)'],['6','Lección 6 · Repaso',C('6')],['9','Lección 9 · Las fiestas',C('9')],['10','Lección 10 · En el consultorio',C('10')],['11','Lección 11 · La tecnología',C('11')],['12','Lección 12 · La vivienda',C('12')]];
+let tScope=store.get('sp3tScope','all'),tSize=store.get('sp3tSize',25),tFocus=null;
+const poolFor=(sc,focus)=>BANK.filter(q=>focus?focus.includes(q.k):(sc==='all'||q.L===sc));
+const TIERS=[[0,'No study feedback (needs 25+ questions)'],[25,'Basic feedback'],[40,'Good feedback'],[60,'Detailed feedback'],[90,'Most accurate feedback']];
+const tier=n=>{let t=TIERS[0];for(const x of TIERS)if(n>=x[0])t=x;return t};
+function tSetup(){
+ $('#tScopes').innerHTML=SCOPES.map(([k,t,c])=>`<button class="scope${k===tScope&&!tFocus?' on':''}" data-k="${k}" style="--cc:${c}"><b>${esc(t)}</b><span>${poolFor(k).length} questions in bank · ${Object.values(TOP).filter(x=>k==='all'||x.L===k).length} topics</span></button>`).join('');
+ const max=Math.min(100,poolFor(tScope,tFocus).length);$('#tRange').max=max;if(tSize>max)tSize=max;
+ $('#tSizes').innerHTML=[10,25,40,60,90].filter(n=>n<=max).map(n=>`<button data-n="${n}" class="${n===tSize?'on':''}">${n}</button>`).join('');
+ $('#tRange').value=tSize;$('#tRangeV').textContent=tSize+' questions';
+ const t=tier(tSize);$('#tAcc').innerHTML=tSize<25?`<span><b>Under 25 questions:</b> you'll get your score and the questions you missed, but not a "work on this" ranking. Pick 25+ for that. The more questions, the more accurate it gets.</span>`:`<span><b>${t[1]}.</b> With ${tSize} questions, the test can rank your topics from weakest to strongest. ${tSize<60?'Go to 60+ for an even more accurate ranking.':'This is enough to rank topics with good confidence.'}</span>`;
+ $('#tPool').textContent=tFocus?`Focused on: ${tFocus.map(k=>TOP[k].name).join(', ')}`:'';
+ const H=store.get('sp3hist',[]);$('#tHist').hidden=!H.length;
+ if(H.length)$('#tHist').innerHTML=`<h2 style="font-size:17px">Recent tests</h2><div class="hist">${H.slice(0,6).map(h=>`<div><span>${esc(h.d)} · ${esc(h.s)} · ${h.n} questions</span><b>${h.p}%</b></div>`).join('')}</div>`}
+$('#tScopes').onclick=e=>{const b=e.target.closest('.scope');if(!b)return;tScope=b.dataset.k;tFocus=null;store.set('sp3tScope',tScope);tSetup()};
+$('#tSizes').onclick=e=>{const b=e.target.closest('button');if(!b)return;tSize=+b.dataset.n;store.set('sp3tSize',tSize);tSetup()};
+$('#tRange').oninput=e=>{tSize=+e.target.value;store.set('sp3tSize',tSize);$('#tRangeV').textContent=tSize+' questions';$$('#tSizes button').forEach(b=>b.classList.toggle('on',+b.dataset.n===tSize));const t=tier(tSize);$('#tAcc').querySelector('span').innerHTML=tSize<25?`<b>Under 25 questions:</b> you'll get your score and the questions you missed, but not a "work on this" ranking. Pick 25+ for that. The more questions, the more accurate it gets.`:`<b>${t[1]}.</b> With ${tSize} questions, the test can rank your topics from weakest to strongest. ${tSize<60?'Go to 60+ for an even more accurate ranking.':'This is enough to rank topics with good confidence.'}`};
+let T=null;
+function tStart(){const pool=poolFor(tScope,tFocus),ks=[...new Set(pool.map(q=>q.k))];
+ T={pool,ks,n:Math.min(tSize,pool.length),used:new Set(),st:Object.fromEntries(ks.map(k=>[k,{a:0,n:0}])),ans:[],cur:null,adapt:$('#tAdapt').checked,scope:tFocus?'Weak-spot practice':SCOPES.find(s=>s[0]===tScope)[1],last:null,order:shuffle(ks)};
+ $('#tSetup').hidden=true;$('#tRes').hidden=true;$('#tRun').hidden=false;tAsk()}
+function nextTopic(){const H=store.get('sp3skill',{});const avail=T.ks.filter(k=>T.pool.some(q=>q.k===k&&!T.used.has(q.id)));if(!avail.length)return null;
+ const fresh=T.order.filter(k=>avail.includes(k)&&T.st[k].n===0);if(fresh.length)return fresh[0];
+ if(!T.adapt){const m=Math.min(...avail.map(k=>T.st[k].n));return shuffle(avail.filter(k=>T.st[k].n===m))[0]}
+ const w=avail.map(k=>{const s=T.st[k],h=H[k]||{a:0,n:0},hw=Math.min(3,h.n)/(h.n||1),m=(s.a+h.a*hw+1)/(s.n+h.n*hw+2);let x=Math.pow(1-m,1.6)+.04;if(k===T.last&&avail.length>1)x*=.25;return x});
+ let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<avail.length;i++){r-=w[i];if(r<=0)return avail[i]}return avail[avail.length-1]}
+function tAsk(){if(T.ans.length>=T.n)return tFinish();const k=nextTopic();if(!k)return tFinish();
+ const qs=T.pool.filter(q=>q.k===k&&!T.used.has(q.id));const q=qs[Math.floor(Math.random()*qs.length)];T.used.add(q.id);T.cur=q;T.last=k;
+ const opts=shuffle([q.a,...q.o]);T.opts=opts;const tp=TOP[k];
+ $('#tCard').style.setProperty('--cc',C(q.L));$('#tProg').style.setProperty('--cc',C(q.L));
+ $('#tCard').innerHTML=`<span class="tag">${esc(tp.name)}${q.cat?' · '+esc(q.cat):''}</span><div class="p">${esc(q.p)}</div><div class="opts">${opts.map((o,i)=>`<button data-i="${i}"><kbd>${i+1}</kbd>${esc(o)}</button>`).join('')}</div><div class="why" id="tWhy" hidden></div>`;
+ $('#tCount').textContent=`Question ${T.ans.length+1} of ${T.n}${T.adapt?' · adaptive':''}`;$('#tProg').style.width=(T.ans.length/T.n*100)+'%';
+ const r=T.ans.filter(a=>a.ok).length;$('#tScore').textContent=T.ans.length?`${r} / ${T.ans.length} right`:'';$('#tNext').hidden=true}
+function tAnswer(i){const q=T.cur;if(!q||T.answered)return;T.answered=true;const ok=T.opts[i]===q.a;
+ $$('#tCard .opts button').forEach((b,j)=>{b.disabled=true;if(T.opts[j]===q.a)b.classList.add('right');else if(j===i)b.classList.add('wrong')});
+ T.st[q.k].n++;if(ok)T.st[q.k].a++;T.ans.push({q,ok,pick:T.opts[i]});
+ const H=store.get('sp3skill',{});H[q.k]=H[q.k]||{a:0,n:0};H[q.k].n++;if(ok)H[q.k].a++;store.set('sp3skill',H);
+ const mt=store.get('sp3missT',[]).filter(m=>m.p!==q.p);if(!ok)mt.unshift({p:q.p,a:q.a,why:q.why,k:q.k,L:q.L});store.set('sp3missT',mt.slice(0,150));badge();
+ const w=$('#tWhy');w.hidden=false;w.innerHTML=`<b style="color:var(${ok?'--ok':'--bad'})">${ok?'¡Correcto!':'Not quite.'}</b> ${ok?'':'The answer is <b>'+esc(q.a)+'</b>. '}${esc(q.why||'')}`;
+ $('#tNext').hidden=false;$('#tNext').textContent=T.ans.length>=T.n?'See results →':'Next →';$('#tNext').focus({preventScroll:true});
+ const r=T.ans.filter(a=>a.ok).length;$('#tScore').textContent=`${r} / ${T.ans.length} right`;$('#tProg').style.width=(T.ans.length/T.n*100)+'%'}
+$('#tCard').onclick=e=>{const b=e.target.closest('.opts button');if(b)tAnswer(+b.dataset.i)};
+$('#tNext').onclick=()=>{T.answered=false;tAsk()};
+$('#tQuit').onclick=()=>{if(T&&T.ans.length)tFinish();else{T=null;$('#tRun').hidden=true;$('#tSetup').hidden=false;tSetup()}};
+$('#tStart').onclick=tStart;
+document.addEventListener('keydown',e=>{if(cur!=='quiz'||!T||$('#tRun').hidden||/INPUT|SELECT/.test(e.target.tagName))return;
+ if(/^[1-4]$/.test(e.key)&&!T.answered&&T.opts&&+e.key<=T.opts.length)tAnswer(+e.key-1);else if(e.key==='Enter'&&T.answered){e.preventDefault();$('#tNext').click()}});
+const lvl=m=>m>=.85?[3,'Strong']:m>=.7?[2,'Almost there']:m>=.5?[1,'Needs practice']:[0,'Work on this'];
+const lvlCol=['var(--bad)','light-dark(#d97706,#fbbf24)','var(--c11)','var(--ok)'];
+function studyBtn(k){const l=TOP[k].link;return l.g?`<button data-sg="${l.g}">Read notes</button>`:`<button data-sv="${l.v}">Study vocab</button>`}
+function tFinish(){const n=T.ans.length,r=T.ans.filter(a=>a.ok).length,p=Math.round(r/n*100);$('#tRun').hidden=true;$('#tRes').hidden=false;
+ const rows=T.ks.filter(k=>T.st[k].n).map(k=>{const s=T.st[k];return{k,s,m:(s.a+1)/(s.n+2),raw:s.a/s.n}}).sort((a,b)=>a.m-b.m||b.s.n-a.s.n);
+ const t=tier(n),fb=n>=25;
+ const weak=rows.filter(x=>x.s.n>=2&&x.raw<.85).slice(0,3);
+ const vcat=k=>{const c={};T.ans.filter(a=>a.q.k===k&&a.q.cat).forEach(a=>{c[a.q.cat]=c[a.q.cat]||{a:0,n:0};c[a.q.cat].n++;if(a.ok)c[a.q.cat].a++});return Object.entries(c).filter(([,v])=>v.a<v.n).sort((a,b)=>a[1].a/a[1].n-b[1].a/b[1].n).slice(0,3).map(([c])=>c)};
+ const units=[...new Set(T.ans.map(a=>a.q.L))];
+ const H=store.get('sp3hist',[]);H.unshift({d:new Date().toLocaleDateString(),s:T.scope,n,p,weak:weak.map(x=>TOP[x.k].name)});store.set('sp3hist',H.slice(0,20));
+ if(T.scope==='All units'&&n>=25&&p>store.get('sp3best',-1))store.set('sp3best',p);
+ const ring=`<div class="ring" style="--p:${p};--cc:${p>=85?'var(--ok)':p>=70?'var(--c11)':p>=50?'light-dark(#d97706,#fbbf24)':'var(--bad)'}"><div><span><b>${p}%</b><br>${r} / ${n}</span></div></div>`;
+ let h=`<div class="panel res-top">${ring}<div><h2 style="margin:0 0 4px">${p>=85?'¡Excelente!':p>=70?'¡Muy bien!':p>=50?'Good start':'Keep going'}</h2><p class="mute" style="margin:0">${esc(T.scope)} · ${n} questions${T.adapt?' · adaptive':''}</p>
+ <p style="margin:8px 0 0"><span class="lvl ${fb?'l3':'l0'}">${esc(t[1])}</span></p></div></div>`;
+ if(!fb)h+=`<div class="acc-note" style="margin:14px 0"><span>This test had fewer than 25 questions, so it isn't enough to tell you reliably what to work on. Take a 25+ question test for a ranking. The more questions you answer, the more accurate it gets.</span></div>`;
+ else{h+=`<h2 class="sec" style="margin-top:22px">What to work on most</h2>`;
+  h+=weak.length?`<div class="focus">${weak.map((x,i)=>{const vc=x.k[0]==='v'?vcat(x.k):[];return `<div class="fitem" style="--cc:${C(TOP[x.k].L)}"><span class="n">${i+1}</span><div><b>${esc(TOP[x.k].name)}</b><small>${x.s.a} of ${x.s.n} right (${Math.round(x.raw*100)}%)${vc.length?' · weakest: '+vc.map(esc).join(', '):''}${x.s.n<4?' · based on few questions, so a rough guess':''}</small></div>${studyBtn(x.k)}</div>`}).join('')}</div>
+   <div class="row" style="margin-top:12px"><button class="pri" id="tPractice">Practice these topics (25 questions)</button></div>`
+   :`<div class="panel"><b>No weak spots found.</b><p class="mute" style="margin:4px 0 0">Every topic you were tested on was 85% or higher. Try a longer or harder test, or another unit.</p></div>`;
+  if(n<60)h+=`<p class="mute small" style="margin-top:8px">${n<40?'Based on a short test. Take 40–60+ questions for a more accurate ranking.':'Take 60+ questions for the most accurate ranking.'}</p>`;
+  if(units.length>1){const us=units.map(u=>{const a=T.ans.filter(x=>x.q.L===u);return{u,r:a.filter(x=>x.ok).length,n:a.length}}).sort((a,b)=>a.r/a.n-b.r/b.n);
+   h+=`<h2 class="sec" style="margin-top:22px">By unit</h2><div class="panel bd">${us.map(x=>{const m=x.r/x.n;return `<div class="brow"><span><b style="color:${C(x.u)}">${esc(LN[x.u])}</b></span><div class="bar2"><i style="width:${m*100}%;background:${C(x.u)}"></i></div><span class="pct">${Math.round(m*100)}%</span><span class="mute small">${x.r}/${x.n}</span></div>`}).join('')}</div>`}}
+ h+=`<h2 class="sec" style="margin-top:22px">Every topic</h2><div class="panel bd">${rows.map(x=>{const lv=lvl(x.raw);return `<div class="brow"><span>${esc(TOP[x.k].name)}</span><div class="bar2"><i style="width:${x.raw*100}%;background:${lvlCol[lv[0]]}"></i></div><span class="pct">${x.s.a}/${x.s.n}</span><span class="lvl l${lv[0]}">${x.s.n<2?'Not enough data':lv[1]}</span></div>`}).join('')}</div>`;
+ const miss=T.ans.filter(a=>!a.ok);
+ if(miss.length)h+=`<h2 class="sec" style="margin-top:22px">Questions you missed (${miss.length})</h2><div class="cat misslist">${miss.map(a=>`<div class="w"><span><b style="color:${C(a.q.L)}">${esc(a.q.p)}</b><br>You picked ${esc(a.pick)} · answer: <b>${esc(a.q.a)}</b>${a.q.why?`<br><span class="mute small">${esc(a.q.why)}</span>`:''}</span></div>`).join('')}</div>`;
+ h+=`<div class="row" style="margin-top:18px"><button class="pri" id="tAgain">Take another test</button><button id="tSame">Retake same settings</button></div>`;
+ $('#tRes').innerHTML=h;scrollTo(0,0);
+ const wk=weak.map(x=>x.k);if($('#tPractice'))$('#tPractice').onclick=()=>{tFocus=wk;tSize=Math.min(25,poolFor(null,wk).length);tStart()};
+ $('#tAgain').onclick=()=>{tFocus=null;T=null;$('#tRes').hidden=true;$('#tSetup').hidden=false;tSetup();scrollTo(0,0)};
+ $('#tSame').onclick=()=>tStart()}
+$('#tRes').onclick=e=>{const g=e.target.closest('[data-sg]'),v=e.target.closest('[data-sv]');
+ if(g){go('gram',true);requestAnimationFrame(()=>document.getElementById(g.dataset.sg).scrollIntoView())}
+ if(v){L=v.dataset.sv;store.set('sp3L',L);go('list')}};
+if(location.search.includes('debug'))window.__T=()=>T;
+R.quiz=()=>{if(!T||!$('#tSetup').hidden)tSetup()};
 
 // REVIEW
-R.review=()=>{const ws=all.filter(w=>missW.has(w.es)),qs=[...missQ].map(i=>Q[i]).filter(Boolean);
- if(!ws.length&&!qs.length){$('#rBody').innerHTML='<div class="panel"><b>Nothing to review yet.</b><p class="mute" style="margin:6px 0 0">Try Write it or the Practice quiz. Anything you miss will show up here.</p></div>';return}
+R.review=()=>{const ws=all.filter(w=>missW.has(w.es)),mt=store.get('sp3missT',[]),old=[...missQ].map(i=>Q[i]).filter(Boolean).map(q=>({p:q[1],a:q[2],why:q[0]==='Vocab'?'':q[4],L:q[0]==='Vocab'?q[4].match(/\d+/)[0]:q[0].split('.')[0]}));
+ const qs=[...mt,...old.filter(o=>!mt.some(m=>m.p===o.p))];
+ if(!ws.length&&!qs.length){$('#rBody').innerHTML='<div class="panel"><b>Nothing to review yet.</b><p class="mute" style="margin:6px 0 0">Try Write it or a practice test. Anything you miss will show up here.</p></div>';return}
  $('#rBody').innerHTML=(ws.length?`<div class="cat" style="margin-bottom:14px"><h3>Words to practice (${ws.length})</h3>${ws.map(w=>`<div class="w">${canSay?`<button class="say" data-say="${esc(w.es)}" aria-label="Hear ${esc(w.es)}">${SPK}</button>`:'<span></span>'}<span class="es" style="color:${C(w.L)}">${esc(w.es)}</span><span class="en">${esc(w.en)}</span></div>`).join('')}</div>`:'')+
- (qs.length?`<div class="cat" style="margin-bottom:14px"><h3>Quiz questions you missed (${qs.length})</h3>${qs.map(q=>`<div class="w" style="grid-template-columns:auto minmax(0,1fr)"><span class="small" style="color:${C(qL(q))};font-weight:700">${esc(q[0])}</span><span>${esc(q[1])} → <b>${esc(q[2])}</b>${q[0]==='Vocab'?'':`<br><span class="mute small">${esc(q[4])}</span>`}</span></div>`).join('')}</div>`:'')+
+ (qs.length?`<div class="cat misslist" style="margin-bottom:14px"><h3>Test questions you missed (${qs.length})</h3>${qs.map(q=>`<div class="w"><span><b style="color:${C(q.L)}">${esc(q.p)}</b> → ${esc(q.a)}${q.why?`<br><span class="mute small">${esc(q.why)}</span>`:''}</span></div>`).join('')}</div>`:'')+
  `<button id="rClear">Clear my mistakes</button>`;
- $('#rClear').onclick=()=>{missW.clear();missQ.clear();save();R.review()}};
+ $('#rClear').onclick=()=>{missW.clear();missQ.clear();store.set('sp3missT',[]);save();R.review()}};
 $('#rBody').onclick=e=>{const s=e.target.closest('[data-say]');if(s)say(s.dataset.say)};
 
 badge();go(location.hash.slice(1)||'home');
