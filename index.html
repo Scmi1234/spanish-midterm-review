@@ -135,18 +135,42 @@ input[type=search],input.txt{min-height:46px;padding:0 14px;border-radius:10px;b
 
 <style>
 .gl{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
-.toc{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.toc h4{display:none}
-.toc a{flex:none;font-size:14px;padding:7px 12px;border-radius:8px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--cc);color:var(--ink);text-decoration:none}
-.toc a:hover{background:var(--soft)}
-@media(min-width:1150px){.gl{grid-template-columns:220px minmax(0,1fr)}.toc{flex-direction:column;position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto}.toc h4{display:block;font-size:12px;color:var(--cc);margin:12px 0 0}}
-.lh{font-size:21px;color:var(--cc);margin:26px 0 12px}.lh:first-child{margin-top:0}
-.g{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:14px;scroll-margin-top:80px}
-.g h3{font-size:20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.g h3 span{background:var(--cc);color:#fff;border-radius:7px;padding:1px 8px;font-size:15px}
-.g ul{padding-left:20px;margin:.5em 0}.g li{margin:4px 0}
-.ex{color:var(--cc);font-weight:600}
-.tip{background:var(--soft);border-left:3px solid var(--cc);padding:9px 13px;border-radius:8px;margin:12px 0;font-size:15px}
-.tbl{overflow-x:auto;margin:12px 0}table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{font-weight:700;background:var(--soft)}
+.toc{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}.toc h4{display:none}
+.toc a{flex:none;display:flex;align-items:center;gap:8px;font-size:14px;padding:8px 12px;border-radius:10px;background:var(--panel);border:1px solid var(--line);color:var(--ink);text-decoration:none;white-space:nowrap}
+.toc a .ck{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:10px;color:#fff}
+.toc a.lr .ck{background:var(--ok);border-color:var(--ok)}
+.toc a:hover{background:var(--soft)}.toc a.on{background:color-mix(in srgb,var(--cc) 14%,var(--panel));border-color:var(--cc);font-weight:700}
+@media(min-width:1100px){.gl{grid-template-columns:240px minmax(0,1fr)}.toc{flex-direction:column;position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;gap:4px}.toc h4{display:block;font-size:12px;color:var(--cc);margin:14px 0 2px}.toc h4:first-child{margin-top:0}.toc a{white-space:normal;border-color:transparent;background:transparent}.toc a.on{border-color:var(--cc)}}
+.ghead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.ghead .meter{width:160px;margin:0}.ghead .gp{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
+.lh{font-size:21px;color:var(--cc);margin:28px 0 12px}.lh:first-of-type{margin-top:0}
+#gcon.one .g{display:none}#gcon.one .g.on{display:block;animation:gin .2s ease}#gcon.one .lh{display:none}
+@keyframes gin{from{opacity:0;transform:translateY(4px)}}
+.g{background:var(--panel);border:1px solid var(--line);border-top:5px solid var(--cc);border-radius:18px;padding:22px 26px 18px;margin-bottom:16px;scroll-margin-top:80px}
+.gh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:14px}
+.kick{font-size:13px;font-weight:700;color:var(--cc);margin-bottom:4px}
+.g h3{font-size:clamp(22px,3vw,27px);display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0}.g h3 span{background:var(--cc);color:light-dark(#fff,#0f1117);border-radius:8px;padding:2px 9px;font-size:16px}
+@media(max-width:600px){.qr{flex-direction:column;gap:4px}.g{padding:18px 16px 14px}.gh{flex-direction:column}.gf .nav2{width:100%}.gf .nav2 button{flex:1}}
+.lbtn{flex:none;min-height:38px;font-size:14px;border-radius:99px}.lbtn.on{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.qr{display:flex;gap:12px;align-items:flex-start;background:color-mix(in srgb,var(--cc) 9%,var(--panel));border:1px solid color-mix(in srgb,var(--cc) 30%,transparent);border-radius:14px;padding:14px 16px;margin-bottom:6px;font-size:16px;line-height:1.5}
+.qr b{flex:none;color:var(--cc);font-size:14px;padding-top:1px}
+.sl{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--ink);margin:22px 0 8px}.sl::before{content:'';width:4px;height:16px;border-radius:2px;background:var(--cc)}
+.gb>p{margin:8px 0}
+.g ul{padding-left:22px;margin:6px 0}.g li{margin:6px 0}.g li::marker{color:var(--cc)}
+.ex{color:var(--cc);font-weight:600;font-style:normal;background:color-mix(in srgb,var(--cc) 8%,transparent);border-radius:5px;padding:0 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.tip{display:flex;gap:10px;background:var(--soft);border-radius:12px;padding:12px 14px;margin:16px 0 6px;font-size:15px}
+.tip::before{content:'Tip';flex:none;font-weight:800;color:var(--cc)}
+.tbl{overflow-x:auto;margin:6px 0 4px;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}tr:last-child td{border-bottom:0}
+th{font-weight:700;background:color-mix(in srgb,var(--cc) 12%,var(--panel))}
+td:first-child{font-weight:600;color:var(--mute)}
+td .end{color:var(--cc);font-weight:800}
+.gf{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.gf .acts{display:flex;gap:8px;flex-wrap:wrap}.gf .acts button{min-height:40px;font-size:14px}
+.gf .nav2{display:flex;gap:8px;margin-left:auto}
+.gf .gv{border:0;margin:0;padding:0}.gf .gv>span{display:none}
+#gcon:not(.one) .gf .nav2{display:none}
 </style>
 <section class="view" id="v-gram" hidden><div class="gl"><nav class="toc" id="toc" aria-label="Grammar topics"></nav><div id="gcon">
 <div class="g" id="g63"><h3><span>6.3</span>Regular preterite</h3>
@@ -713,7 +737,7 @@ const NAV=[['Learn'],['home','Overview','M3 11l9-7 9 7v9h-6v-6H9v6H3z'],['gram',
 $('#nav').innerHTML=NAV.map(n=>n.length===1?`<h4>${n[0]}</h4>`:`<button data-v="${n[0]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${n[2]}"/></svg>${n[1]}${n[0]==='review'?'<span class="n" id="rb" hidden></span>':''}</button>`).join('');
 const VT={home:'Overview',gram:'Grammar notes',list:'Vocab list',videos:'Video lessons',pron:'Pronunciation',listen:'Listening practice',cards:'Flashcards',write:'Write it',match:'Match game',drill:'Verb drills',quiz:'Practice tests',review:'My mistakes',links:'Study links'};
 const VD={home:'Vistas Lecciones 9–12 plus grammar 6.3. Everyone studies differently, so pick the way that works for you.',gram:'Rules, charts and examples for all 15 grammar topics, grouped by lesson.',list:'All the vocab by lesson. Cover one side to quiz yourself, or tap the speaker to hear a word.',cards:'Flip each card, say the answer first, then check. Mark the ones you know.',write:'Read the English, type the Spanish, then press Enter to check.',match:'Tap a Spanish word, then its meaning. Try to get all six with no mistakes.',drill:'Pick a verb group, then type the right form for the person shown.',quiz:'Test all units or one lesson. Choose the length; 25+ questions tells you what to work on most. Adaptive tests focus on your weak spots.',review:'Words you missed in Write it and questions you missed in the quiz. Go over these before the test.',links:'Extra practice pages from your teacher. They open in a new tab.'};
-Object.assign(VD,{videos:'Have someone teach it to you. Every grammar topic and unit has video lessons from reputable teachers.',pron:'The hardest words to say from your vocab, with how to say them, a slow version, and a native speaker recording.',listen:'Practice for the listening section: hear a passage, then answer true/false and "what did you hear" questions.'});
+Object.assign(VD,{gram:'One topic at a time: read the quick rule, study the chart, then test yourself. Mark topics as learned as you go.',videos:'Have someone teach it to you. Every grammar topic and unit has video lessons from reputable teachers.',pron:'The hardest words to say from your vocab, with how to say them, a slow version, and a native speaker recording.',listen:'Practice for the listening section: hear a passage, then answer true/false and "what did you hear" questions.'});
 const FILT={list:'v',cards:'v',write:'v',match:'v'};
 let cur='home',L=store.get('sp3L','all');
 function badge(){const n=missW.size+missQ.size+store.get('sp3missT',[]).length;const b=$('#rb');if(b){b.hidden=!n;b.textContent=n}}
@@ -743,7 +767,7 @@ R.home=()=>{const kn=all.filter(w=>known.has(w.es)).length,best=store.get('sp3be
  const Hs=store.get('sp3skill',{}),tot=Object.values(Hs).reduce((a,b)=>a+b.n,0),fw=$('#focusHome');
  const wk=Object.entries(Hs).filter(([k,v])=>TOP[k]&&v.n>=3&&v.a/v.n<.85).map(([k,v])=>({k,v,m:(v.a+1)/(v.n+2)})).sort((a,b)=>a.m-b.m).slice(0,3);
  fw.hidden=tot<25;if(tot>=25)fw.innerHTML=`<div class="mh"><h2>Your weakest topics so far</h2><span>From ${tot} test answers</span></div>`+(wk.length?`<div class="focus">${wk.map((x,i)=>`<div class="fitem" style="--cc:${C(TOP[x.k].L)}"><span class="n">${i+1}</span><div><b>${esc(TOP[x.k].name)}</b><small>${x.v.a} of ${x.v.n} right (${Math.round(x.v.a/x.v.n*100)}%)</small></div>${studyBtn(x.k)}</div>`).join('')}</div>`:`<div class="panel">No weak topics yet. Nice work!</div>`)};
-$('#focusHome').onclick=e=>{const g=e.target.closest('[data-sg]'),v=e.target.closest('[data-sv]');if(g){go('gram',true);requestAnimationFrame(()=>document.getElementById(g.dataset.sg).scrollIntoView())}if(v){L=v.dataset.sv;store.set('sp3L',L);go('list')}};
+$('#focusHome').onclick=e=>{const g=e.target.closest('[data-sg]'),v=e.target.closest('[data-sv]');if(g){gOpen(g.dataset.sg)}if(v){L=v.dataset.sv;store.set('sp3L',L);go('list')}};
 // lessons overview (built once from grammar cards)
 {const G=$$('.g'),lOf=g=>{const n=g.id.slice(1);return n.length===3?n.slice(0,2):n[0]};
  let lastL='',toc='';G.forEach(g=>{const l=lOf(g);g.style.setProperty('--cc',C(l));
@@ -756,7 +780,7 @@ $('#focusHome').onclick=e=>{const g=e.target.closest('[data-sg]'),v=e.target.clo
   <div class="chips">${gs.map(g=>{const t=g.querySelector('h3 span').textContent;return `<a href="#${g.id}" data-g="${g.id}">${esc(t)} ${esc(g.querySelector('h3').textContent.replace(t,'').trim())}</a>`}).join('')}${nw?`<a href="#list" data-lv="${l}">Vocab →</a>`:''}</div></div>`}).join('');
  document.addEventListener('click',e=>{const a=e.target.closest('a[data-g],a[data-lv]');if(!a)return;e.preventDefault();
   if(a.dataset.lv){L=a.dataset.lv;store.set('sp3L',L);go('list');return}
-  if(cur!=='gram')go('gram',true);requestAnimationFrame(()=>document.getElementById(a.dataset.g).scrollIntoView({behavior:'smooth'}))})}
+  gOpen(a.dataset.g,cur==='gram')})}
 
 // VOCAB LIST
 let cover='none';
@@ -996,7 +1020,7 @@ function tFinish(){const n=T.ans.length,r=T.ans.filter(a=>a.ok).length,p=Math.ro
  $('#tAgain').onclick=()=>{tFocus=null;T=null;$('#tRes').hidden=true;$('#tSetup').hidden=false;tSetup();scrollTo(0,0)};
  $('#tSame').onclick=()=>tStart()}
 $('#tRes').onclick=e=>{const g=e.target.closest('[data-sg]'),v=e.target.closest('[data-sv]');
- if(g){go('gram',true);requestAnimationFrame(()=>document.getElementById(g.dataset.sg).scrollIntoView())}
+ if(g){gOpen(g.dataset.sg)}
  if(v){L=v.dataset.sv;store.set('sp3L',L);go('list')}};
 if(location.search.includes('debug'))window.__T=()=>T;
 R.quiz=()=>{if(!T||!$('#tSetup').hidden)tSetup()};
@@ -1025,6 +1049,38 @@ const BKI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 const vLinks=t=>{const[sd,q]=VID[t];return `${sd?`<a href="${sd}" target="_blank" rel="noopener">${BKI}SpanishDict lesson</a>`:''}<a class="yt" href="${yt(q)}" target="_blank" rel="noopener">${YTI}${q.startsWith('Señor Jordan')?'Señor Jordan videos':'Video lessons'}</a>`};
 $('#vidBody').innerHTML=['6','9','10','11','12'].map(l=>`<div class="grp" style="--cc:${C(l)}"><h2>${esc(LN[l])}</h2><div class="vgrid">${Object.keys(VID).filter(t=>t.split('.')[0]===l).map(t=>`<div class="vc"><b>${esc(t+' '+GN[t].name)}</b><div class="vlinks">${vLinks(t)}</div></div>`).join('')}${VV[l]?`<div class="vc"><b>L${l} vocabulary</b><div class="vlinks"><a class="yt" href="${yt(VV[l][0])}" target="_blank" rel="noopener">${YTI}Vocab videos</a><a class="yt" href="${yt(VV[l][1])}" target="_blank" rel="noopener">${YTI}Vistas L${l} vocab</a></div></div>`:''}</div></div>`).join('');
 $$('.g').forEach(g=>{const t=g.querySelector('h3 span').textContent;if(VID[t]){const d=document.createElement('div');d.className='gv vlinks';d.style.setProperty('--cc',g.style.getPropertyValue('--cc'));d.innerHTML=`<span>Learn it from a video:</span>${vLinks(t)}`;g.appendChild(d)}});
+
+// GRAMMAR VIEW (one topic at a time)
+{const KEY={'6.3':'Completed past actions. -ar: <b>-é, -aste, -ó, -amos, -aron</b>. -er/-ir: <b>-í, -iste, -ió, -imos, -ieron</b>.','9.1':'Special stems + one set of endings: <b>-e, -iste, -o, -imos, -ieron</b>. No accent marks. j-stems use <b>-eron</b>.','9.2':'In the preterite: conocer = <b>met</b>, saber = <b>found out</b>, poder = <b>managed</b> (no pude = failed), querer = <b>tried</b> (no quise = refused).','9.3':'<b>Qué</b> for a definition or right before a noun. <b>Cuál(es)</b> when choosing between options.','9.4':'After a preposition: <b>mí, ti</b>, usted, él, ella, nosotros… Plus <b>conmigo, contigo</b>, and <b>entre tú y yo</b>.','10.1':'"Was …ing" or "used to". Endings <b>-aba</b> and <b>-ía</b>. Only <b>ir (iba), ser (era), ver (veía)</b> are irregular.','10.2':'<b>Preterite</b> = what happened (completed, interrupting). <b>Imperfect</b> = the background (ongoing, habits, time, age, description).','10.3':'Impersonal: <b>se vende(n)</b>. Accidents: <b>se + me/te/le/nos/les + verb</b> that agrees with the thing.','10.4':'Feminine adjective + <b>-mente</b>. Two adverbs in a row: only the last one gets -mente.','11.1':'Affirmative = <b>él form</b> (habla). Negative = <b>yo form − o + es/as</b> (no hables). Irregulars: <b>di, haz, ve, pon, sal, sé, ten, ven</b>.','11.2':'<b>Por</b>: through, duration, reason, exchange, means, per. <b>Para</b>: destination, deadline, purpose, recipient, opinion, employer.','11.3':'"Each other" = <b>nos, os, se</b> + a plural verb.','11.4':'<b>mío, tuyo, suyo, nuestro</b> go after the noun and agree with the thing owned. Article + form = pronoun (<b>el mío</b>).','12.1':'<b>Que</b> = things or people. <b>Quien(es)</b> = people, after a preposition or between commas. <b>Lo que</b> = "what" (an idea).','12.2':'yo form − o + <b>-e/-en</b> (-ar) or <b>-a/-an</b> (-er/-ir). Irregular: <b>dé, esté, vaya, sepa, sea</b>.'};
+ const DRL={'6.3':'pret','9.1':'irr','10.1':'imp','11.1':'tu','12.2':'ud'};
+ const G=$$('.g'),ids=G.map(g=>g.id),con=$('#gcon');let learned=new Set(store.get('sp3learned',[]));
+ const head=document.createElement('div');head.className='ghead';head.innerHTML=`<div class="gp"><span id="gpT"></span><div class="meter"><i id="gpM"></i></div></div><div class="seg" id="gMode"><button data-m="one">One topic at a time</button><button data-m="all">Show all</button></div>`;con.prepend(head);
+ const STEMS=['escrib','habl','com','cant','beb'];
+ G.forEach((g,i)=>{const t=g.querySelector('h3 span').textContent,l=t.split('.')[0],h3=g.querySelector('h3'),gv=g.querySelector('.gv');
+  const body=document.createElement('div');body.className='gb';[...g.children].filter(c=>c!==h3&&c!==gv).forEach(c=>body.appendChild(c));
+  body.querySelectorAll('.tbl').forEach((tb,k)=>{const prev=tb.previousElementSibling;if(!prev||!prev.classList.contains('sl')){const s=document.createElement('div');s.className='sl';s.textContent=k?'Another chart':'Chart';tb.before(s)}});
+  body.querySelectorAll(':scope>ul').forEach(u=>{const s=document.createElement('div');s.className='sl';s.textContent=u.previousElementSibling&&/^Use the imperfect|Use for/.test(u.previousElementSibling.textContent)?'Uses':'Key rules';u.before(s)});
+  if(g.id==='g63'||g.id==='g101')body.querySelectorAll('td').forEach(td=>{const s=STEMS.find(x=>td.textContent.startsWith(x)&&td.textContent.length>x.length&&!td.textContent.includes(' '));if(s)td.innerHTML=esc(s)+'<span class="end">'+esc(td.textContent.slice(s.length))+'</span>'});
+  const hd=document.createElement('div');hd.className='gh';hd.innerHTML=`<div><div class="kick">${esc(LN[l])} · Topic ${i+1} of ${G.length}</div></div><button class="lbtn" data-lt="${t}"></button>`;hd.firstChild.appendChild(h3);
+  const qr=document.createElement('div');qr.className='qr';qr.innerHTML=`<b>Quick rule</b><span>${KEY[t]||''}</span>`;
+  const ft=document.createElement('div');ft.className='gf';ft.innerHTML=`<div class="acts"><button data-qt="${t}">Quick test on this</button>${DRL[t]?`<button data-dr="${DRL[t]}">Verb drill</button>`:''}</div><div class="nav2"><button data-gn="${ids[i-1]||''}" ${i?'':'disabled'}>← Previous</button><button class="pri" data-gn="${ids[i+1]||''}" ${i<G.length-1?'':'disabled'}>Next topic →</button></div>`;
+  if(gv)ft.querySelector('.acts').appendChild(gv);
+  g.innerHTML='';g.append(hd,qr,body,ft)});
+ let mode=store.get('sp3gmode','one'),curG=store.get('sp3gcur','g63');if(!ids.includes(curG))curG='g63';
+ function paint(){con.classList.toggle('one',mode==='one');$$('#gMode button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
+  G.forEach(g=>g.classList.toggle('on',g.id===curG));
+  $$('#toc a[data-g]').forEach(a=>{a.classList.toggle('on',mode==='one'&&a.dataset.g===curG);const t=document.getElementById(a.dataset.g).querySelector('h3 span').textContent;a.classList.toggle('lr',learned.has(t));if(!a.querySelector('.ck'))a.insertAdjacentHTML('afterbegin','<span class="ck">✓</span>')});
+  $$('.lbtn').forEach(b=>{const on=learned.has(b.dataset.lt);b.classList.toggle('on',on);b.textContent=on?'✓ Learned':'Mark as learned'});
+  $('#gpT').textContent=`${learned.size} of ${G.length} topics learned`;$('#gpM').style.width=(learned.size/G.length*100)+'%'}
+ window.gOpen=(id,smooth)=>{curG=id;store.set('sp3gcur',id);if(cur!=='gram')go('gram',true);paint();
+  requestAnimationFrame(()=>{if(mode==='one'){scrollTo({top:0,behavior:smooth?'smooth':'auto'});const a=$(`#toc a[data-g="${id}"]`);a&&a.scrollIntoView({block:'nearest',inline:'center'})}else document.getElementById(id).scrollIntoView({behavior:smooth?'smooth':'auto'})})};
+ $('#gMode').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;store.set('sp3gmode',mode);paint();if(mode==='one')scrollTo(0,0)};
+ con.addEventListener('click',e=>{const n=e.target.closest('[data-gn]'),lt=e.target.closest('[data-lt]'),qt=e.target.closest('[data-qt]'),dr=e.target.closest('[data-dr]');
+  if(n&&n.dataset.gn)gOpen(n.dataset.gn,true);
+  if(lt){const t=lt.dataset.lt;learned.has(t)?learned.delete(t):learned.add(t);store.set('sp3learned',[...learned]);paint()}
+  if(qt){tFocus=[qt.dataset.qt];tSize=Math.min(10,poolFor(null,tFocus).length);go('quiz');tStart()}
+  if(dr){go('drill');const b=$(`#dCat [data-k="${dr.dataset.dr}"]`);b&&b.click()}});
+ R.gram=()=>paint();paint()}
 
 // PRONUNCIATION
 const PR=[
