@@ -93,12 +93,15 @@ h2.sec{font-size:19px;margin:0 0 12px}
 <button class="mode" data-go="gram"><em>Reading</em><b>Grammar notes</b><span>Rules, charts and examples for every topic.</span></button>
 <button class="mode" data-go="list"><em>Reading + covering</em><b>Vocab list</b><span>Cover one side, test yourself, tap to reveal.</span></button>
 <button class="mode" data-go="cards"><em>Repetition + listening</em><b>Flashcards</b><span>Flip, hear the word, mark what you know.</span></button>
+<button class="mode" data-go="videos"><em>Watching</em><b>Video lessons</b><span>Have a teacher explain every topic.</span></button>
+<button class="mode" data-go="pron"><em>Hearing + speaking</em><b>Pronunciation</b><span>Hard words, slowed down, with native audio.</span></button>
 </div>
 <div class="mh"><h2>2 · Practice it</h2><span>Use what you learned</span></div>
 <div class="modes">
 <button class="mode" data-go="write"><em>Writing</em><b>Write it</b><span>See the English, type the Spanish.</span></button>
 <button class="mode" data-go="match"><em>Games</em><b>Match game</b><span>Pair words with meanings against the clock.</span></button>
 <button class="mode" data-go="drill"><em>Practice by doing</em><b>Verb drills</b><span>Preterite, imperfect and commands.</span></button>
+<button class="mode" data-go="listen"><em>Listening</em><b>Listening practice</b><span>Hear a passage, answer questions, like the midterm.</span></button>
 </div>
 <div class="mh"><h2>3 · Test yourself</h2><span>Find out what's still shaky</span></div>
 <div class="modes">
@@ -120,6 +123,7 @@ input[type=search],input.txt{min-height:46px;padding:0 14px;border-radius:10px;b
 .w{display:grid;grid-template-columns:36px minmax(0,1fr) minmax(0,1fr);align-items:center;gap:8px;padding:4px 0;border-top:1px solid var(--line);font-size:15px}
 .w:first-of-type{border-top:0}.w .es{font-weight:600}.w .en{color:var(--mute)}
 .w .hid{cursor:pointer;color:transparent!important;background:var(--soft);border-radius:6px;user-select:none}.w .hid.rev{color:inherit!important;background:transparent}
+.hb{font-size:11px;font-weight:700;color:var(--c11);background:var(--soft);border-radius:99px;padding:1px 7px;text-decoration:none;white-space:nowrap;vertical-align:middle}
 .say{min-height:34px;width:34px;padding:0;display:grid;place-items:center;border:0;background:transparent;color:var(--mute);border-radius:8px}.say:hover{background:var(--soft);color:var(--ink)}
 </style>
 <section class="view" id="v-list" hidden>
@@ -463,6 +467,77 @@ th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;verti
 <div id="tRes" hidden></div>
 </section>
 
+<style>
+.vids{display:grid;gap:22px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px}
+.vc{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--cc);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.vc b{font-size:15px}.vlinks{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.vlinks a{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:9px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;background:var(--bg)}
+.vlinks a:hover{border-color:var(--cc)}.vlinks a svg{width:16px;height:16px;flex:none}
+.vlinks a.yt svg{color:#e0322f}
+.gv{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center}.gv>span{font-size:13px;font-weight:700;color:var(--mute)}
+.voicebar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--soft);border-radius:12px;padding:10px 14px;margin-bottom:18px;font-size:14px}
+.voicebar.bad{background:var(--badbg);color:var(--bad)}
+.pr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.pr:first-of-type{border-top:0}.pr .wd{font-weight:700;font-size:17px}.pr .wd small{display:block;font-weight:500;font-size:13px;color:var(--mute)}
+.pr .rs{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15px}.pr .rs b{color:var(--cc);text-decoration:underline;text-underline-offset:3px}
+.pr .tp{display:block;font-family:Figtree,sans-serif;font-size:13px;color:var(--mute);margin-top:2px}
+.pb{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.pb button,.pb a{min-height:38px;padding:0 10px;font-size:14px}
+.pb a{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600}
+@media(max-width:640px){.pr{grid-template-columns:minmax(0,1fr)}.pb{justify-content:flex-start}}
+.rules{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:8px;margin-bottom:22px}
+.rules div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px}.rules b{font-size:17px;margin-right:6px}
+.lpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px;margin-bottom:24px}
+.lp{all:unset;box-sizing:border-box;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-left:6px solid var(--cc);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.lp b{font-size:16px}.lp span{font-size:13px;color:var(--mute)}.lp:hover{border-color:var(--cc)}.lp:focus-visible{outline:3px solid var(--c11)}
+.lp .done{color:var(--ok);font-weight:700}
+.player{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 6px}
+.player button.big{min-height:54px;padding:0 22px;font-size:17px}
+.wave{display:flex;gap:3px;align-items:center;height:28px}.wave i{width:4px;border-radius:2px;background:var(--cc);height:30%;opacity:.4}
+.wave.on i{animation:wv .9s ease-in-out infinite;opacity:1}.wave i:nth-child(2n){animation-delay:.15s}.wave i:nth-child(3n){animation-delay:.3s}
+@keyframes wv{50%{height:100%}}
+.lq{border-top:1px solid var(--line);padding:14px 0}.lq p{margin:0 0 8px;font-weight:600}.lq .tag{font-size:12px;font-weight:700;color:var(--mute)}
+.lq .opts{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.lq .opts button{min-height:46px;font-size:16px}
+.lq .why{font-size:14px;margin-top:6px}
+.trans{background:var(--soft);border-radius:12px;padding:12px 16px;margin-top:10px}.trans p{margin:4px 0}.trans b{color:var(--cc)}
+</style>
+<section class="view" id="v-videos" hidden>
+<div class="voicebar"><span>The links open in a new tab. <b>SpanishDict</b> lessons come with short interactive videos. <b>Señor Jordan</b> is a Spanish teacher whose YouTube lessons many schools use. Your textbook's own videos (Fotonovela and Flash cultura) are on <a href="https://www.vhlcentral.com" style="color:inherit;font-weight:700">vhlcentral.com</a>.</span></div>
+<div class="vids" id="vidBody"></div>
+</section>
+
+<section class="view" id="v-pron" hidden>
+<div class="voicebar" id="pVoice"></div>
+<h2 class="sec">Sounds that trip people up</h2>
+<div class="rules">
+<div><b>ñ</b>like "ny" in canyon: <i>niñez</i> = nee-NYES</div>
+<div><b>ll</b>like "y" in yes: <i>tobillo</i> = toh-BEE-yoh</div>
+<div><b>j</b>and <b>g</b> before e/i: a breathy "h": <i>juventud</i>, <i>sugerir</i></div>
+<div><b>h</b>always silent: <i>almohada</i> = ahl-moh-AH-dah</div>
+<div><b>rr</b>rolled; single <b>r</b> at the start is rolled too: <i>arroba</i>, <i>radio</i></div>
+<div><b>z</b>and <b>c</b> before e/i: "s" in Latin America: <i>corazón</i>, <i>licencia</i></div>
+<div><b>v</b>sounds almost like a soft "b": <i>vejez</i> = beh-HES</div>
+<div><b>´</b>the accent marks the stressed syllable: <i>estómago</i> = es-TOH-mah-goh</div>
+</div>
+<h2 class="sec">Hard words from your vocab</h2>
+<p class="mute small" style="margin-top:-6px">The stressed syllable is in capitals and underlined. Press <b>Play</b>, then <b>Slow</b>, and repeat it out loud. <b>Native</b> opens a real person saying the word on SpanishDict.</p>
+<div id="pBody"></div>
+</section>
+
+<section class="view" id="v-listen" hidden>
+<div class="voicebar" id="lVoice"></div>
+<div id="lHome">
+<h2 class="sec">Listening passages</h2>
+<p class="mute small" style="margin-top:-6px">Like the listening part of the midterm: listen first without reading, answer the questions, then check the transcript. You can replay as many times as you need.</p>
+<div class="lpick" id="lPick"></div>
+<h2 class="sec">Quick listens</h2>
+<p class="mute small" style="margin-top:-6px">Hear one short sentence and pick exactly what was said. Listen for accents, verb endings and small words like por/para.</p>
+<div class="panel" id="qlBox"></div>
+</div>
+<div id="lRun" hidden></div>
+</section>
+
 <section class="view" id="v-review" hidden>
 <div id="rBody"></div>
 </section>
@@ -614,7 +689,7 @@ const all=[];for(const ch in V)for(const c in V[ch])for(const p of V[ch][c].spli
 let known=new Set(store.get('sp3known',[])),missW=new Set(store.get('sp3missW',[])),missQ=new Set(store.get('sp3missQ',[]));
 const save=()=>{store.set('sp3known',[...known]);store.set('sp3missW',[...missW]);store.set('sp3missQ',[...missQ]);badge()};
 const canSay='speechSynthesis' in window;
-const say=t=>{if(!canSay)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\(.*?\)/g,'').replace(/\//g,' o '));u.lang='es-ES';u.rate=.9;speechSynthesis.speak(u)}catch(e){}};
+const say=t=>sayW(t,.88);
 const SPK='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 if(!canSay)$('#cSay').hidden=true;
 
@@ -632,12 +707,13 @@ function answers(es){const out=new Set();
 function grade(inp,ans){const n=norm(inp);if(!n)return'empty';if(ans.has(n))return'ok';if([...ans].some(a=>strip(a)===strip(n)))return'accent';return'bad'}
 
 // navigation
-const NAV=[['Learn'],['home','Overview','M3 11l9-7 9 7v9h-6v-6H9v6H3z'],['gram','Grammar notes','M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3zM18 20V7'],['list','Vocab list','M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01'],
-['Practice'],['cards','Flashcards','M4 7h13v12H4zM7 4h13v12'],['write','Write it','M4 20h4L19 9l-4-4L4 16zM14 6l4 4'],['match','Match game','M7 7h4v4H7zM13 13h4v4h-4zM11 9h4M9 11v4'],['drill','Verb drills','M5 12h14M12 5l7 7-7 7'],['quiz','Practice tests','M9 9a3 3 0 1 1 4 2.8c-.8.3-1 .9-1 1.7M12 17h.01M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z'],
+const NAV=[['Learn'],['home','Overview','M3 11l9-7 9 7v9h-6v-6H9v6H3z'],['gram','Grammar notes','M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3zM18 20V7'],['list','Vocab list','M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01'],['videos','Video lessons','M3 6h13v12H3zM16 10l5-3v10l-5-3'],['pron','Pronunciation','M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5 11a7 7 0 0 0 14 0M12 18v3'],
+['Practice'],['cards','Flashcards','M4 7h13v12H4zM7 4h13v12'],['write','Write it','M4 20h4L19 9l-4-4L4 16zM14 6l4 4'],['match','Match game','M7 7h4v4H7zM13 13h4v4h-4zM11 9h4M9 11v4'],['drill','Verb drills','M5 12h14M12 5l7 7-7 7'],['listen','Listening','M3 14v-2a9 9 0 0 1 18 0v2M3 14h3v6H3zM18 14h3v6h-3z'],['quiz','Practice tests','M9 9a3 3 0 1 1 4 2.8c-.8.3-1 .9-1 1.7M12 17h.01M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z'],
 ['Review'],['review','My mistakes','M12 8v5M12 16h.01M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z'],['links','Study links','M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1']];
 $('#nav').innerHTML=NAV.map(n=>n.length===1?`<h4>${n[0]}</h4>`:`<button data-v="${n[0]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${n[2]}"/></svg>${n[1]}${n[0]==='review'?'<span class="n" id="rb" hidden></span>':''}</button>`).join('');
-const VT={home:'Overview',gram:'Grammar notes',list:'Vocab list',cards:'Flashcards',write:'Write it',match:'Match game',drill:'Verb drills',quiz:'Practice tests',review:'My mistakes',links:'Study links'};
+const VT={home:'Overview',gram:'Grammar notes',list:'Vocab list',videos:'Video lessons',pron:'Pronunciation',listen:'Listening practice',cards:'Flashcards',write:'Write it',match:'Match game',drill:'Verb drills',quiz:'Practice tests',review:'My mistakes',links:'Study links'};
 const VD={home:'Vistas Lecciones 9–12 plus grammar 6.3. Everyone studies differently, so pick the way that works for you.',gram:'Rules, charts and examples for all 15 grammar topics, grouped by lesson.',list:'All the vocab by lesson. Cover one side to quiz yourself, or tap the speaker to hear a word.',cards:'Flip each card, say the answer first, then check. Mark the ones you know.',write:'Read the English, type the Spanish, then press Enter to check.',match:'Tap a Spanish word, then its meaning. Try to get all six with no mistakes.',drill:'Pick a verb group, then type the right form for the person shown.',quiz:'Test all units or one lesson. Choose the length; 25+ questions tells you what to work on most. Adaptive tests focus on your weak spots.',review:'Words you missed in Write it and questions you missed in the quiz. Go over these before the test.',links:'Extra practice pages from your teacher. They open in a new tab.'};
+Object.assign(VD,{videos:'Have someone teach it to you. Every grammar topic and unit has video lessons from reputable teachers.',pron:'The hardest words to say from your vocab, with how to say them, a slow version, and a native speaker recording.',listen:'Practice for the listening section: hear a passage, then answer true/false and "what did you hear" questions.'});
 const FILT={list:'v',cards:'v',write:'v',match:'v'};
 let cur='home',L=store.get('sp3L','all');
 function badge(){const n=missW.size+missQ.size+store.get('sp3missT',[]).length;const b=$('#rb');if(b){b.hidden=!n;b.textContent=n}}
@@ -687,12 +763,12 @@ let cover='none';
 R.list=()=>{const q=norm($('#ls').value);let h='';
  for(const ch in V){const l=ch.match(/\d+/)[0];if(L!=='all'&&l!==L)continue;let s='';
   for(const c in V[ch]){const ws=all.filter(w=>w.ch===ch&&w.c===c&&(!q||strip(norm(w.es)).includes(strip(q))||w.en.toLowerCase().includes(q)));
-   if(ws.length)s+=`<div class="cat"><h3>${esc(c)}</h3>${ws.map(w=>`<div class="w">${canSay?`<button class="say" data-say="${esc(w.es)}" aria-label="Hear ${esc(w.es)}">${SPK}</button>`:'<span></span>'}<span class="es${cover==='es'?' hid':''}">${esc(w.es)}</span><span class="en${cover==='en'?' hid':''}">${esc(w.en)}</span></div>`).join('')}</div>`}
+   if(ws.length)s+=`<div class="cat"><h3>${esc(c)}</h3>${ws.map(w=>`<div class="w">${canSay?`<button class="say" data-say="${esc(w.es)}" aria-label="Hear ${esc(w.es)}">${SPK}</button>`:'<span></span>'}<span class="es${cover==='es'?' hid':''}">${esc(w.es)}${PRS.has(pk(w.es))?' <a href="#pron" class="hb" data-go2="pron">hard to say</a>':''}</span><span class="en${cover==='en'?' hid':''}">${esc(w.en)}</span></div>`).join('')}</div>`}
   if(s)h+=`<div class="grp" style="--cc:${C(l)}"><h2>${esc(ch)}</h2><div class="cats">${s}</div></div>`}
  $('#lbody').innerHTML=h||'<p class="mute">No words match that search.</p>';$('#coverHint').hidden=cover==='none'};
 $('#ls').oninput=()=>R.list();
 $('#cover').onclick=e=>{const b=e.target.closest('button');if(!b)return;cover=b.dataset.c;$$('#cover button').forEach(x=>x.classList.toggle('on',x===b));R.list()};
-$('#lbody').onclick=e=>{const s=e.target.closest('[data-say]');if(s){say(s.dataset.say);return}const h=e.target.closest('.hid');if(h)h.classList.toggle('rev')};
+$('#lbody').onclick=e=>{const hb=e.target.closest('[data-go2]');if(hb){e.preventDefault();go('pron');return}const s=e.target.closest('[data-say]');if(s){say(s.dataset.say);return}const h=e.target.closest('.hid');if(h)h.classList.toggle('rev')};
 
 // FLASHCARDS
 let deck=[],ci=0,enFirst=false;
@@ -924,6 +1000,100 @@ $('#tRes').onclick=e=>{const g=e.target.closest('[data-sg]'),v=e.target.closest(
  if(v){L=v.dataset.sv;store.set('sp3L',L);go('list')}};
 if(location.search.includes('debug'))window.__T=()=>T;
 R.quiz=()=>{if(!T||!$('#tSetup').hidden)tSetup()};
+
+// VOICES (device text-to-speech)
+let VO=[];const vScore=v=>(/es[-_](US|MX|419)/i.test(v.lang)?4:/es[-_]ES/i.test(v.lang)?2:1)+(/google|natural|premium|enhanced|neural/i.test(v.name)?3:0)+(v.localService?0:1);
+function loadVoices(){if(!canSay)return;VO=speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang)).sort((a,b)=>vScore(b)-vScore(a));voiceBars()}
+if(canSay){loadVoices();try{speechSynthesis.addEventListener('voiceschanged',loadVoices)}catch(e){speechSynthesis.onvoiceschanged=loadVoices}setTimeout(loadVoices,800)}
+function utter(t,who,rate){const u=new SpeechSynthesisUtterance(t);u.lang=(VO[0]&&VO[0].lang)||'es-MX';u.rate=rate||.92;
+ const v=who==='B'?(VO[1]||VO[0]):VO[0];if(v)u.voice=v;if(who==='B'&&!VO[1])u.pitch=.75;if(who==='A'&&VO[1]===undefined)u.pitch=1.15;return u}
+function speakLines(lines,rate,onend){if(!canSay)return;try{speechSynthesis.cancel();const parts=[];lines.forEach(([w,t])=>t.split(/(?<=[.!?…])\s+/).forEach(s=>s.trim()&&parts.push([w,s])));
+ parts.forEach(([w,s],i)=>{const u=utter(s,w,rate);if(i===parts.length-1&&onend){u.onend=onend;u.onerror=onend}speechSynthesis.speak(u)})}catch(e){onend&&onend()}}
+const sayW=(t,rate)=>speakLines([['A',t.replace(/\(.*?\)/g,'').replace(/\//g,' o ')]],rate);
+function voiceBars(){['#pVoice','#lVoice'].forEach(id=>{const el=$(id);if(!el)return;
+ if(!canSay||!VO.length){el.className='voicebar bad';el.innerHTML=`<span><b>No Spanish voice found on this device</b>, so the play buttons may stay silent. To add one: <b>Windows</b> Settings → Time &amp; language → Speech → Add voices → Español. <b>iPhone/iPad</b> Settings → Accessibility → Spoken Content → Voices → Spanish. <b>Android</b> Settings → Text-to-speech → Install voice data → Español. <b>Chromebooks and the Chrome browser</b> usually have one already.</span>`}
+ else{el.className='voicebar';el.innerHTML=`<span>Audio uses your device's Spanish voice: <b>${esc(VO[0].name)}</b>${VO[1]?` and <b>${esc(VO[1].name)}</b> for a second speaker`:''}.</span><button class="vtest">Test the voice</button>`}})}
+document.addEventListener('click',e=>{if(e.target.closest('.vtest'))speakLines([['A','Hola. ¿Me escuchas bien?'],['B','Sí, te escucho perfectamente.']])});
+
+// VIDEO LESSONS
+const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+const SD='https://www.spanishdict.com/guide/';
+const VID={'6.3':[SD+'spanish-preterite-tense-forms','Señor Jordan regular preterite'],'9.1':[SD+'spanish-preterite-stem-changes','Señor Jordan irregular preterite'],'9.2':[null,'Señor Jordan verbs that change meaning in the preterite'],'9.3':[null,'Spanish qué vs cuál lesson'],'9.4':[null,'Señor Jordan prepositional pronouns conmigo contigo'],'10.1':[null,'Señor Jordan imperfect tense'],'10.2':[SD+'simple-past-vs-past-continuous-in-spanish','Señor Jordan preterite vs imperfect'],'10.3':[null,'Señor Jordan accidental se unplanned events'],'10.4':[null,'Spanish adverbs ending in mente lesson'],'11.1':[SD+'affirmative-informal-tu-commands','Señor Jordan tú commands'],'11.2':[SD+'quick-tips-for-understanding-por-and-para','Señor Jordan por vs para'],'11.3':[null,'Spanish reciprocal reflexive verbs each other lesson'],'11.4':[null,'Spanish stressed possessive adjectives mío tuyo suyo lesson'],'12.1':[null,'Spanish relative pronouns que quien lo que lesson'],'12.2':[SD+'formal-affirmative-and-negative-commands','Señor Jordan usted ustedes commands']};
+const VV={'9':['Spanish vocabulary celebrations parties stages of life','Vistas lección 9 fiestas vocabulario'],'10':['Spanish vocabulary body parts doctor illness','Vistas lección 10 consultorio vocabulario'],'11':['Spanish vocabulary technology computer car','Vistas lección 11 tecnología vocabulario'],'12':['Spanish vocabulary house rooms furniture chores','Vistas lección 12 vivienda vocabulario']};
+const YTI='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg>';
+const BKI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h11a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3zM18 20V7"/></svg>';
+const vLinks=t=>{const[sd,q]=VID[t];return `${sd?`<a href="${sd}" target="_blank" rel="noopener">${BKI}SpanishDict lesson</a>`:''}<a class="yt" href="${yt(q)}" target="_blank" rel="noopener">${YTI}${q.startsWith('Señor Jordan')?'Señor Jordan videos':'Video lessons'}</a>`};
+$('#vidBody').innerHTML=['6','9','10','11','12'].map(l=>`<div class="grp" style="--cc:${C(l)}"><h2>${esc(LN[l])}</h2><div class="vgrid">${Object.keys(VID).filter(t=>t.split('.')[0]===l).map(t=>`<div class="vc"><b>${esc(t+' '+GN[t].name)}</b><div class="vlinks">${vLinks(t)}</div></div>`).join('')}${VV[l]?`<div class="vc"><b>L${l} vocabulary</b><div class="vlinks"><a class="yt" href="${yt(VV[l][0])}" target="_blank" rel="noopener">${YTI}Vocab videos</a><a class="yt" href="${yt(VV[l][1])}" target="_blank" rel="noopener">${YTI}Vistas L${l} vocab</a></div></div>`:''}</div></div>`).join('');
+$$('.g').forEach(g=>{const t=g.querySelector('h3 span').textContent;if(VID[t]){const d=document.createElement('div');d.className='gv vlinks';d.style.setProperty('--cc',g.style.getPropertyValue('--cc'));d.innerHTML=`<span>Learn it from a video:</span>${vLinks(t)}`;g.appendChild(d)}});
+
+// PRONUNCIATION
+const PR=[
+['9','la quinceañera','lah keen-seh-ah-NYEH-rah','ñ = "ny"'],['9','el cumpleaños','el koom-pleh-AH-nyohs','ñ = "ny"'],['9','la adolescencia','lah ah-doh-leh-SEN-syah','sc = "s"'],['9','la juventud','lah hoo-ben-TOOD','j = "h", v ≈ soft b'],['9','la madurez','lah mah-doo-RES','z = "s", stress on the end'],['9','la niñez','lah nee-NYES',''],['9','la vejez','lah beh-HES','both e\'s like "eh"'],['9','comprometerse','kohm-proh-meh-TEHR-seh',''],['9','divorciarse','dee-bohr-SYAR-seh',''],['9','enamorarse','eh-nah-moh-RAR-seh',''],['9','sonreír','sohn-reh-EER','the accent splits e-í'],['9','reírse','reh-EER-seh','r at the start is rolled'],['9','jubilarse','hoo-bee-LAR-seh',''],['9','el champán','el chahm-PAHN',''],['9','la galleta','lah gah-YEH-tah','ll = "y"'],
+['10','el corazón','el koh-rah-SOHN',''],['10','la garganta','lah gar-GAHN-tah',''],['10','el estómago','el ehs-TOH-mah-goh','stress on TO, not MA'],['10','la rodilla','lah roh-DEE-yah','rolled r, ll = "y"'],['10','el tobillo','el toh-BEE-yoh',''],['10','la radiografía','lah rah-dyoh-grah-FEE-ah',''],['10','estornudar','ehs-tor-noo-DAR',''],['10','torcerse','tor-SEHR-seh',''],['10','congestionado','kohn-hes-tyoh-NAH-doh','g before e = "h"'],['10','embarazada','em-bah-rah-SAH-dah','not "embarrassed"!'],['10','el oído','el oh-EE-doh','three syllables'],['10','la oreja','lah oh-REH-hah',''],['10','la gripe','lah GREE-peh',''],['10','toser','toh-SEHR',''],
+['11','el parabrisas','el pah-rah-BREE-sahs',''],['11','la gasolinera','lah gah-soh-lee-NEH-rah',''],['11','la licencia de conducir','lah lee-SEN-syah deh kohn-doo-SEER',''],['11','la contraseña','lah kohn-trah-SEH-nyah',''],['11','la arroba','lah ah-RROH-bah','strongly rolled rr'],['11','la conexión inalámbrica','lah koh-nek-SYOHN ee-nah-LAHM-bree-kah',''],['11','el ratón','el rah-TOHN',''],['11','el teclado','el teh-KLAH-doh',''],['11','la aplicación','lah ah-plee-kah-SYOHN',''],['11','descompuesto','des-kohm-PWES-toh',''],['11','el navegador','el nah-beh-gah-DOR',''],['11','arrancar','ah-rrahn-KAR','rolled rr'],
+['12','el alquiler','el ahl-kee-LEHR','qui = "kee"'],['12','el altillo','el ahl-TEE-yoh',''],['12','el sótano','el SOH-tah-noh','stress on the first syllable'],['12','la alfombra','lah ahl-FOHM-brah',''],['12','la almohada','lah ahl-moh-AH-dah','h is silent'],['12','el armario','el ar-MAH-ryoh',''],['12','la cómoda','lah KOH-moh-dah',''],['12','el refrigerador','el reh-free-heh-rah-DOR','g before e = "h"'],['12','el lavaplatos','el lah-bah-PLAH-tohs',''],['12','la tostadora','lah tohs-tah-DOH-rah',''],['12','la servilleta','lah sehr-bee-YEH-tah',''],['12','la cuchara','lah koo-CHAH-rah',''],['12','el cuchillo','el koo-CHEE-yoh',''],['12','barrer','bah-RREHR','rolled rr'],['12','pasar la aspiradora','pah-SAR lah ahs-pee-rah-DOH-rah',''],['12','aconsejar','ah-kohn-seh-HAR',''],['12','sugerir','soo-heh-REER','g before e = "h"']];
+const rs=s=>s.split(/([\s-])/).map(p=>/[A-Z]/.test(p)&&p===p.toUpperCase()?`<b>${esc(p)}</b>`:esc(p)).join('');
+const bare=w=>w.replace(/^(el|la|los|las) /,'');const pk=w=>bare(w.replace(/\s*\(.*?\)/g,'').replace(/ GPS$/,'').trim());
+$('#pBody').innerHTML=['9','10','11','12'].map(l=>`<div class="grp" style="--cc:${C(l)}"><h2>${esc(LN[l])}</h2><div class="cat">${PR.filter(p=>p[0]===l).map(([,w,r,t],i)=>`<div class="pr"><div class="wd">${esc(w)}<small>${esc((all.find(x=>pk(x.es)===pk(w))||{en:''}).en)}</small></div><div class="rs">${rs(r)}${t?`<span class="tp">${esc(t)}</span>`:''}</div><div class="pb"><button data-pw="${esc(w)}">Play</button><button data-pw="${esc(w)}" data-slow="1">Slow</button><a href="https://www.spanishdict.com/pronunciation/${encodeURIComponent(bare(w))}" target="_blank" rel="noopener">Native</a></div></div>`).join('')}</div></div>`).join('');
+$('#pBody').onclick=e=>{const b=e.target.closest('[data-pw]');if(b)sayW(b.dataset.pw,b.dataset.slow?.55:.85)};
+const PRS=new Set(PR.map(p=>pk(p[1])));
+
+// LISTENING
+const LS=[
+{id:'fiesta',L:'9',title:'La quinceañera de Sofía',who:{A:'Sofía'},lines:[['A','Hola, me llamo Sofía. El sábado pasado celebré mi quinceañera. Mis padres hicieron una fiesta enorme en el patio de mi abuela. Vinieron más de cien invitados. Mi tía trajo un pastel de chocolate y mi hermano puso la música. A las nueve, mi papá brindó con champán y todos dijeron: ¡Felicidades! Lo pasé muy bien, pero a las once tuve que relajarme un poco porque estaba muy cansada. Fue la mejor fiesta de mi vida.']],
+ qs:[['tf','Sofía celebró sus quince años.','Cierto','Quinceañera = 15th birthday celebration.'],['mc','¿Dónde fue la fiesta?','en el patio de su abuela',['en un restaurante','en la escuela','en la casa de su tía']],['mc','¿Qué trajo la tía?','un pastel de chocolate',['un flan','galletas','helado']],['tf','El hermano de Sofía brindó con champán.','Falso','Her dad (mi papá) made the toast; her brother put on the music.'],['mc','¿Cuántos invitados vinieron?','más de cien',['unos cincuenta','veinte','casi doscientos']],['heard','What did everyone say at nine o\'clock?','¡Felicidades!',['¡Feliz Navidad!','¡Salud!','¡Qué sorpresa!']]]},
+{id:'abuelo',L:'9',title:'Las etapas de la vida del abuelo',who:{A:'Narrator'},lines:[['A','Mi abuelo Ramón nació en mil novecientos cincuenta en Chile. Durante su niñez, vivía en el campo con sus padres. En su juventud se mudó a Santiago y conoció a mi abuela en una boda. Se enamoraron enseguida y se casaron dos años después. Mi abuelo trabajó como profesor por cuarenta años y se jubiló hace diez años. Ahora, en su vejez, dice que la mejor etapa de la vida es la madurez, porque uno sabe lo que quiere.']],
+ qs:[['mc','¿Dónde conoció Ramón a la abuela?','en una boda',['en la escuela','en el campo','en una fiesta de cumpleaños']],['tf','Ramón y la abuela se casaron el día que se conocieron.','Falso','They married two years later (dos años después).'],['mc','¿Cuál era el trabajo de Ramón?','profesor',['médico','mecánico','dentista']],['tf','Ramón ya está jubilado.','Cierto','Se jubiló = he retired.'],['mc','Según Ramón, ¿cuál es la mejor etapa de la vida?','la madurez',['la niñez','la juventud','la vejez']]]},
+{id:'consultorio',L:'10',title:'En el consultorio',who:{A:'Doctora',B:'Javier'},lines:[['A','Buenos días, Javier. ¿Qué te pasó?'],['B','Ayer jugaba al fútbol cuando me caí y me torcí el tobillo.'],['A','¿Te duele mucho?'],['B','Sí, me duele bastante. Y también tengo dolor de cabeza.'],['A','Vamos a hacerte una radiografía. Bueno, no está roto. Toma estas pastillas dos veces al día y descansa por lo menos una semana.'],['B','¿Puedo jugar el partido del sábado?'],['A','No, lo siento. Es mejor que descanses.']],
+ qs:[['mc','¿Qué hacía Javier cuando se cayó?','jugaba al fútbol',['corría en el parque','nadaba','bailaba en una fiesta']],['tf','Javier se rompió el tobillo.','Falso','He sprained it (me torcí el tobillo), and the X-ray shows it is not broken.'],['mc','¿Qué más le duele a Javier?','la cabeza',['el estómago','la garganta','la rodilla']],['mc','¿Qué le hace la doctora?','una radiografía',['una inyección','una operación','le toma la temperatura']],['mc','¿Cuántas veces al día tiene que tomar las pastillas?','dos',['una','tres','cuatro']],['tf','Javier puede jugar el partido del sábado.','Falso','The doctor says no: es mejor que descanses.']]},
+{id:'nina',L:'10',title:'Cuando era niña',who:{A:'Lucía'},lines:[['A','Cuando era niña, me enfermaba con mucha frecuencia. Casi todos los inviernos tenía gripe, tosía mucho y tenía fiebre. Mi mamá siempre me llevaba a la clínica del doctor Ruiz. Él era muy simpático y me daba un dulce después de ponerme una inyección. Una vez, se me cayó el dulce al suelo y lloré mucho. Ahora soy enfermera y trabajo en un hospital, ¡con el doctor Ruiz!']],
+ qs:[['tf','De niña, Lucía casi nunca se enfermaba.','Falso','Me enfermaba con mucha frecuencia = she got sick often.'],['mc','¿Qué tenía casi todos los inviernos?','gripe',['un dolor de estómago','alergias','un tobillo torcido']],['mc','¿Qué le daba el doctor Ruiz?','un dulce',['una pastilla','un helado','una galleta']],['heard','What happened to the candy?','Se me cayó el dulce.',['Se me olvidó el dulce.','Se me rompió el dulce.','Se me perdió el dulce.']],['mc','¿Cuál es el trabajo de Lucía ahora?','enfermera',['doctora','dentista','profesora']]]},
+{id:'cargador',L:'11',title:'¿Me prestas tu cargador?',who:{A:'Ana',B:'Luis'},lines:[['A','Oye, Luis, ¿me prestas tu cargador? Mi celular no tiene batería.'],['B','Claro, aquí está. ¿Por qué no lo cargaste anoche?'],['A','Se me olvidó. Estuve chateando con mis amigas hasta la medianoche.'],['B','Bueno, no chatees tanto. Oye, ¿vamos al centro en mi carro?'],['A','Sí, pero primero para en la gasolinera. El tanque está casi vacío.'],['B','Tienes razón. Y tú, busca la dirección en el navegador, por favor.']],
+ qs:[['mc','¿Qué necesita Ana?','un cargador',['una contraseña','una impresora','un ratón']],['mc','¿Por qué no cargó su celular?','se le olvidó',['se le rompió','no tenía cargador','estaba descompuesto']],['tf','Ana estuvo chateando hasta la medianoche.','Cierto',''],['heard','Which tú command did Luis use about chatting?','No chatees tanto.',['No chatea tanto.','No chateas tanto.','No chatee tanto.']],['mc','¿Adónde tienen que ir primero?','a la gasolinera',['al taller','a la autopista','a la escuela']],['mc','¿Qué tiene que hacer Ana en el carro?','buscar la dirección en el navegador',['manejar','revisar el aceite','llenar el tanque']]]},
+{id:'mensaje',L:'11',title:'Un mensaje de voz',who:{A:'Mamá'},lines:[['A','Hola, Marcos, habla tu mamá. Te llamé tres veces, pero no contestaste. ¿Dónde estás? Necesito ayuda con la computadora. La pantalla no funciona y no puedo imprimir el documento para mi trabajo. Lo tengo que entregar para mañana a las ocho. Por favor, llámame cuando escuches este mensaje. Y no te olvides de comprar pan por el camino. ¡Gracias, hijo!']],
+ qs:[['mc','¿Quién deja el mensaje?','su mamá',['su papá','su hermana','su profesora']],['mc','¿Cuántas veces llamó?','tres',['dos','una','cuatro']],['tf','La mamá puede imprimir su documento.','Falso','No puedo imprimir = I can\'t print.'],['mc','¿Para cuándo tiene que entregar el documento?','para mañana a las ocho',['para hoy','para el viernes','para la próxima semana']],['mc','¿Qué tiene que comprar Marcos?','pan',['leche','un cargador','gasolina']],['heard','Which command did she use at the end?','Llámame cuando escuches este mensaje.',['Llama cuando escuches este mensaje.','Llámeme cuando escuche este mensaje.','No me llames.']]]},
+{id:'apartamento',L:'12',title:'Busco apartamento',who:{A:'Agente',B:'Sra. Gómez'},lines:[['A','Buenas tardes, señora Gómez. Pase, por favor. Este apartamento tiene dos dormitorios, una sala grande y un balcón.'],['B','¡Qué bonito! ¿Cuánto es el alquiler?'],['A','Mil doscientos dólares al mes. Mire la cocina: tiene lavaplatos, microondas y un refrigerador nuevo.'],['B','¿Y hay lavadora?'],['A','Sí, la lavadora y la secadora están en el sótano del edificio.'],['B','Perfecto. El barrio es tranquilo, ¿verdad?'],['A','Sí, muy tranquilo. Hable con los vecinos si quiere. Son muy simpáticos.']],
+ qs:[['mc','¿Cuántos dormitorios tiene el apartamento?','dos',['uno','tres','cuatro']],['mc','¿Cuánto es el alquiler?','$1,200 al mes',['$1,000 al mes','$2,100 al mes','$1,500 al mes']],['tf','La lavadora está en la cocina.','Falso','It is in the basement (el sótano).'],['heard','What was the first formal command the agent used?','Pase, por favor.',['Pasa, por favor.','Pasen, por favor.','Pasó, por favor.']],['mc','¿Cómo es el barrio?','tranquilo',['ruidoso','peligroso','muy caro']]]},
+{id:'quehaceres',L:'12',title:'Los quehaceres del sábado',who:{A:'Mamá'},lines:[['A','Chicos, hoy vienen sus abuelos a comer, así que tenemos que limpiar la casa. Daniel, tú pasa la aspiradora en la sala y saca la basura. Elena, haz las camas y quita el polvo de los muebles que están en el comedor. Yo voy a cocinar. Lo que necesito es que todo esté limpio antes de las doce. ¡Ah! Y no ensucien la cocina, que ya la limpié.']],
+ qs:[['mc','¿Por qué tienen que limpiar la casa?','vienen los abuelos a comer',['hay una fiesta de cumpleaños','se mudan a otra casa','la casa está en venta']],['mc','¿Qué tiene que hacer Daniel?','pasar la aspiradora y sacar la basura',['hacer las camas','cocinar','lavar los platos']],['tf','Elena tiene que quitar el polvo de los muebles del comedor.','Cierto',''],['mc','¿Antes de qué hora tiene que estar todo limpio?','las doce',['la una','las diez','las ocho']],['heard','What did she tell them not to do?','No ensucien la cocina.',['No entren en la cocina.','No laven la cocina.','No usen la cocina.']]]},
+{id:'desastre',L:'9',title:'Un fin de semana desastroso',who:{A:'Pablo'},lines:[['A','El fin de semana pasado fue un desastre. El viernes quise ir al cine con mis amigos, pero no pude porque tuve que trabajar. El sábado fui a la playa, pero llovió todo el día. Mientras volvía a casa, se me dañó el carro en la autopista. Por fin llegué a casa a medianoche. El domingo dormí doce horas. ¡Qué fin de semana!']],
+ qs:[['tf','Pablo fue al cine el viernes.','Falso','Quise ir… pero no pude = he tried but couldn\'t.'],['mc','¿Por qué no pudo ir al cine?','tuvo que trabajar',['estaba enfermo','no tenía dinero','se le olvidó']],['mc','¿Qué tiempo hizo el sábado?','llovió todo el día',['hizo sol','nevó','hizo mucho calor']],['heard','What happened on the highway?','Se me dañó el carro.',['Se me perdió el carro.','Se me cayó el carro.','Se me rompió la llanta.']],['mc','¿Cuántas horas durmió el domingo?','doce',['diez','ocho','dos']]]}
+];
+const QL=[['6','Habló con el médico ayer.',['Hablo con el médico ayer.','Hablé con el médico ayer.']],['10','Comíamos en la cafetería.',['Comimos en la cafetería.','Comemos en la cafetería.']],['10','Se me olvidaron las llaves.',['Se me olvidó la llave.','Se nos olvidaron las llaves.']],['11','No pongas el cargador en la mesa.',['No pones el cargador en la mesa.','No ponga el cargador en la mesa.']],['12','Pasen a la sala, por favor.',['Pase a la sala, por favor.','Pasan a la sala, por favor.']],['10','Era muy alto y guapo.',['Fue muy alto y guapo.','Es muy alto y guapo.']],['10','Iba al parque todos los días.',['Fue al parque todos los días.','Va al parque todos los días.']],['11','Estudio para ser médico.',['Estudio por ser médico.','Estudió para ser médico.']],['11','Caminamos por el parque.',['Caminamos para el parque.','Caminábamos por el parque.']],['11','Ese libro es mío.',['Ese libro es mía.','Ese es mi libro.']],['11','Nos abrazamos en la calle.',['Nos abrazaron en la calle.','Se abrazan en la calle.']],['9','Hice la cama.',['Hizo la cama.','Haz la cama.']],['9','Dijeron la verdad.',['Dijimos la verdad.','Dicen la verdad.']],['9','Tuvimos un examen.',['Tenemos un examen.','Tuvieron un examen.']],['12','Lo que quiero es una casa.',['Lo quiero en una casa.','Lo que quieres es una casa.']],['12','No se preocupe.',['No te preocupes.','No se preocupen.']]];
+let lCur=null;
+function lHome(){const best=store.get('sp3lis',{});
+ $('#lPick').innerHTML=LS.map(p=>`<button class="lp" data-p="${p.id}" style="--cc:${C(p.L)}"><span>L${p.L} · ${p.lines.length>1?'Conversation':'Monologue'}</span><b>${esc(p.title)}</b><span>${p.qs.length} questions${best[p.id]!=null?` · <span class="done">best ${best[p.id]}/${p.qs.length}</span>`:''}</span></button>`).join('');
+ $('#lHome').hidden=false;$('#lRun').hidden=true}
+$('#lPick').onclick=e=>{const b=e.target.closest('.lp');if(b)lOpen(b.dataset.p)};
+function lOpen(id){const p=LS.find(x=>x.id===id);lCur={p,ans:{},plays:0};$('#lHome').hidden=true;const r=$('#lRun');r.hidden=false;r.style.setProperty('--cc',C(p.L));
+ r.innerHTML=`<button id="lBack">← All passages</button>
+ <div class="panel" style="margin-top:12px"><span class="mute small">L${p.L} · ${p.lines.length>1?'Conversation: '+Object.values(p.who).map(esc).join(' and '):'Monologue'}</span><h2 style="margin:4px 0 6px">${esc(p.title)}</h2>
+ <p class="mute small" style="margin:0">Listen first, then answer. Try not to open the transcript until you're done.</p>
+ <div class="player"><button class="pri big" id="lPlay">▶ Play</button><button id="lSlow">Slow</button><button id="lStop">Stop</button><div class="wave" id="lWave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="mute small" id="lPlays"></span></div>
+ <div id="lQs">${p.qs.map((q,i)=>{const o=q[0]==='tf'?['Cierto','Falso']:shuffle([q[2],...q[3]]);return `<div class="lq" data-i="${i}"><span class="tag">${q[0]==='tf'?'Cierto o falso':q[0]==='heard'?'What did you hear?':'Comprensión'}</span><p>${esc(q[1])}</p><div class="opts">${o.map(x=>`<button>${esc(x)}</button>`).join('')}</div><div class="why" hidden></div></div>`}).join('')}</div>
+ <div class="row" style="margin-top:6px"><span class="score" id="lSc"></span><button id="lTr">Show transcript</button></div><div id="lTrBox" hidden class="trans">${p.lines.map(([w,t])=>`<p>${p.lines.length>1?`<b>${esc(p.who[w])}:</b> `:''}${esc(t)}</p>`).join('')}</div></div>`;
+ const play=rate=>{lCur.plays++;$('#lPlays').textContent=`Played ${lCur.plays}×`;$('#lWave').classList.add('on');speakLines(p.lines,rate,()=>$('#lWave')&&$('#lWave').classList.remove('on'))};
+ $('#lPlay').onclick=()=>play(.92);$('#lSlow').onclick=()=>play(.65);$('#lStop').onclick=()=>{try{speechSynthesis.cancel()}catch(e){}$('#lWave').classList.remove('on')};
+ $('#lBack').onclick=()=>{try{speechSynthesis.cancel()}catch(e){}lHome();scrollTo(0,0)};
+ $('#lTr').onclick=()=>{const b=$('#lTrBox');b.hidden=!b.hidden;$('#lTr').textContent=b.hidden?'Show transcript':'Hide transcript'};
+ $('#lQs').onclick=e=>{const b=e.target.closest('.opts button');if(!b)return;const d=b.closest('.lq'),i=+d.dataset.i;if(lCur.ans[i]!=null)return;const q=p.qs[i],ok=b.textContent===q[2];lCur.ans[i]=ok;
+  d.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(x.textContent===q[2])x.classList.add('right')});if(!ok)b.classList.add('wrong');
+  const w=d.querySelector('.why');w.hidden=false;const why=q[0]==='tf'?q[3]:'';w.innerHTML=`<b style="color:var(${ok?'--ok':'--bad'})">${ok?'¡Correcto!':'Not quite.'}</b> ${ok?'':'Answer: <b>'+esc(q[2])+'</b>. '}${esc(why)}`;
+  if(!ok){const mt=store.get('sp3missT',[]).filter(m=>m.p!=='Listening · '+q[1]);mt.unshift({p:'Listening · '+q[1],a:q[2],why:`From "${p.title}"`,L:p.L});store.set('sp3missT',mt.slice(0,150));badge()}
+  const n=Object.keys(lCur.ans).length,r=Object.values(lCur.ans).filter(Boolean).length;$('#lSc').textContent=`${r} / ${n} right`;
+  if(n===p.qs.length){const best=store.get('sp3lis',{});if(best[p.id]==null||r>best[p.id]){best[p.id]=r;store.set('sp3lis',best)}$('#lSc').textContent=`Done: ${r} / ${n} right. Now open the transcript and listen once more while you read.`}}}
+let qli=0,qlo=[],qlDone=false,qlR=0,qlN=0;const QLs=shuffle(QL);
+function qlShow(){const q=QLs[qli%QLs.length];qlo=shuffle([q[1],...q[2]]);qlDone=false;
+ $('#qlBox').innerHTML=`<div class="row" style="justify-content:space-between"><span class="mute small">Sentence ${qli%QLs.length+1} of ${QLs.length}</span><span class="score">${qlN?qlR+' / '+qlN+' right':''}</span></div>
+ <div class="player"><button class="pri big" id="qlPlay">▶ Play sentence</button><button id="qlSlow">Slow</button></div>
+ <div class="opts" id="qlOpts">${qlo.map(o=>`<button>${esc(o)}</button>`).join('')}</div><div class="fb" id="qlFb" hidden></div><div class="row" style="margin-top:10px"><button id="qlNext">Next sentence →</button></div>`;
+ $('#qlPlay').onclick=()=>sayW(q[1],.92);$('#qlSlow').onclick=()=>sayW(q[1],.6);$('#qlNext').onclick=()=>{qli++;qlShow();$('#qlPlay').click()};
+ $('#qlOpts').onclick=e=>{const b=e.target.closest('button');if(!b||qlDone)return;qlDone=true;qlN++;const ok=b.textContent===q[1];if(ok)qlR++;
+  $$('#qlOpts button').forEach(x=>{x.disabled=true;if(x.textContent===q[1])x.classList.add('right')});if(!ok)b.classList.add('wrong');
+  const f=$('#qlFb');f.hidden=false;f.className='fb '+(ok?'ok':'bad');f.textContent=ok?'¡Correcto! You heard it right.':'Not quite. The sentence was: '+q[1];
+  $('#qlBox .score').textContent=qlR+' / '+qlN+' right'}}
+R.listen=()=>{if($('#lRun').hidden)lHome();if(!$('#qlOpts'))qlShow()};
+R.pron=()=>{};R.videos=()=>{};
 
 // REVIEW
 R.review=()=>{const ws=all.filter(w=>missW.has(w.es)),mt=store.get('sp3missT',[]),old=[...missQ].map(i=>Q[i]).filter(Boolean).map(q=>({p:q[1],a:q[2],why:q[0]==='Vocab'?'':q[4],L:q[0]==='Vocab'?q[4].match(/\d+/)[0]:q[0].split('.')[0]}));
