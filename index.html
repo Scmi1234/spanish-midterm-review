@@ -37,6 +37,13 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .brand{display:flex;gap:10px;align-items:center;padding:0 8px 18px}.brand b{display:block;font-size:17px;line-height:1.2}.brand span{font-size:13px;color:var(--mute)}
 .mark{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:34px;flex:none}.mark i{height:15px;border-radius:4px}
 .nav h4{font-size:12px;font-weight:700;color:var(--mute);margin:16px 10px 6px;text-transform:none}
+.menub,.nar,.menup{display:none}.navwrap{position:relative}
+.menup{position:fixed;inset:0;z-index:50;background:#0006;padding:12px;overflow:auto}.menup:not([hidden]){display:block}
+.menuin{background:var(--panel);border-radius:18px;max-width:640px;margin:56px auto 0;padding:18px;box-shadow:0 20px 50px -20px #0008}
+.mg2 h5{font-size:13px;color:var(--mute);margin:14px 0 6px}
+.mg2 .gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:8px}
+.mg2 button{display:flex;align-items:center;gap:10px;justify-content:flex-start;text-align:left;min-height:52px;font-weight:600}
+.mg2 button svg{width:20px;height:20px;flex:none;color:var(--mute)}.mg2 button.on{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}.mg2 button.on svg{color:var(--pri-ink)}
 .nav button{display:flex;width:100%;align-items:center;gap:10px;border:0;background:transparent;font-weight:500;text-align:left;padding:0 10px;min-height:40px;color:var(--ink)}
 .nav button:hover{background:var(--soft)}.nav button.on{background:var(--soft);font-weight:700}
 .nav button svg{width:18px;height:18px;flex:none;color:var(--mute)}.nav button.on svg{color:var(--ink)}
@@ -55,18 +62,25 @@ main{padding:26px clamp(16px,4vw,44px) 70px}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lf button.on{color:#0f1117}}
 @media(max-width:899px){.app{grid-template-columns:minmax(0,1fr)}
  .side{position:sticky;top:0;height:auto;z-index:9;padding:12px 0 0;border-right:0;border-bottom:1px solid var(--line);box-shadow:0 4px 14px -10px #0004}
- .brand{padding:0 16px 10px}.brand b{font-size:16px}
- .nav{display:flex;gap:6px;overflow-x:auto;padding:0 16px 12px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
- .nav::-webkit-scrollbar{display:none}.nav h4{display:none}
+ .brand{padding:0 16px 10px;align-items:center}.brand b{font-size:16px}
+ .brand{display:flex}.menub{display:inline-flex;align-items:center;gap:8px;margin-left:auto;min-height:40px;padding:0 14px;border-radius:99px;font-size:14px}
+ .nav{display:flex;gap:6px;overflow-x:auto;padding:0 16px 12px;scrollbar-width:none;scroll-behavior:smooth}
+ .nav h4{display:flex!important;align-items:center;flex:none;margin:0 2px 0 6px;font-size:12px;color:var(--mute);border-left:2px solid var(--line);padding-left:10px;min-height:38px}
+ .nav h4:first-child{border-left:0;padding-left:0;margin-left:0}
+ .nar{display:flex;align-items:center;gap:4px;position:absolute;top:0;bottom:12px;z-index:2;border:0;border-radius:0;font-size:24px;font-weight:700;padding:0 12px;min-height:0;color:var(--ink)}
+ .nar.r{right:0;background:linear-gradient(90deg,transparent,var(--panel) 30%)}.nar.l{left:0;background:linear-gradient(270deg,transparent,var(--panel) 30%)}
+ .nar span{font-size:12px;font-weight:700;color:var(--c11)}.nar[hidden]{display:none}
+ .nav::-webkit-scrollbar{display:none}
  .nav button{width:auto;flex:none;white-space:nowrap;min-height:38px;border:1px solid var(--line);border-radius:99px;padding:0 14px;font-size:15px}
  .nav button.on{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}.nav button.on svg{color:var(--pri-ink)}
  main{padding-top:18px}.ph-in{padding:16px 18px 18px}}
 </style>
 <div class="app">
 <aside class="side">
-<div class="brand"><div class="mark"><i style="background:var(--c9)"></i><i style="background:var(--c10)"></i><i style="background:var(--c11)"></i><i style="background:var(--c12)"></i></div><div><b>Español 3</b><span>Midterm review</span></div></div>
-<nav class="nav" id="nav"></nav>
+<div class="brand"><div class="mark"><i style="background:var(--c9)"></i><i style="background:var(--c10)"></i><i style="background:var(--c11)"></i><i style="background:var(--c12)"></i></div><div><b>Español 3</b><span>Midterm review</span></div><button class="menub" id="menuB" aria-expanded="false" aria-controls="menuP"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>All sections</button></div>
+<div class="navwrap"><button class="nar l" id="navL" aria-label="Scroll menu left" hidden>‹</button><nav class="nav" id="nav"></nav><button class="nar r" id="navR" aria-label="Scroll menu right"><span>More</span>›</button></div>
 </aside>
+<div class="menup" id="menuP" hidden><div class="menuin" role="dialog" aria-label="All sections"><div class="row" style="justify-content:space-between;margin-bottom:6px"><b style="font-size:18px">All sections</b><button id="menuX" aria-label="Close">✕</button></div><div id="menuG"></div></div></div>
 <main><div class="inner">
 <header class="phead"><div class="strip"></div><div class="ph-in"><h1 id="vt">Overview</h1><p id="vd"></p><div class="lrow" id="lrow"><span>Lesson</span><div class="lf" id="lf"></div></div></div></header>
 
@@ -140,7 +154,17 @@ input[type=search],input.txt{min-height:46px;padding:0 14px;border-radius:10px;b
 .toc a .ck{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:10px;color:#fff}
 .toc a.lr .ck{background:var(--ok);border-color:var(--ok)}
 .toc a:hover{background:var(--soft)}.toc a.on{background:color-mix(in srgb,var(--cc) 14%,var(--panel));border-color:var(--cc);font-weight:700}
-@media(min-width:1100px){.gl{grid-template-columns:240px minmax(0,1fr)}.toc{flex-direction:column;position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;gap:4px}.toc h4{display:block;font-size:12px;color:var(--cc);margin:14px 0 2px}.toc h4:first-child{margin-top:0}.toc a{white-space:normal;border-color:transparent;background:transparent}.toc a.on{border-color:var(--cc)}}
+@media(min-width:1100px){.gl{grid-template-columns:240px minmax(0,1fr)}.toc{flex-direction:column;position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;gap:4px}.toc h4{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--cc);margin:16px 0 4px;padding:6px 10px;border-radius:8px;background:color-mix(in srgb,var(--cc) 10%,transparent)}.toc h4:first-child{margin-top:0}.toc a{white-space:normal;border-color:transparent;background:transparent}.toc a.on{border-color:var(--cc)}}
+.gnav{display:grid;gap:10px;margin-bottom:16px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px}
+.gnav .lt{display:flex;gap:6px;flex-wrap:wrap}.gnav .lt>span,.gnav .tp>span{font-size:12px;font-weight:700;color:var(--mute);align-self:center;margin-right:2px;min-width:54px}
+.gnav .lt button{min-height:40px;border-radius:10px;padding:0 12px;font-size:14px;border-left:4px solid var(--cc)}
+.gnav .lt button.on{background:var(--cc);border-color:var(--cc);color:light-dark(#fff,#0f1117)}
+.gnav .tp{display:flex;gap:6px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--line)}
+.gnav .tp button{min-height:38px;font-size:14px;font-weight:500;padding:0 12px;border-radius:99px}
+.gnav .tp button.on{border-color:var(--cc);background:color-mix(in srgb,var(--cc) 14%,var(--panel));font-weight:700}
+.gnav .tp button.lr::before{content:'✓ ';color:var(--ok);font-weight:800}
+@media(min-width:1100px){.gnav{display:none}}@media(max-width:1099px){.toc{display:none!important}}
+#gcon:not(.one) .gnav .tp{display:none}
 .ghead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .ghead .meter{width:160px;margin:0}.ghead .gp{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
 .lh{font-size:21px;color:var(--cc);margin:28px 0 12px}.lh:first-of-type{margin-top:0}
@@ -741,13 +765,22 @@ Object.assign(VD,{gram:'One topic at a time: read the quick rule, study the char
 const FILT={list:'v',cards:'v',write:'v',match:'v'};
 let cur='home',L=store.get('sp3L','all');
 function badge(){const n=missW.size+missQ.size+store.get('sp3missT',[]).length;const b=$('#rb');if(b){b.hidden=!n;b.textContent=n}}
-function go(v,keepScroll){if(!VT[v])v='home';cur=v;$$('.view').forEach(s=>s.hidden=s.id!=='v-'+v);$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+function go(v,keepScroll){if(!VT[v])v='home';cur=v;requestAnimationFrame(()=>{const a=$(`#nav button[data-v="${v}"]`);if(a&&getComputedStyle($('.nar.r')).display!=='none'){navEl.scrollTo({left:a.offsetLeft-navEl.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}setTimeout(navArrows,350)});$$('.view').forEach(s=>s.hidden=s.id!=='v-'+v);$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
  $('#vt').textContent=VT[v];$('#vd').textContent=VD[v];filterBar();R[v]&&R[v]();if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);if(!keepScroll)scrollTo(0,0)}
 function filterBar(){const t=FILT[cur],lf=$('#lf');$('#lrow').hidden=!t;if(!t){lf.innerHTML='';return}
  const opts=t==='v'?['all','9','10','11','12']:['all','6','9','10','11','12'];if(!opts.includes(L))L='all';
  lf.innerHTML=opts.map(o=>`<button data-l="${o}" class="${o===L?'on':''}" style="--cc:${o==='all'?'var(--pri)':C(o)}">${o==='all'?'All lessons':'L'+o}</button>`).join('')}
 $('#lf').onclick=e=>{const b=e.target.closest('button');if(!b)return;L=b.dataset.l;store.set('sp3L',L);filterBar();R[cur]&&R[cur]()};
 $('#nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)};
+const navEl=$('#nav');function navArrows(){const m=navEl.scrollWidth-navEl.clientWidth;$('#navL').hidden=navEl.scrollLeft<8;$('#navR').hidden=m<8||navEl.scrollLeft>m-8}
+navEl.addEventListener('scroll',navArrows,{passive:true});addEventListener('resize',navArrows);
+$('#navR').onclick=()=>navEl.scrollBy({left:navEl.clientWidth*.7,behavior:'smooth'});$('#navL').onclick=()=>navEl.scrollBy({left:-navEl.clientWidth*.7,behavior:'smooth'});
+const MD={home:'Start here',gram:'Rules and charts',list:'All the words',videos:'Watch a teacher',pron:'Say it right',cards:'Flip and repeat',write:'Type the Spanish',match:'Pair the words',drill:'Conjugate verbs',listen:'Hear and answer',quiz:'Adaptive tests',review:'What you missed',links:'Extra practice'};
+function menuBuild(){let h='',grp='';NAV.forEach(n=>{if(n.length===1){if(grp)h+='</div>';h+=`<h5>${n[0]}</h5><div class="gr">`;grp=n[0]}else h+=`<button data-mv="${n[0]}" class="${n[0]===cur?'on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${n[2]}"/></svg><span>${n[1]}<br><small class="mute" style="font-weight:500">${MD[n[0]]||''}</small></span></button>`});$('#menuG').innerHTML='<div class="mg2">'+h+'</div></div>'}
+const menuShow=o=>{$('#menuP').hidden=!o;$('#menuB').setAttribute('aria-expanded',o);if(o){menuBuild();$('#menuG button.on,#menuG button')?.focus()}};
+$('#menuB').onclick=()=>menuShow(true);$('#menuX').onclick=()=>menuShow(false);
+$('#menuP').onclick=e=>{if(e.target===$('#menuP'))menuShow(false);const b=e.target.closest('[data-mv]');if(b){menuShow(false);go(b.dataset.mv)}};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#menuP').hidden)menuShow(false)});
 $$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(VT[h]&&h!==cur)go(h)});
 const words=()=>all.filter(w=>L==='all'||w.L===L);
@@ -1054,7 +1087,7 @@ $$('.g').forEach(g=>{const t=g.querySelector('h3 span').textContent;if(VID[t]){c
 {const KEY={'6.3':'Completed past actions. -ar: <b>-é, -aste, -ó, -amos, -aron</b>. -er/-ir: <b>-í, -iste, -ió, -imos, -ieron</b>.','9.1':'Special stems + one set of endings: <b>-e, -iste, -o, -imos, -ieron</b>. No accent marks. j-stems use <b>-eron</b>.','9.2':'In the preterite: conocer = <b>met</b>, saber = <b>found out</b>, poder = <b>managed</b> (no pude = failed), querer = <b>tried</b> (no quise = refused).','9.3':'<b>Qué</b> for a definition or right before a noun. <b>Cuál(es)</b> when choosing between options.','9.4':'After a preposition: <b>mí, ti</b>, usted, él, ella, nosotros… Plus <b>conmigo, contigo</b>, and <b>entre tú y yo</b>.','10.1':'"Was …ing" or "used to". Endings <b>-aba</b> and <b>-ía</b>. Only <b>ir (iba), ser (era), ver (veía)</b> are irregular.','10.2':'<b>Preterite</b> = what happened (completed, interrupting). <b>Imperfect</b> = the background (ongoing, habits, time, age, description).','10.3':'Impersonal: <b>se vende(n)</b>. Accidents: <b>se + me/te/le/nos/les + verb</b> that agrees with the thing.','10.4':'Feminine adjective + <b>-mente</b>. Two adverbs in a row: only the last one gets -mente.','11.1':'Affirmative = <b>él form</b> (habla). Negative = <b>yo form − o + es/as</b> (no hables). Irregulars: <b>di, haz, ve, pon, sal, sé, ten, ven</b>.','11.2':'<b>Por</b>: through, duration, reason, exchange, means, per. <b>Para</b>: destination, deadline, purpose, recipient, opinion, employer.','11.3':'"Each other" = <b>nos, os, se</b> + a plural verb.','11.4':'<b>mío, tuyo, suyo, nuestro</b> go after the noun and agree with the thing owned. Article + form = pronoun (<b>el mío</b>).','12.1':'<b>Que</b> = things or people. <b>Quien(es)</b> = people, after a preposition or between commas. <b>Lo que</b> = "what" (an idea).','12.2':'yo form − o + <b>-e/-en</b> (-ar) or <b>-a/-an</b> (-er/-ir). Irregular: <b>dé, esté, vaya, sepa, sea</b>.'};
  const DRL={'6.3':'pret','9.1':'irr','10.1':'imp','11.1':'tu','12.2':'ud'};
  const G=$$('.g'),ids=G.map(g=>g.id),con=$('#gcon');let learned=new Set(store.get('sp3learned',[]));
- const head=document.createElement('div');head.className='ghead';head.innerHTML=`<div class="gp"><span id="gpT"></span><div class="meter"><i id="gpM"></i></div></div><div class="seg" id="gMode"><button data-m="one">One topic at a time</button><button data-m="all">Show all</button></div>`;con.prepend(head);
+ const head=document.createElement('div');head.className='ghead';head.innerHTML=`<div class="gp"><span id="gpT"></span><div class="meter"><i id="gpM"></i></div></div><div class="seg" id="gMode"><button data-m="one">One topic at a time</button><button data-m="all">Show all</button></div>`;con.prepend(head);const gnav=document.createElement('div');gnav.className='gnav';con.prepend(gnav);
  const STEMS=['escrib','habl','com','cant','beb'];
  G.forEach((g,i)=>{const t=g.querySelector('h3 span').textContent,l=t.split('.')[0],h3=g.querySelector('h3'),gv=g.querySelector('.gv');
   const body=document.createElement('div');body.className='gb';[...g.children].filter(c=>c!==h3&&c!==gv).forEach(c=>body.appendChild(c));
@@ -1071,11 +1104,14 @@ $$('.g').forEach(g=>{const t=g.querySelector('h3 span').textContent;if(VID[t]){c
   G.forEach(g=>g.classList.toggle('on',g.id===curG));
   $$('#toc a[data-g]').forEach(a=>{a.classList.toggle('on',mode==='one'&&a.dataset.g===curG);const t=document.getElementById(a.dataset.g).querySelector('h3 span').textContent;a.classList.toggle('lr',learned.has(t));if(!a.querySelector('.ck'))a.insertAdjacentHTML('afterbegin','<span class="ck">✓</span>')});
   $$('.lbtn').forEach(b=>{const on=learned.has(b.dataset.lt);b.classList.toggle('on',on);b.textContent=on?'✓ Learned':'Mark as learned'});
-  $('#gpT').textContent=`${learned.size} of ${G.length} topics learned`;$('#gpM').style.width=(learned.size/G.length*100)+'%'}
+  const lOf=id=>{const n=id.slice(1);return n.length===3?n.slice(0,2):n[0]},cl=lOf(curG);
+  gnav.innerHTML=`<div class="lt"><span>Lesson</span>${['6','9','10','11','12'].map(l=>`<button data-gl="${l}" class="${l===cl?'on':''}" style="--cc:${C(l)}">${l==='6'?'L6 Repaso':'L'+l+' '+esc(LN[l].split('· ')[1])}</button>`).join('')}</div>
+  <div class="tp" style="--cc:${C(cl)}"><span>Topics</span>${G.filter(g=>lOf(g.id)===cl).map(g=>{const t=g.querySelector('h3 span').textContent;return `<button data-gt="${g.id}" class="${g.id===curG?'on':''} ${learned.has(t)?'lr':''}">${esc(t)} ${esc(GN[t].name)}</button>`}).join('')}</div>`;
+ $('#gpT').textContent=`${learned.size} of ${G.length} topics learned`;$('#gpM').style.width=(learned.size/G.length*100)+'%'}
  window.gOpen=(id,smooth)=>{curG=id;store.set('sp3gcur',id);if(cur!=='gram')go('gram',true);paint();
   requestAnimationFrame(()=>{if(mode==='one'){scrollTo({top:0,behavior:smooth?'smooth':'auto'});const a=$(`#toc a[data-g="${id}"]`);a&&a.scrollIntoView({block:'nearest',inline:'center'})}else document.getElementById(id).scrollIntoView({behavior:smooth?'smooth':'auto'})})};
  $('#gMode').onclick=e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;store.set('sp3gmode',mode);paint();if(mode==='one')scrollTo(0,0)};
- con.addEventListener('click',e=>{const n=e.target.closest('[data-gn]'),lt=e.target.closest('[data-lt]'),qt=e.target.closest('[data-qt]'),dr=e.target.closest('[data-dr]');
+ con.addEventListener('click',e=>{const gl=e.target.closest('[data-gl]'),gt=e.target.closest('[data-gt]');if(gl){const f=G.find(g=>{const n=g.id.slice(1);return (n.length===3?n.slice(0,2):n[0])===gl.dataset.gl});gOpen(f.id)}if(gt)gOpen(gt.dataset.gt);const n=e.target.closest('[data-gn]'),lt=e.target.closest('[data-lt]'),qt=e.target.closest('[data-qt]'),dr=e.target.closest('[data-dr]');
   if(n&&n.dataset.gn)gOpen(n.dataset.gn,true);
   if(lt){const t=lt.dataset.lt;learned.has(t)?learned.delete(t):learned.add(t);store.set('sp3learned',[...learned]);paint()}
   if(qt){tFocus=[qt.dataset.qt];tSize=Math.min(10,poolFor(null,tFocus).length);go('quiz');tStart()}
