@@ -6,7 +6,7 @@
 <title>Spanish 3 midterm review</title>
 <meta name="claude:search" content="A Spanish 3 midterm study app for Vistas Lessons 9 to 12 with many ways to study: reading grammar notes, a vocab list you can cover up, flashcards with audio, typing practice, a matching game, verb conjugation drills, a multiple-choice quiz and a mistakes review. It has a clean side menu and color-coded lessons, like a study app such as Quizlet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calm, clean study app; nothing shouts except the lesson colours
    IDEA: a study app with a side menu, one colour tab per lesson like a binder
@@ -151,8 +151,8 @@ input[type=search],input.txt{min-height:46px;padding:0 14px;border-radius:10px;b
 .gl{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
 .toc{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}.toc h4{display:none}
 .toc a{flex:none;display:flex;align-items:center;gap:8px;font-size:14px;padding:8px 12px;border-radius:10px;background:var(--panel);border:1px solid var(--line);color:var(--ink);text-decoration:none;white-space:nowrap}
-.toc a .ck{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:10px;color:#fff}
-.toc a.lr .ck{background:var(--ok);border-color:var(--ok)}
+.toc a .ck{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:10px;color:transparent}
+.toc a.lr .ck{background:var(--ok);border-color:var(--ok);color:#fff}
 .toc a:hover{background:var(--soft)}.toc a.on{background:color-mix(in srgb,var(--cc) 14%,var(--panel));border-color:var(--cc);font-weight:700}
 @media(min-width:1100px){.gl{grid-template-columns:240px minmax(0,1fr)}.toc{flex-direction:column;position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;gap:4px}.toc h4{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--cc);margin:16px 0 4px;padding:6px 10px;border-radius:8px;background:color-mix(in srgb,var(--cc) 10%,transparent)}.toc h4:first-child{margin-top:0}.toc a{white-space:normal;border-color:transparent;background:transparent}.toc a.on{border-color:var(--cc)}}
 .gnav{display:grid;gap:10px;margin-bottom:16px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px}
@@ -209,9 +209,9 @@ td .end{color:var(--cc);font-weight:800}
 <ul>
 <li>-er and -ir verbs share the same endings.</li>
 <li>Nosotros forms of -ar and -ir look the same in the present and preterite (hablamos, escribimos). Context tells you which.</li>
-<li>Spelling changes in the <b>yo</b> form only: -car → qué (busqué), -gar → gué (llegué), -zar → cé (empecé).</li>
+<li>Spelling changes in the <b>yo</b> form only: -car → <b>-qué</b> (busqué), -gar → <b>-gué</b> (llegué), -zar → <b>-cé</b> (empecé).</li>
 <li>Creer, leer, oír: the i becomes y in the 3rd person (leyó, leyeron; creyó; oyó).</li>
-<li>-ar and -er stem-changers do NOT change in the preterite (pensé, volví).</li>
+<li>-ar and -er stem-changers do NOT change in the preterite (pensé, volví). Only -ir stem-changers do, and only in the él and ellos forms (pidió, pidieron; durmió, durmieron).</li>
 </ul>
 <div class="tip">Ser and ir share the same preterite forms: fui, fuiste, fue, fuimos, fuisteis, fueron.</div></div>
 
@@ -604,6 +604,54 @@ td .end{color:var(--cc);font-weight:800}
 </div></main>
 </div>
 
+<style>
+/* THEME: papel picado. Navy ink, cut-paper flags in the four lesson colours, calm white cards. */
+:root{--bg:light-dark(#f3f4f8,#0b0f1d);--panel:light-dark(#ffffff,#141a2c);--ink:light-dark(#111832,#e8ebf6);--mute:light-dark(#5a6280,#9aa2bf);--line:light-dark(#e2e5ee,#252c44);--soft:light-dark(#eef0f7,#1b2136);--pri:light-dark(#152056,#e8ebf6);--pri-ink:light-dark(#ffffff,#0b0f1d);--navy:#0e1530;--sh:0 1px 2px rgb(16 24 51/.05),0 10px 28px -16px rgb(16 24 51/.22)}
+body{font-family:Figtree,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.mode b,.stat b,.lc h3,.brand b,.qr b,.g h3,.tq .p,.big .q,.fc .f,.fc .b{font-family:'Plus Jakarta Sans',Figtree,sans-serif;letter-spacing:-.01em}
+/* sidebar */
+.side{background:var(--navy);border-right:0;color:#dfe4f5}
+.brand b{color:#fff}.brand span{color:#97a1c4}
+.mark i{box-shadow:inset 0 -2px 0 rgb(0 0 0/.18)}
+.nav h4{color:#7f8ab0}
+.nav button{color:#c9d0ea;border-radius:10px;position:relative}
+.nav button svg{color:#8d97bb}
+.nav button:hover{background:rgb(255 255 255/.06);color:#fff}
+.nav button.on{background:rgb(255 255 255/.1);color:#fff}.nav button.on svg{color:#fff}
+@media(min-width:900px){.nav button.on::before{content:'';position:absolute;left:-14px;top:8px;bottom:8px;width:4px;border-radius:0 4px 4px 0;background:linear-gradient(var(--c9),var(--c10),var(--c11),var(--c12))}}
+.nav .n{background:#ff8a65;color:#1b0f0a}
+@media(max-width:899px){
+ .side{box-shadow:0 6px 18px -10px rgb(0 0 0/.5)}
+ .nav h4{color:#7f8ab0;border-left-color:rgb(255 255 255/.15)!important}
+ .nav button{border-color:rgb(255 255 255/.16)!important;background:rgb(255 255 255/.04)}
+ .nav button.on{background:#fff!important;color:var(--navy)!important;border-color:#fff!important}.nav button.on svg{color:var(--navy)!important}
+ .nar{color:#fff}.nar.r{background:linear-gradient(90deg,transparent,var(--navy) 35%)}.nar.l{background:linear-gradient(270deg,transparent,var(--navy) 35%)}.nar span{color:#ffd166}
+ .menub{background:rgb(255 255 255/.08);border-color:rgb(255 255 255/.2);color:#fff}}
+/* page header: papel picado banner */
+.phead{background:linear-gradient(125deg,#101a3e 0%,#13285e 55%,#0f3b5c 100%);border:0;color:#fff;box-shadow:var(--sh);position:relative}
+.strip{height:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='44'%3E%3Cpath d='M0 4 Q96 12 192 4' stroke='%23ffffff55' stroke-width='1.5' fill='none'/%3E%3Cg%3E%3Cpath d='M8 6h30v26l-5 5-5-5-5 5-5-5-5 5-5-5z' fill='%23ff6f8e'/%3E%3Cpath d='M56 8h30v26l-5 5-5-5-5 5-5-5-5 5-5-5z' fill='%233fd3c4'/%3E%3Cpath d='M104 8h30v26l-5 5-5-5-5 5-5-5-5 5-5-5z' fill='%237ea6ff'/%3E%3Cpath d='M152 6h30v26l-5 5-5-5-5 5-5-5-5 5-5-5z' fill='%23f5b04d'/%3E%3C/g%3E%3Cg fill='%2313285e' opacity='.55'%3E%3Ccircle cx='23' cy='15' r='3'/%3E%3Cpath d='M17 22h12l-6 6z'/%3E%3Ccircle cx='71' cy='17' r='3'/%3E%3Cpath d='M65 24h12l-6 6z'/%3E%3Ccircle cx='119' cy='17' r='3'/%3E%3Cpath d='M113 24h12l-6 6z'/%3E%3Ccircle cx='167' cy='15' r='3'/%3E%3Cpath d='M161 22h12l-6 6z'/%3E%3C/g%3E%3C/svg%3E") repeat-x 0 0;opacity:.95}
+.ph-in{padding:6px 26px 22px}.phead h1{color:#fff;font-size:clamp(28px,3.6vw,38px);font-weight:800}
+.phead p{color:#c3cbe8}
+.lrow{border-top-color:rgb(255 255 255/.14)}.lrow>span{color:#aab3d6}
+.phead .lf button{background:rgb(255 255 255/.07);border-color:rgb(255 255 255/.22);color:#fff}
+.phead .lf button:hover{background:rgb(255 255 255/.14)}
+.phead .lf button.on{background:var(--cc,#fff);border-color:var(--cc,#fff);color:#0b0f1d!important}
+.phead .lf button.on[data-l="all"]{background:#fff;border-color:#fff}
+/* cards */
+.panel,.g,.cat,.mode,.stat,.lc,.vc,.qc,.scope,.lp,.fitem,.gnav,.tq,.lk a,.pr-wrap{box-shadow:var(--sh)}
+.panel,.cat,.stat,.lc,.mode,.vc{border-color:var(--line)}
+.mode{border-radius:16px;padding:18px}.mode em{color:light-dark(#2f5fd8,#8fb0ff)}
+.mode:hover{border-color:light-dark(#c3c9dd,#3a4366)}
+.stat{border-radius:16px}.stat b{font-weight:800}
+.mh h2,h2.sec{font-weight:800;letter-spacing:-.01em}
+button{border-radius:11px}
+button.pri{box-shadow:0 6px 16px -8px rgb(21 32 86/.6)}
+.g{border-radius:20px}.qr{border-radius:14px}
+.fc .f{box-shadow:var(--sh)}
+.toc a.on{box-shadow:var(--sh)}
+::selection{background:light-dark(#ffd16680,#ffd16655)}
+</style>
+
 <script>
 {
 const V={
@@ -676,7 +724,7 @@ const Q=[
 ["10.3","Se ___ español en Costa Rica.","habla",["hablan","hablamos","hablo"],"Impersonal se with a singular noun: habla."],
 ["10.4","fácil → adverb","fácilmente",["facilmente","fácilamente","fácilmento"],"Add -mente, and the accent stays."],
 ["10.4","rápido → -mente adverb","rápidamente",["rápidomente","rapidomente","rápidemente"],"Use the feminine form (rápida) + -mente."],
-["10.4","Habló ___ y ___ (clear and slow).","clara / lentamente",["claramente / lentamente","claro / lento","clara / lenta"],"With two adverbs, only the last one gets -mente."],
+["10.4","Habló ___ y ___ (clear and slow).","clara / lentamente",["claramente / lentamente","claro / lento","clara / lenta"],"Textbook rule: with two adverbs in a row, only the last one gets -mente."],
 ["10.4","'De vez en cuando' means…","from time to time",["often","on time","every day"],"De vez en cuando = from time to time."],
 ["11.1","Affirmative tú command of hacer","haz",["hace","haga","hazte"],"An irregular tú command: haz."],
 ["11.1","Negative tú command of poner","no pongas",["no pones","no pon","no ponga"],"yo pongo → no pongas."],
@@ -713,7 +761,7 @@ const Q=[
 ["Vocab","la vejez","old age",["youth","childhood","death"],"Cap 9"],
 ["Vocab","comprometerse","to get engaged",["to get married","to break up","to fall in love"],"Cap 9"],
 ["Vocab","toser","to cough",["to sneeze","to hurt","to prescribe"],"Cap 10"],
-["Vocab","la receta","prescription",["recipe card","X-ray","pill"],"Cap 10"],
+["Vocab","la receta","prescription",["doctor's office","X-ray","pill"],"Cap 10"],
 ["Vocab","torcerse el tobillo","to sprain one's ankle",["to break one's leg","to hurt one's foot","to bump into"],"Cap 10"],
 ["Vocab","mareado/a","dizzy; nauseated",["congested","pregnant","healthy"],"Cap 10"],
 ["Vocab","la llanta","tire",["trunk","hood","windshield"],"Cap 11"],
@@ -864,7 +912,7 @@ $('#wIn').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();wCheck()}};
 // MATCH
 let mSel=null,mMoves=0,mLeft=0,mT0=0;
 R.match=()=>{const pool=shuffle(words().filter(w=>w.en.length<34&&w.es.length<30));const seen=new Set(),pick=[];
- for(const w of pool){if(seen.has(w.en))continue;seen.add(w.en);pick.push(w);if(pick.length===6)break}
+ for(const w of pool){if(seen.has(w.en)||pick.some(x=>clash(x,w)))continue;seen.add(w.en);pick.push(w);if(pick.length===6)break}
  mSel=null;mMoves=0;mLeft=pick.length;mT0=Date.now();$('#mDone').hidden=true;$('#mS').textContent='0 moves';
  const btn=(w,i,side)=>`<button data-i="${i}" data-s="${side}" style="--cc:${C(w.L)}">${esc(side==='l'?w.es:w.en)}</button>`;
  $('#mL').innerHTML=shuffle(pick.map((w,i)=>btn(w,i,'l'))).join('');$('#mR').innerHTML=shuffle(pick.map((w,i)=>btn(w,i,'r'))).join('')};
@@ -968,7 +1016,9 @@ const BANK=[];const addQ=(k,cat,p,a,o,why,src)=>{o=[...new Set(o.filter(x=>x&&x!
 const byEs={};all.forEach(w=>byEs[w.es]=w);
 [...Q,...XQ].forEach(q=>{if(q[0]==='Vocab'){const w=byEs[q[1]];if(w)addQ('v'+w.L,w.c,`What does “${q[1]}” mean?`,q[2],q[3],'','q')}else addQ(q[0],null,q[1],q[2],q[3],q[4],'q')});
 const pickO=(pool,a,n)=>shuffle(pool.filter(x=>x!==a)).slice(0,n);
-all.forEach(w=>{const same=all.filter(x=>x.L===w.L),sc=same.filter(x=>x.c===w.c);
+const mset=en=>new Set(en.toLowerCase().replace(/\(.*?\)/g,'').split(/[;,]/).map(x=>x.trim().replace(/^to /,'')).filter(Boolean));
+const clash=(a,b)=>{const A=mset(a.en),B=mset(b.en);for(const x of A)if(B.has(x))return true;return false};
+all.forEach(w=>{const same=all.filter(x=>x.L===w.L&&x!==w&&!clash(x,w)),sc=same.filter(x=>x.c===w.c);
  addQ('v'+w.L,w.c,`What does “${w.es}” mean?`,w.en,[...pickO(sc.map(x=>x.en),w.en,2),...pickO(same.map(x=>x.en),w.en,3)],'','v');
  addQ('v'+w.L,w.c,`How do you say “${w.en}” in Spanish?`,w.es,[...pickO(sc.map(x=>x.es),w.es,2),...pickO(same.map(x=>x.es),w.es,3)],'','v')});
 const DK={pret:'6.3',irr:'9.1',imp:'10.1',tu:'11.1',ud:'12.2'};
@@ -981,7 +1031,7 @@ const poolFor=(sc,focus)=>BANK.filter(q=>focus?focus.includes(q.k):(sc==='all'||
 const TIERS=[[0,'No study feedback (needs 25+ questions)'],[25,'Basic feedback'],[40,'Good feedback'],[60,'Detailed feedback'],[90,'Most accurate feedback']];
 const tier=n=>{let t=TIERS[0];for(const x of TIERS)if(n>=x[0])t=x;return t};
 function tSetup(){
- $('#tScopes').innerHTML=SCOPES.map(([k,t,c])=>`<button class="scope${k===tScope&&!tFocus?' on':''}" data-k="${k}" style="--cc:${c}"><b>${esc(t)}</b><span>${poolFor(k).length} questions in bank · ${Object.values(TOP).filter(x=>k==='all'||x.L===k).length} topics</span></button>`).join('');
+ $('#tScopes').innerHTML=SCOPES.map(([k,t,c])=>`<button class="scope${k===tScope&&!tFocus?' on':''}" data-k="${k}" style="--cc:${c}"><b>${esc(t)}</b><span>${poolFor(k).length} questions in bank · ${(n=>n+(n===1?' topic':' topics'))(Object.values(TOP).filter(x=>k==='all'||x.L===k).length)}</span></button>`).join('');
  const max=Math.min(100,poolFor(tScope,tFocus).length);$('#tRange').max=max;if(tSize>max)tSize=max;
  $('#tSizes').innerHTML=[10,25,40,60,90].filter(n=>n<=max).map(n=>`<button data-n="${n}" class="${n===tSize?'on':''}">${n}</button>`).join('');
  $('#tRange').value=tSize;$('#tRangeV').textContent=tSize+' questions';
